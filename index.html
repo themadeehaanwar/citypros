@@ -94,6 +94,16 @@ section>.w{position:relative}.alp{width:230px;height:230px}
 #page{position:fixed;inset:0;z-index:40;overflow:auto;background:#fff6d9;padding:20px 0 60px}#page[hidden]{display:none}
 #page .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
 #taxi.loose{z-index:60}
+.cards.rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.card.line{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 12px 12px 20px;border-radius:18px}.card.line h3{margin:0;font-size:19px}
+.card.line .pic{margin:0;width:96px;height:68px;flex:none;border-radius:12px}
+.card.biz{display:flex;gap:16px;align-items:center;padding:16px}.card.biz h3{margin:0}.card.biz .btn,.card.biz .row{margin-top:10px}
+.face,.pic.face{width:96px;height:96px;flex:none;margin:0;border-radius:16px;object-fit:cover;overflow:hidden}
+.badge{display:inline-block;margin-right:10px;font-size:12px;font-weight:800;color:#3A215A;background:#F4C22B;border-radius:99px;padding:3px 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.btn.ghost{background:#efe8fa;color:#2A1744}
+.biz-page{max-width:760px}.bio{display:flex;gap:20px;align-items:center;margin:16px 0}.bio .face{width:130px;height:130px}
+.works{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:20px}.works img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.biz-page h3{margin:24px 0 8px}.biz-page ul{margin:0;padding-left:20px}.biz-page ul+p{margin-top:24px}
 </style></head><body><div class="bar"></div><svg width="0" height="0" style="position:absolute"><symbol id="alp" viewBox="-100 -100 200 200"><g fill="none" stroke="currentColor" stroke-width="1.4"><g transform="rotate(0)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(30)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(60)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(90)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(120)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(150)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(180)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(210)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(240)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(270)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(300)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(330)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><circle r="10"/><circle r="16"/><circle r="42"/></g></symbol></svg><header id="hero"><div class="stick"><canvas id="scene" role="img" aria-label="3D evening view of Howrah Bridge, Victoria Memorial, a tram and boats on the Hooghly"></canvas><div class="veil"></div>
 <nav class="w"><div class="logo">City<b>Pros</b></div><a class="btn yl wa" data-msg="I want to list my work on CityPros">List your work</a></nav>
 <div class="copy"><div class="bn">কলকাতার ভরসা</div><h1>Kolkata's trusted pros,<em>one link away.</em></h1><a class="btn" href="#find">Find a pro</a></div>
@@ -146,18 +156,19 @@ section>.w{position:relative}.alp{width:230px;height:230px}
 const WA="917595868655";          // your WhatsApp number: country code + digits only
 const SHEET="https://docs.google.com/spreadsheets/d/1sbdty2O9NxyGsnHgysCsyttSWrO5SHfkzoMVy5MCG0U/edit"; // PUBLIC sheet link, or your Apps Script /exec link
 const G={ // group: [icon, categories]
-"Home":["M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6","Electricians,Plumbers,Carpenters,Painters,Masons,Locksmiths,Interiors,Fabricators,Property"],
+"Home":["M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6","Electricians,Plumbers,Carpenters,Painters,Masons,Locksmiths,Fabricators,Property"],
+"Designers":["M4 20l4-1L19 8a2.800 2.800 0 0 0-4-4L4 15zM13.500 5.500l4 4","Graphic designers,Interior designers,Fashion designers"],
 "Repairs":["M14 7a4 4 0 0 0 5 5l-9 9-3-3 9-9M14 7l3-3 3 3","Appliances,Computers,Mobiles,Mechanics"],
 "Health":["M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z","Doctors,Dentists,Physiotherapists,Diagnostics,Pharmacies,Counsellors,Wellness"],
 "Education":["M3 7l9-4 9 4-9 4zM7 9v6c3 3 7 3 10 0V9","Tutors,Trainers,Coaching,Booksellers"],
-"Fashion":["M6 9a3 3 0 1 0 0-.1M6 15a3 3 0 1 0 0 .1M9 10l11 8M9 14l11-8","Tailors,Boutiques,Beauticians,Mehendi,Barbers"],
+"Fashion":["M6 9a3 3 0 1 0 0-.1M6 15a3 3 0 1 0 0 .1M9 10l11 8M9 14l11-8","Tailors,Boutiques,Beauticians,Mehendi artists,Barbers"],
 "Food":["M4 14h16M6 14a6 6 0 0 1 12 0M12 8V5M5 18h14","Caterers,Home chefs,Bakers,Dairy"],
 "Events":["M12 4l2.4 5 5.4.6-4 3.700 1.1 5.4L12 16l-4.900 2.700 1.1-5.4-4-3.700 5.4-.6z","Decorators,Photographers,Venues,Artists"],
 "Finance":["M7 5h10M7 9h10M9 5c6 0 6 9 0 9H8l7 6","Accountants,Tax consultants,Insurance,Loans,Consultants"],
 "Legal":["M12 4v16M6 7h12M6 7l-3 7h6zM18 7l-3 7h6zM8 20h8","Lawyers,Notaries,Police stations,Documentation"],
 "Travel":["M5 16V7q0-2 2-2h10q2 0 2 2v9zM5 11h14M8 19v-3M16 19v-3","Travel,Rentals,Drivers,Movers"],
 "Daily needs":["M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2","Retail,Grocers,Gas,Water,Printers"]};
-let pros=[{"name": "Sample Electric Works", "category": "Electricians", "area": "Park Circus", "phone": "00000 00000", "website": "", "slug": "sample-electric-works", "services": "Wiring; repairs; inverters"}, {"name": "Sample Plumbing Co", "category": "Plumbers", "area": "Entally", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-plumbing-co", "services": "Leaks; fittings; pumps"}, {"name": "Sample Woodcraft", "category": "Carpenters", "area": "Behala", "phone": "00000 00000", "website": "", "slug": "sample-woodcraft", "services": "Furniture; doors; repairs"}, {"name": "Sample Interiors", "category": "Interiors", "area": "New Town", "phone": "00000 00000", "website": "", "slug": "sample-interiors", "services": "Design; modular kitchen"}, {"name": "Sample Cooling Care", "category": "Appliances", "area": "Tollygunge", "phone": "00000 00000", "website": "", "slug": "sample-cooling-care", "services": "AC; fridge; washing machine"}, {"name": "Sample Computer Clinic", "category": "Computers", "area": "Chandni Chowk", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-computer-clinic", "services": "Laptops; printers; CCTV"}, {"name": "Sample Clinic", "category": "Doctors", "area": "Topsia", "phone": "00000 00000", "website": "", "slug": "sample-clinic", "services": "General consultation"}, {"name": "Sample Physio", "category": "Physiotherapists", "area": "Salt Lake", "phone": "00000 00000", "website": "", "slug": "sample-physio", "services": "Home visits; rehab"}, {"name": "Sample Tuition Point", "category": "Tutors", "area": "Ballygunge", "phone": "00000 00000", "website": "", "slug": "sample-tuition-point", "services": "Classes 6 to 12"}, {"name": "Sample Tailoring House", "category": "Tailors", "area": "New Market", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-tailoring-house", "services": "Stitching; alterations"}, {"name": "Sample Mehendi Art", "category": "Mehendi", "area": "Rajabazar", "phone": "00000 00000", "website": "", "slug": "sample-mehendi-art", "services": "Bridal; events"}, {"name": "Sample Caterers", "category": "Caterers", "area": "Salt Lake", "phone": "00000 00000", "website": "", "slug": "sample-caterers", "services": "Weddings; parties; tiffin"}, {"name": "Sample Bakehouse", "category": "Bakers", "area": "Park Street", "phone": "00000 00000", "website": "", "slug": "sample-bakehouse", "services": "Cakes; snacks"}, {"name": "Sample Frames", "category": "Photographers", "area": "Gariahat", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-frames", "services": "Weddings; portraits"}, {"name": "Sample Law Chamber", "category": "Lawyers", "area": "Alipore", "phone": "00000 00000", "website": "", "slug": "sample-law-chamber", "services": "Property; family; agreements"}, {"name": "Sample Print House", "category": "Printers", "area": "Sealdah", "phone": "00000 00000", "website": "", "slug": "sample-print-house", "services": "Flex; cards; xerox"}, {"name": "Sample Tours", "category": "Travel", "area": "Ripon Street", "phone": "00000 00000", "website": "", "slug": "sample-tours", "services": "Tickets; packages"}, {"name": "Sample Movers", "category": "Movers", "area": "Howrah", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-movers", "services": "Packing; shifting"}], group="", cat="";
+let pros=[{"name": "Sample Electric Works", "category": "Electricians", "area": "Park Circus", "phone": "00000 00000", "website": "", "slug": "sample-electric-works", "services": "Wiring; repairs; inverters"}, {"name": "Sample Plumbing Co", "category": "Plumbers", "area": "Entally", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-plumbing-co", "services": "Leaks; fittings; pumps"}, {"name": "Sample Woodcraft", "category": "Carpenters", "area": "Behala", "phone": "00000 00000", "website": "", "slug": "sample-woodcraft", "services": "Furniture; doors; repairs"}, {"name": "Sample Interiors", "category": "Interior designers", "area": "New Town", "phone": "00000 00000", "website": "", "slug": "sample-interiors", "services": "Design; modular kitchen"}, {"name": "Sample Cooling Care", "category": "Appliances", "area": "Tollygunge", "phone": "00000 00000", "website": "", "slug": "sample-cooling-care", "services": "AC; fridge; washing machine"}, {"name": "Sample Computer Clinic", "category": "Computers", "area": "Chandni Chowk", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-computer-clinic", "services": "Laptops; printers; CCTV"}, {"name": "Sample Clinic", "category": "Doctors", "area": "Topsia", "phone": "00000 00000", "website": "", "slug": "sample-clinic", "services": "General consultation"}, {"name": "Sample Physio", "category": "Physiotherapists", "area": "Salt Lake", "phone": "00000 00000", "website": "", "slug": "sample-physio", "services": "Home visits; rehab"}, {"name": "Sample Tuition Point", "category": "Tutors", "area": "Ballygunge", "phone": "00000 00000", "website": "", "slug": "sample-tuition-point", "services": "Classes 6 to 12"}, {"name": "Sample Tailoring House", "category": "Tailors", "area": "New Market", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-tailoring-house", "services": "Stitching; alterations"}, {"name": "Sample Mehendi Art", "category": "Mehendi artists", "area": "Rajabazar", "phone": "00000 00000", "website": "", "slug": "sample-mehendi-art", "services": "Bridal; events"}, {"name": "Sample Caterers", "category": "Caterers", "area": "Salt Lake", "phone": "00000 00000", "website": "", "slug": "sample-caterers", "services": "Weddings; parties; tiffin"}, {"name": "Sample Bakehouse", "category": "Bakers", "area": "Park Street", "phone": "00000 00000", "website": "", "slug": "sample-bakehouse", "services": "Cakes; snacks"}, {"name": "Sample Frames", "category": "Photographers", "area": "Gariahat", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-frames", "services": "Weddings; portraits"}, {"name": "Sample Law Chamber", "category": "Lawyers", "area": "Alipore", "phone": "00000 00000", "website": "", "slug": "sample-law-chamber", "services": "Property; family; agreements"}, {"name": "Sample Print House", "category": "Printers", "area": "Sealdah", "phone": "00000 00000", "website": "", "slug": "sample-print-house", "services": "Flex; cards; xerox"}, {"name": "Sample Tours", "category": "Travel", "area": "Ripon Street", "phone": "00000 00000", "website": "", "slug": "sample-tours", "services": "Tickets; packages"}, {"name": "Sample Movers", "category": "Movers", "area": "Howrah", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-movers", "services": "Packing; shifting"}], group="", cat="";
 const $=id=>document.getElementById(id);
 const WEB=location.protocol.startsWith("http");
 const slug=p=>p.slug||p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -170,8 +181,8 @@ const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.
 document.querySelectorAll("h2:not(#dn)").forEach(h=>{h.innerHTML=h.textContent.split(" ").map((w,i)=>`<span style="transition-delay:${i*90}ms">${w}</span>`).join(" ")});
 document.querySelectorAll("h2,.rv,.peek").forEach(e=>reveal.observe(e));
 $("mq").innerHTML=allCats.map(c=>`<span>${c} ✦</span>`).join("").repeat(2);
-const PH={Electricians:29491360,Plumbers:6419128,Carpenters:37178416,Interiors:6322359,Appliances:5463581,Computers:7639374,Doctors:8376307,Physiotherapists:4506074,Tutors:5212354,Tailors:5830689,Mehendi:33452609,Caterers:36916402,Bakers:40918274,Photographers:33273434,Decorators:37828118,Accountants:7054402,Lawyers:8693379,Travel:5405598,Movers:4554242,Retail:26309839,Printers:6620972};
-const GP={Home:6322359,Repairs:5463581,Health:8376307,Education:5212354,Fashion:5830689,Food:36916402,Events:37828118,Finance:7054402,Legal:8693379,Travel:5405598,"Daily needs":26309839};
+const PH={Electricians:29491360,Plumbers:6419128,Carpenters:37178416,"Interior designers":6322359,"Fashion designers":5830689,"Graphic designers":7639374,Appliances:5463581,Computers:7639374,Doctors:8376307,Physiotherapists:4506074,Tutors:5212354,Tailors:5830689,"Mehendi artists":33452609,Caterers:36916402,Bakers:40918274,Photographers:33273434,Decorators:37828118,Accountants:7054402,Lawyers:8693379,Travel:5405598,Movers:4554242,Retail:26309839,Printers:6620972};
+const GP={Home:6322359,Designers:6322359,Repairs:5463581,Health:8376307,Education:5212354,Fashion:5830689,Food:36916402,Events:37828118,Finance:7054402,Legal:8693379,Travel:5405598,"Daily needs":26309839};
 function pic(p){const g=G[p.category]?p.category:Object.keys(G).find(k=>G[k][1].split(",").includes(p.category)),id=PH[p.category]||GP[g]||26309839;
 const src=/^https:\/\//.test(p.photo||"")?p.photo:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=320&fit=crop`;
 return `<div class="pic"><img src="${esc(src)}" alt="${esc(p.category)}" loading="lazy" onerror="this.remove()"></div>`}
@@ -182,44 +193,60 @@ function filters(){const names=Object.keys(G).concat(groupCats("More").length?["
 $("pills").innerHTML=names.map(g=>`<button class="pill" data-g="${g}" aria-pressed="${g===group}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${G[g]?G[g][0]:"M5 12h.1M12 12h.1M19 12h.1"}"/></svg>${g}</button>`).join("");
 sync()}
 const sl=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-let prof="",pushed=false;
+let prof="";
 const inGroup=(p,g)=>p.category===g||groupCats(g).includes(p.category);
-const bizCard=(p,i)=>`<article class="card rv" tabindex="0" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-i="${pros.indexOf(p)}">${pic(p)}<h3>${esc(p.name)}</h3><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><button class="btn">View page</button></article>`;
-const profCard=(c,n,i)=>`<article class="card rv" tabindex="0" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-prof="${esc(c)}">${pic({category:c})}<h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div><button class="btn">Browse</button></article>`;
+const yes=p=>/^(yes|y|true)$/i.test((p.verified||"").trim());
+const img=s=>/^https:\/\//i.test(s)?s:(WEB?"/":"")+"photos/"+encodeURIComponent(s);
+const face=p=>p.photo?`<img class="face" src="${esc(img(p.photo))}" alt="" onerror="this.style.visibility='hidden'">`:pic(p).replace('class="pic"','class="pic face"');
+const tel=p=>String(p.phone||"").replace(/[^\d+]/g,"");
+const waTo=p=>{let d=tel(p).replace(/\D/g,"");if(d.length===10)d="91"+d;return "https://wa.me/"+d};
+const contact=p=>`<div class="row"><a class="btn" href="tel:${esc(tel(p))}">Call</a><a class="btn yl" target="_blank" rel="noopener" href="${esc(waTo(p))}">WhatsApp</a>${site_(p.website)?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(site_(p.website))}">Website</a>`:""}</div>`;
+const meta=p=>esc([p.category,p.area].filter(Boolean).join(" · "));
+const bizCard=p=>yes(p)?`<article class="card biz rv" tabindex="0" data-i="${pros.indexOf(p)}">${face(p)}<div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}</div><span class="badge">✓ Verified</span><button class="btn">View work</button></div></article>`
+:`<article class="card biz plain rv"><div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}<br>${esc(p.phone)}</div>${contact(p)}</div></article>`;
+const profCard=(c,n)=>`<article class="card line rv" tabindex="0" data-prof="${esc(c)}"><div><h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:c})}</article>`;
+const order=l=>[...l].sort((a,b)=>yes(b)-yes(a));
 function fill(el,html){$(el).innerHTML=html;$(el).querySelectorAll(".card").forEach(c=>reveal.observe(c))}
 function draw(){const q=$("q").value.toLowerCase().trim(),a=$("area").value,here=pros.filter(p=>!a||p.area===a);
 const head=document.querySelector("#cards").parentNode.querySelector("h2");
 head.textContent=q?"Search results":"Browse by profession";
 if(q){const list=here.filter(p=>(p.name+" "+p.category+" "+p.area+" "+p.services).toLowerCase().includes(q));
-$("count").textContent=list.length?list.length+(list.length>1?" listings":" listing"):"Nothing found. Try another word or area.";fill("cards",list.map(bizCard).join(""));return}
+$("count").textContent=list.length?list.length+(list.length>1?" listings":" listing"):"Nothing found. Try another word or area.";$("cards").className="cards";fill("cards",order(list).map(bizCard).join(""));return}
 const have=[...new Set(here.map(p=>p.category).filter(Boolean))];
 const list=group?[...new Set([...(group==="More"?[]:groupCats(group)),...have.filter(c=>inGroup({category:c},group))])]:have;
 const n=c=>here.filter(p=>p.category===c).length;list.sort((x,y)=>!!n(y)-!!n(x));
 $("count").textContent=list.length?list.length+(list.length>1?" professions":" profession"):"No one listed here yet. Try another area.";
-fill("cards",list.map((c,i)=>profCard(c,n(c),i)).join(""))}
+$("cards").className="cards rows";fill("cards",list.map(c=>profCard(c,n(c))).join(""))}
+function showPage(title,sub,html,cls,back){$("ptitle").textContent=title;$("pcount").textContent=sub;$("plist").className=cls;fill("plist",html);$("back").textContent=back;$("page").hidden=false;document.body.style.overflow="hidden";$("page").scrollTop=0}
 function showProf(c){prof=c;const a=$("area").value,list=pros.filter(p=>p.category===c&&(!a||p.area===a));
-$("ptitle").textContent=c;$("pcount").textContent=list.length?list.length+(list.length>1?" listings":" listing")+(a?" in "+a:""):"No one listed here yet"+(a?" in "+a:"")+".";
-fill("plist",list.map(bizCard).join(""));$("page").hidden=false;document.body.style.overflow="hidden"}
+showPage(c,list.length?list.length+(list.length>1?" listings":" listing")+(a?" in "+a:""):"No one listed here yet"+(a?" in "+a:"")+".",order(list).map(bizCard).join(""),"cards","← All professions")}
+function showBiz(p){const works=String(p.works||"").split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean),list=s=>String(s||"").split(/[;\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join(""),map=site_(p.map);
+showPage(p.name,[p.category,p.area,"✓ Verified"].filter(Boolean).join(" · "),
+`<div class="bio">${face(p)}<div>${contact(p)}<p class="meta">${esc(p.phone)}</p></div></div>`+
+(p.services?`<h3>Services</h3><ul>${list(p.services)}</ul>`:"")+(p.prices?`<h3>Prices</h3><ul>${list(p.prices)}</ul>`:"")+
+(works.length?`<h3>Work</h3><div class="works">${works.map(w=>`<img src="${esc(img(w))}" alt="Work by ${esc(p.name)}" loading="lazy" onerror="this.remove()">`).join("")}</div>`:"")+
+(map?`<p><a class="btn ghost" target="_blank" rel="noopener" href="${esc(map)}">Open map</a></p>`:"")+
+`<p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p))}">Share this page</a></p>`,"biz-page","← Back")}
 function hideProf(){prof="";$("page").hidden=true;document.body.style.overflow=""}
 const url=s=>(WEB?"/":"#")+s,home=()=>WEB?"/":location.pathname;
-function openProf(c){history.pushState(null,"",url("browse/"+sl(c)));pushed=true;showProf(c);$("page").scrollTop=0}
+const go=s=>history.pushState({d:(history.state?.d||0)+1},"",url(s));
+function openProf(c){go("browse/"+sl(c));showProf(c)}
 function route(){const cur=decodeURIComponent(WEB?location.pathname.slice(1):location.hash.slice(1));
-if($("dlg").open)$("dlg").close();
 if(cur.startsWith("browse/")){const c=[...allCats,...pros.map(p=>p.category),...Object.keys(G)].find(c=>sl(c)===cur.slice(7));if(c)return showProf(c)}
-hideProf();const p=cur&&pros.find(p=>slug(p)===cur);if(p)open_(p)}
+const p=cur&&pros.find(p=>slug(p)===cur&&yes(p));if(p)return showBiz(p);hideProf()}
 const site_=w=>/^https?:\/\//i.test(w)?w:/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(w||"")?"https://"+w:"";
-function canon(p){const c=(p.category||"").trim(),low=c.toLowerCase();
+const OLD={interiors:"Interior designers",mehendi:"Mehendi artists"};
+function canon(p){const k=(p.category||"").trim(),c=OLD[k.toLowerCase()]||k,low=c.toLowerCase();
 const hit=allCats.find(x=>x.toLowerCase()===low||x.toLowerCase()===low+"s");if(hit)return{...p,category:hit};
 const g=Object.keys(G).find(x=>x.toLowerCase()===low);if(!g)return{...p,category:c};
 const s=(p.services||"").toLowerCase();return{...p,category:G[g][1].split(",").find(x=>s.includes(x.toLowerCase().replace(/s$/,"")))||g}}
 function open_(p){const site=site_(p.website);
 $("body").innerHTML=`${pic(p)}<h2 id="dn" class="on">${esc(p.name)}</h2><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><p>${esc(p.services)}</p><p class="meta" style="margin-top:14px">Phone: ${esc(p.phone)}<br>Website: ${site?`<a href="${esc(site)}" target="_blank" rel="noopener"><u>Visit website</u></a>`:"Not added yet"}</p><div class="row"><a class="btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,""))}">Call</a><a class="btn" target="_blank" rel="noopener" href="${link("Hi, I found "+p.name+" on CityPros")}">WhatsApp</a><button class="btn" style="background:#efe8fa;color:#2A1744" onclick="dlg.close()">Close</button></div>`;
 $("dlg").showModal()}
-function pickCard(c){if(c.dataset.prof)return openProf(c.dataset.prof);const p=pros[c.dataset.i];history.replaceState(null,"",url(encodeURIComponent(slug(p))));open_(p)}
+function pickCard(c){if(c.dataset.prof)return openProf(c.dataset.prof);const p=pros[c.dataset.i];if(!p)return;go(encodeURIComponent(slug(p)));showBiz(p)}
 addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pickCard(c)});
 addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))pickCard(e.target)});
-$("dlg").onclose=()=>history.replaceState(null,"",prof?url("browse/"+sl(prof)):home());
-$("back").onclick=()=>{if(pushed){pushed=false;history.back()}else{history.replaceState(null,"",home());hideProf()}};
+$("back").onclick=()=>{if(history.state?.d)history.back();else{history.replaceState(null,"",home());hideProf()}};
 addEventListener("popstate",route);
 $("pills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;group=group===b.dataset.g?"":b.dataset.g;cat="";$("cat").value="";$("q").value="";filters();draw()};
 $("cat").onchange=()=>{const c=$("cat").value;cat="";$("cat").value="";sync();if(c)openProf(c)};
@@ -237,7 +264,7 @@ if(q){if(c==='"'){if(t[i+1]==='"'){r[r.length-1]+='"';i++}else q=false}else r[r.
 else if(c==='"')q=true;else if(c===",")r.push("");else if(c==="\n")out.push([""]);else if(c!=="\r")r[r.length-1]+=c}return out}
 function start(){options();filters();draw();route()}
 async function load(){const id=(SHEET.match(/\/d\/([\w-]+)/)||[])[1];if(!id&&!SHEET.includes("script.google.com"))return;
-const pick=o=>({name:o.name,category:o.category,area:o.area,phone:o.phone,website:o.website,slug:o["page link"],services:o.services,photo:o.photo});
+const pick=o=>({name:o.name,category:o.category,area:o.area,phone:o.phone,website:o.website,slug:o["page link"],services:o.services,photo:o.photo,verified:o.verified,works:o["work photos"],prices:o.prices,map:o.map});
 try{const script=SHEET.includes("script.google.com");
 const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1`);if(!res.ok)throw Error(res.status);
 let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
