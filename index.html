@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>CityPros | Kolkata's trusted pros, one link away</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;800&family=Hind+Siliguri:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;800&family=Baloo+Da+2:wght@400;500;600;700&family=Hind+Siliguri:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--p:#3A215A;--p2:#553A79;--g:#F4C22B;--i:#2A1744;--m:#6B5A80;--l:#E3DAF0;--grad:linear-gradient(120deg,#3A215A,#7a3f7d 55%,#c9682f)}
+:root{--p:#3A215A;--p2:#553A79;--g:#F4C22B;--i:#2A1744;--m:#6B5A80;--l:#E3DAF0;--grad:linear-gradient(135deg,#2A1744,#7450a8)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font:400 16px/1.6 Manrope,system-ui,sans-serif;color:var(--i);background:#fbf8ff;overflow-x:hidden}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15}
 .w{max-width:1120px;margin:auto;padding-left:20px;padding-right:20px}a{color:inherit;text-decoration:none}
-.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--g),#e2663a,#a04a9a);transform-origin:0 50%;transform:scaleX(0);z-index:9}
+.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,#FFE08A,#F4C22B,#f09a2a);transform-origin:0 50%;transform:scaleX(0);z-index:9}
 .btn{position:relative;overflow:hidden;display:inline-block;border:0;border-radius:40px;padding:12px 22px;font:800 14px Manrope,sans-serif;cursor:pointer;background:linear-gradient(110deg,#FFD85A,var(--g) 40%,#f09a2a);background-size:180% 100%;color:var(--i);transition:translate .2s,box-shadow .3s,background-position .5s,scale .12s}
 .btn:hover{background-position:100% 0;box-shadow:0 10px 28px #f4a02b66}
 .btn:active,.pill:active,.chip:active{scale:.94}
@@ -16,11 +16,11 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15}
 header{color:#fff;text-align:center}nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
 .logo{font:800 22px Manrope,sans-serif}.logo b,h1 em{color:var(--g)}h1 em{font-style:normal;display:block}
 .bn{font-family:'Hind Siliguri',sans-serif;color:#FFE08A}
-#hero{height:150vh;position:relative;--k:0;background:linear-gradient(#0e0720,#3A215A 55%,#c9682f);color:#fff}
-.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero{height:230vh;position:relative;--k:0;background:linear-gradient(#0e0720,#3A215A 55%,#c9682f);color:#fff}
+.stick{touch-action:pan-y;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0e0720cc,#0e072000 45%,#0e072000 68%,#0e0720ee)}
 .stick nav{position:relative;z-index:2}.copy,.cap{position:absolute;left:0;right:0;text-align:center;padding:0 20px;z-index:1;text-shadow:0 2px 24px #0e0720}
-.copy{top:12vh;opacity:calc(1 - var(--k)*1.8);transform:translateY(calc(var(--k)*-40px))}.copy h1{font-size:clamp(34px,5.6vw,68px)}
+.copy{top:12vh;opacity:calc(1 - var(--k)*2.4);transform:translateY(calc(var(--k)*-60px))}.copy h1{font-size:clamp(34px,5.6vw,68px)}
 .cap{bottom:9vh;opacity:calc(var(--k)*3 - 1.8);pointer-events:none}.cap p{color:#FFE08A}
 .copy .btn{margin-top:20px}.cap h2::after{display:none}
 .mq{background:linear-gradient(90deg,var(--g),#f09a2a,var(--g));overflow:hidden;padding:12px 0;font-weight:800;white-space:nowrap;position:relative;z-index:2}
@@ -29,9 +29,9 @@ section{padding:72px 0;position:relative;overflow:hidden}
 .alp{position:absolute;width:420px;height:420px;opacity:.13;pointer-events:none;animation:spin 90s linear infinite;color:var(--p)}@keyframes spin{to{rotate:360deg}}
 h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:22px}
 h2 span{display:inline-block;opacity:0;transform:translateY(.7em) rotate(4deg);transition:.7s cubic-bezier(.2,.9,.3,1.3)}h2.on span{opacity:1;transform:none}
-h2::after{content:"";display:block;height:4px;width:0;border-radius:4px;background:linear-gradient(90deg,var(--g),#e2663a);transition:width .9s .4s}h2.on::after{width:90px}
+h2::after{content:"";display:block;height:4px;width:0;border-radius:4px;background:var(--g);transition:width .9s .4s}h2.on::after{width:90px}
 .rv{opacity:0;translate:0 36px;transition:opacity .6s,translate .6s}.rv.on{opacity:1;translate:0 0}
-.search{position:relative;display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr 1fr;background:#ffffffb8;backdrop-filter:blur(14px);border:1px solid var(--l);padding:12px;border-radius:24px;box-shadow:0 20px 50px #3a215a1f}
+.search{z-index:20;position:relative;display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;background:#ffffffb8;backdrop-filter:blur(14px);border:1px solid var(--l);padding:12px;border-radius:24px;box-shadow:0 20px 50px #3a215a1f}
 input,select{width:100%;border:1px solid var(--l);border-radius:14px;padding:13px 14px;font:inherit;background:#fff;color:var(--i);transition:box-shadow .25s,border-color .25s}
 input:focus,select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px #f4c22b55}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -54,10 +54,22 @@ input:focus,select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px #f
 .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:30px}
 .step{background:#ffffff14;border:1px solid #ffffff26;backdrop-filter:blur(6px);border-radius:24px;padding:24px;transition:background .3s,scale .3s,opacity .6s,translate .6s}
 .step:hover{background:#ffffff26;scale:1.03}.step b{font:600 44px Fraunces,serif;color:var(--g);display:block}
-footer{text-align:center;padding:30px 20px;color:var(--m);font-size:14px}
+#find{overflow:visible;overflow-x:clip;z-index:5}#find,#find h2,#find input,#find button{font-family:'Baloo Da 2',Manrope,sans-serif}
+#find input,.ddb{font-size:17px;font-weight:500}.pill,.chip{font-size:15px!important}
+.dd{position:relative}.dd select{display:none}.ddb{width:100%;height:100%;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--l);border-radius:14px;padding:10px 14px;background:#fff;color:var(--i);cursor:pointer;text-align:left}
+.ddb::after{content:"";width:8px;height:8px;border:solid var(--p2);border-width:0 2px 2px 0;rotate:45deg;transition:.25s}.open .ddb{border-color:var(--g);box-shadow:0 0 0 4px #f4c22b55}.open .ddb::after{rotate:225deg}
+.menu{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:190px;max-height:290px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--l);border-radius:18px;padding:6px;box-shadow:0 24px 50px #2a174440;display:none;z-index:30}
+.dd:last-child .menu{left:auto}.open .menu{display:block;animation:pop .25s cubic-bezier(.2,.9,.3,1.3)}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:9px 12px;font-size:16px;color:var(--i);cursor:pointer}.menu button:hover,.menu button:focus-visible{background:#fff0c2}.menu button[aria-selected=true]{background:var(--p);color:var(--g)}
+#taxi{cursor:grab;touch-action:none;user-select:none;pointer-events:auto}
+#taxi.loose{position:absolute;z-index:40;width:180px;filter:drop-shadow(0 10px 10px #0004)}#taxi.grab{cursor:grabbing;scale:1.08}
+footer{background:#1c0f30;color:#cfc3e0;padding:48px 0 22px;font-size:14px}
+.fg{display:grid;gap:28px;grid-template-columns:2fr 1fr 1fr;padding-bottom:28px;border-bottom:1px solid #ffffff1f}.fg b{display:block;color:#fff;margin-bottom:8px}.fg a{display:block;width:fit-content;padding:3px 0;transition:.2s}.fg a:hover{color:var(--g);translate:4px 0}.fg .logo{font-size:24px}.fg .logo b{display:inline;color:var(--g)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:18px}.legal strong{color:var(--g)}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}#taxi.loose{width:130px}}
 dialog{margin:auto;border:0;border-radius:26px;padding:26px;width:min(92vw,440px);color:var(--i)}dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}@keyframes pop{from{opacity:0;scale:.85}}dialog::backdrop{background:#1c0f30cc;backdrop-filter:blur(4px)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.search select:last-child{grid-column:1/-1}.alp{width:280px;height:280px}}
+@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.alp{width:280px;height:280px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div class="bar"></div><svg width="0" height="0" style="position:absolute"><symbol id="alp" viewBox="-100 -100 200 200"><g fill="none" stroke="currentColor" stroke-width="1.4"><g transform="rotate(0)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(30)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(60)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(90)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(120)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(150)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(180)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(210)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(240)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(270)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(300)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(330)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><circle r="10"/><circle r="16"/><circle r="42"/></g></symbol></svg><header id="hero"><div class="stick"><canvas id="scene" role="img" aria-label="3D evening view of Howrah Bridge, Victoria Memorial, a tram and boats on the Hooghly"></canvas><div class="veil"></div>
 <nav class="w"><div class="logo">City<b>Pros</b></div><a class="btn wa" data-msg="I want to list my work on CityPros">List your work</a></nav>
@@ -67,35 +79,41 @@ dialog{margin:auto;border:0;border-radius:26px;padding:26px;width:min(92vw,440px
 <main>
 <section id="find"><svg class="alp" style="right:-160px;top:-160px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp"/></svg><div class="w"><h2>Who do you need today?</h2>
 <div class="search rv"><input id="q" type="search" placeholder="Name, profession or service" aria-label="Name, profession or service">
-<select id="cat" aria-label="Category"></select><select id="area" aria-label="Area"></select>
-<select id="rate" aria-label="Minimum rating"><option value="0">Any rating</option><option value="4">4 ★ and up</option><option value="4.5">4.5 ★ and up</option></select></div>
+<select id="cat" aria-label="Category"></select><select id="area" aria-label="Area"></select></div>
 <div class="pills rv" id="pills"></div><div class="chips" id="chips"></div></div></section>
 <section style="padding-top:0"><svg class="alp" style="left:-220px;bottom:-200px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp"/></svg><div class="w"><h2>Pros near you</h2><p class="meta" id="count" aria-live="polite"></p><div class="cards" id="cards"></div></div></section>
-<div class="peek w"><svg viewBox="0 0 200 96" aria-hidden="true"><path d="M48 46Q62 14 100 12Q142 12 156 46Z" fill="#f09a2a"/><path d="M60 44Q70 22 97 21V44ZM106 21Q134 22 144 44H106Z" fill="#dff1ff"/><rect x="88" y="2" width="26" height="11" rx="3" fill="#2A1744"/><text x="101" y="10.5" font-size="8" fill="#F4C22B" text-anchor="middle" font-weight="800">TAXI</text><rect x="14" y="42" width="174" height="34" rx="17" fill="#F4C22B"/><path d="M14 60H188" stroke="#3A215A" stroke-width="5" stroke-dasharray="9 6"/><circle cx="52" cy="78" r="15" fill="#1c0f30"/><circle cx="152" cy="78" r="15" fill="#1c0f30"/><circle cx="52" cy="78" r="5" fill="#ddd"/><circle cx="152" cy="78" r="5" fill="#ddd"/><circle cx="180" cy="52" r="5" fill="#fff8d0"/></svg></div>
+<div class="peek w"><svg id="taxi" viewBox="0 0 200 96" aria-hidden="true"><path d="M48 46Q62 14 100 12Q142 12 156 46Z" fill="#f09a2a"/><path d="M60 44Q70 22 97 21V44ZM106 21Q134 22 144 44H106Z" fill="#dff1ff"/><rect x="88" y="2" width="26" height="11" rx="3" fill="#2A1744"/><text x="101" y="10.5" font-size="8" fill="#F4C22B" text-anchor="middle" font-weight="800">TAXI</text><rect x="14" y="42" width="174" height="34" rx="17" fill="#F4C22B"/><path d="M14 60H188" stroke="#3A215A" stroke-width="5" stroke-dasharray="9 6"/><circle cx="52" cy="78" r="15" fill="#1c0f30"/><circle cx="152" cy="78" r="15" fill="#1c0f30"/><circle cx="52" cy="78" r="5" fill="#ddd"/><circle cx="152" cy="78" r="5" fill="#ddd"/><circle cx="180" cy="52" r="5" fill="#fff8d0"/></svg></div>
 <section class="how"><svg class="alp" style="right:-130px;bottom:-170px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp"/></svg><div class="w"><h2>Get your own page</h2><div class="steps">
 <div class="step rv"><b>1</b>Send us your details and photos on WhatsApp.</div>
 <div class="step rv"><b>2</b>We design your page and you approve it.</div>
 <div class="step rv"><b>3</b>Share your own link with every customer.</div></div>
 <a class="btn wa" data-msg="Hi, I want to know more about CityPros">Chat on WhatsApp</a></div></section>
 </main>
-<footer>CityPros · Kolkata<br><span id="note">Prototype: all names, numbers and ratings are samples.</span></footer>
+<footer><div class="w"><div class="fg">
+<div><div class="logo">City<b>Pros</b></div>Kolkata's trusted pros, one link away.<br><span id="note">Prototype: sample listings.</span></div>
+<div><b>Explore</b><a href="#find">Find a pro</a><a href="#hero">Back to top</a></div>
+<div><b>Get listed</b><a class="wa" data-msg="I want to list my work on CityPros">List your work</a><a class="wa" data-msg="Hi, I want to know more about CityPros">Contact on WhatsApp</a></div></div>
+<div class="legal"><span>© 2026 CityPros. All rights reserved.</span><span>Created by <strong>Madeeha</strong> &amp; <strong>[Father's name]</strong></span></div></div></footer>
 <dialog id="dlg" aria-labelledby="dn"><div id="body"></div></dialog>
 <script>
 // EDIT HERE
 const WA="910000000000";          // your WhatsApp number: country code + digits only
-const SHEET="";                   // link of your PUBLIC Google Sheet (never the call list)
+const SHEET="https://docs.google.com/spreadsheets/d/1sbdty2O9NxyGsnHgysCsyttSWrO5SHfkzoMVy5MCG0U/edit"; // PUBLIC sheet link, or your Apps Script /exec link
 const G={ // group: [icon, categories]
-"Home":["M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6","Electricians,Plumbers,Carpenters,Painters,Masons,Locksmiths,Interiors,Fabricators"],
+"Home":["M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6","Electricians,Plumbers,Carpenters,Painters,Masons,Locksmiths,Interiors,Fabricators,Property"],
 "Repairs":["M14 7a4 4 0 0 0 5 5l-9 9-3-3 9-9M14 7l3-3 3 3","Appliances,Computers,Mobiles,Mechanics"],
 "Health":["M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z","Doctors,Dentists,Physiotherapists,Diagnostics,Pharmacies,Counsellors,Wellness"],
-"Learning":["M3 7l9-4 9 4-9 4zM7 9v6c3 3 7 3 10 0V9","Tutors,Trainers,Coaching,Booksellers"],
-"Style":["M6 9a3 3 0 1 0 0-.1M6 15a3 3 0 1 0 0 .1M9 10l11 8M9 14l11-8","Tailors,Beauticians,Mehendi,Barbers,Artists,Boutiques"],
-"Food & events":["M4 14h16M6 14a6 6 0 0 1 12 0M12 8V5M5 18h14","Caterers,Bakers,Dairy,Decorators,Photographers,Venues"],
-"Professional":["M4 8h16v11H4zM9 8V5h6v3M4 13h16","Lawyers,Accountants,Consultants,Printers,Property"],
+"Education":["M3 7l9-4 9 4-9 4zM7 9v6c3 3 7 3 10 0V9","Tutors,Trainers,Coaching,Booksellers"],
+"Fashion":["M6 9a3 3 0 1 0 0-.1M6 15a3 3 0 1 0 0 .1M9 10l11 8M9 14l11-8","Tailors,Boutiques,Beauticians,Mehendi,Barbers"],
+"Food":["M4 14h16M6 14a6 6 0 0 1 12 0M12 8V5M5 18h14","Caterers,Home chefs,Bakers,Dairy"],
+"Events":["M12 4l2.4 5 5.4.6-4 3.700 1.1 5.4L12 16l-4.900 2.700 1.1-5.4-4-3.700 5.4-.6z","Decorators,Photographers,Venues,Artists"],
+"Finance":["M7 5h10M7 9h10M9 5c6 0 6 9 0 9H8l7 6","Accountants,Tax consultants,Insurance,Loans,Consultants,Lawyers"],
 "Travel":["M5 16V7q0-2 2-2h10q2 0 2 2v9zM5 11h14M8 19v-3M16 19v-3","Travel,Rentals,Drivers,Movers"],
-"Daily needs":["M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2","Retail,Grocers,Gas,Water"]};
-let pros=[{"name": "Sample Electric Works", "category": "Electricians", "area": "Park Circus", "rating": "4.7", "phone": "+91 00000 00000", "website": "", "slug": "sample-electric-works", "services": "Wiring; repairs; inverters"}, {"name": "Sample Plumbing Co", "category": "Plumbers", "area": "Entally", "rating": "3.9", "phone": "+91 00000 00000", "website": "https://example.com", "slug": "sample-plumbing-co", "services": "Leaks; fittings; pumps"}, {"name": "Sample Woodcraft", "category": "Carpenters", "area": "Behala", "rating": "4.3", "phone": "+91 00000 00000", "website": "", "slug": "sample-woodcraft", "services": "Furniture; doors; repairs"}, {"name": "Sample Interiors", "category": "Interiors", "area": "New Town", "rating": "4.2", "phone": "+91 00000 00000", "website": "", "slug": "sample-interiors", "services": "Design; modular kitchen"}, {"name": "Sample Cooling Care", "category": "Appliances", "area": "Tollygunge", "rating": "4.5", "phone": "+91 00000 00000", "website": "", "slug": "sample-cooling-care", "services": "AC; fridge; washing machine"}, {"name": "Sample Computer Clinic", "category": "Computers", "area": "Chandni Chowk", "rating": "4.1", "phone": "+91 00000 00000", "website": "https://example.com", "slug": "sample-computer-clinic", "services": "Laptops; printers; CCTV"}, {"name": "Sample Clinic", "category": "Doctors", "area": "Topsia", "rating": "4.5", "phone": "+91 00000 00000", "website": "", "slug": "sample-clinic", "services": "General consultation"}, {"name": "Sample Physio", "category": "Physiotherapists", "area": "Salt Lake", "rating": "4.6", "phone": "+91 00000 00000", "website": "", "slug": "sample-physio", "services": "Home visits; rehab"}, {"name": "Sample Tuition Point", "category": "Tutors", "area": "Ballygunge", "rating": "4.9", "phone": "+91 00000 00000", "website": "", "slug": "sample-tuition-point", "services": "Classes 6 to 12"}, {"name": "Sample Tailoring House", "category": "Tailors", "area": "New Market", "rating": "4.6", "phone": "+91 00000 00000", "website": "https://example.com", "slug": "sample-tailoring-house", "services": "Stitching; alterations"}, {"name": "Sample Mehendi Art", "category": "Mehendi", "area": "Rajabazar", "rating": "4.8", "phone": "+91 00000 00000", "website": "", "slug": "sample-mehendi-art", "services": "Bridal; events"}, {"name": "Sample Caterers", "category": "Caterers", "area": "Salt Lake", "rating": "4.8", "phone": "+91 00000 00000", "website": "", "slug": "sample-caterers", "services": "Weddings; parties; tiffin"}, {"name": "Sample Bakehouse", "category": "Bakers", "area": "Park Street", "rating": "4.8", "phone": "+91 00000 00000", "website": "", "slug": "sample-bakehouse", "services": "Cakes; snacks"}, {"name": "Sample Frames", "category": "Photographers", "area": "Gariahat", "rating": "4.4", "phone": "+91 00000 00000", "website": "https://example.com", "slug": "sample-frames", "services": "Weddings; portraits"}, {"name": "Sample Law Chamber", "category": "Lawyers", "area": "Alipore", "rating": "4.4", "phone": "+91 00000 00000", "website": "", "slug": "sample-law-chamber", "services": "Property; family; agreements"}, {"name": "Sample Print House", "category": "Printers", "area": "Sealdah", "rating": "4.0", "phone": "+91 00000 00000", "website": "", "slug": "sample-print-house", "services": "Flex; cards; xerox"}, {"name": "Sample Tours", "category": "Travel", "area": "Ripon Street", "rating": "4.3", "phone": "+91 00000 00000", "website": "", "slug": "sample-tours", "services": "Tickets; packages"}, {"name": "Sample Movers", "category": "Movers", "area": "Howrah", "rating": "4.2", "phone": "+91 00000 00000", "website": "https://example.com", "slug": "sample-movers", "services": "Packing; shifting"}], group="", cat="";
+"Daily needs":["M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2","Retail,Grocers,Gas,Water,Printers"]};
+let pros=[{"name": "Sample Electric Works", "category": "Electricians", "area": "Park Circus", "phone": "00000 00000", "website": "", "slug": "sample-electric-works", "services": "Wiring; repairs; inverters"}, {"name": "Sample Plumbing Co", "category": "Plumbers", "area": "Entally", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-plumbing-co", "services": "Leaks; fittings; pumps"}, {"name": "Sample Woodcraft", "category": "Carpenters", "area": "Behala", "phone": "00000 00000", "website": "", "slug": "sample-woodcraft", "services": "Furniture; doors; repairs"}, {"name": "Sample Interiors", "category": "Interiors", "area": "New Town", "phone": "00000 00000", "website": "", "slug": "sample-interiors", "services": "Design; modular kitchen"}, {"name": "Sample Cooling Care", "category": "Appliances", "area": "Tollygunge", "phone": "00000 00000", "website": "", "slug": "sample-cooling-care", "services": "AC; fridge; washing machine"}, {"name": "Sample Computer Clinic", "category": "Computers", "area": "Chandni Chowk", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-computer-clinic", "services": "Laptops; printers; CCTV"}, {"name": "Sample Clinic", "category": "Doctors", "area": "Topsia", "phone": "00000 00000", "website": "", "slug": "sample-clinic", "services": "General consultation"}, {"name": "Sample Physio", "category": "Physiotherapists", "area": "Salt Lake", "phone": "00000 00000", "website": "", "slug": "sample-physio", "services": "Home visits; rehab"}, {"name": "Sample Tuition Point", "category": "Tutors", "area": "Ballygunge", "phone": "00000 00000", "website": "", "slug": "sample-tuition-point", "services": "Classes 6 to 12"}, {"name": "Sample Tailoring House", "category": "Tailors", "area": "New Market", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-tailoring-house", "services": "Stitching; alterations"}, {"name": "Sample Mehendi Art", "category": "Mehendi", "area": "Rajabazar", "phone": "00000 00000", "website": "", "slug": "sample-mehendi-art", "services": "Bridal; events"}, {"name": "Sample Caterers", "category": "Caterers", "area": "Salt Lake", "phone": "00000 00000", "website": "", "slug": "sample-caterers", "services": "Weddings; parties; tiffin"}, {"name": "Sample Bakehouse", "category": "Bakers", "area": "Park Street", "phone": "00000 00000", "website": "", "slug": "sample-bakehouse", "services": "Cakes; snacks"}, {"name": "Sample Frames", "category": "Photographers", "area": "Gariahat", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-frames", "services": "Weddings; portraits"}, {"name": "Sample Law Chamber", "category": "Lawyers", "area": "Alipore", "phone": "00000 00000", "website": "", "slug": "sample-law-chamber", "services": "Property; family; agreements"}, {"name": "Sample Print House", "category": "Printers", "area": "Sealdah", "phone": "00000 00000", "website": "", "slug": "sample-print-house", "services": "Flex; cards; xerox"}, {"name": "Sample Tours", "category": "Travel", "area": "Ripon Street", "phone": "00000 00000", "website": "", "slug": "sample-tours", "services": "Tickets; packages"}, {"name": "Sample Movers", "category": "Movers", "area": "Howrah", "phone": "00000 00000", "website": "https://example.com", "slug": "sample-movers", "services": "Packing; shifting"}], group="", cat="";
 const $=id=>document.getElementById(id);
+const WEB=location.protocol.startsWith("http");
+const slug=p=>p.slug||p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const link=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
 const groupCats=g=>g==="More"?[...new Set(pros.map(p=>p.category))].filter(c=>!allCats.includes(c)):G[g][1].split(",");
@@ -107,25 +125,25 @@ document.querySelectorAll("h2,.rv,.peek").forEach(e=>reveal.observe(e));
 $("mq").innerHTML=allCats.map(c=>`<span>${c} ✦</span>`).join("").repeat(2);
 function options(){const extra=groupCats("More");
 $("cat").innerHTML='<option value="">All categories</option>'+[...allCats,...extra].map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;
-const a=$("area").value;$("area").innerHTML='<option value="">All areas</option>'+[...new Set(pros.map(p=>p.area))].filter(Boolean).sort().map(x=>`<option>${esc(x)}</option>`).join("");$("area").value=a}
+const a=$("area").value;$("area").innerHTML='<option value="">All areas</option>'+[...new Set(pros.map(p=>p.area))].filter(Boolean).sort().map(x=>`<option>${esc(x)}</option>`).join("");$("area").value=a;sync()}
 function filters(){const names=Object.keys(G).concat(groupCats("More").length?["More"]:[]);
 $("pills").innerHTML=names.map(g=>`<button class="pill" data-g="${g}" aria-pressed="${g===group}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${G[g]?G[g][0]:"M5 12h.1M12 12h.1M19 12h.1"}"/></svg>${g}</button>`).join("");
-$("chips").innerHTML=group?groupCats(group).map((c,i)=>`<button class="chip" style="animation-delay:${i*40}ms" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join(""):""}
-function draw(){const q=$("q").value.toLowerCase().trim(),a=$("area").value,r=+$("rate").value;
-const list=pros.filter(p=>(!q||(p.name+" "+p.category+" "+p.area+" "+p.services).toLowerCase().includes(q))&&(cat?p.category===cat:!group||groupCats(group).includes(p.category))&&(!a||p.area===a)&&(!r||+p.rating>=r));
+$("chips").innerHTML=group?groupCats(group).map((c,i)=>`<button class="chip" style="animation-delay:${i*40}ms" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join(""):"";sync()}
+function draw(){const q=$("q").value.toLowerCase().trim(),a=$("area").value;
+const list=pros.filter(p=>(!q||(p.name+" "+p.category+" "+p.area+" "+p.services).toLowerCase().includes(q))&&(cat?p.category===cat:!group||groupCats(group).includes(p.category))&&(!a||p.area===a));
 $("count").textContent=list.length?list.length+(list.length>1?" listings":" listing"):"No one listed here yet. Try another filter.";
-$("cards").innerHTML=list.map((p,i)=>`<article class="card rv" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-i="${pros.indexOf(p)}"><div class="av">${esc(p.name.replace("Sample ","").slice(0,2).toUpperCase())}</div><h3>${esc(p.name)}</h3><div class="meta">${esc([p.category,p.area,p.rating?"★ "+p.rating:"New"].filter(Boolean).join(" · "))}</div><button class="btn">View page</button></article>`).join("");
+$("cards").innerHTML=list.map((p,i)=>`<article class="card rv" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-i="${pros.indexOf(p)}"><div class="av">${esc(p.name.replace("Sample ","").slice(0,2).toUpperCase())}</div><h3>${esc(p.name)}</h3><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><button class="btn">View page</button></article>`).join("");
 document.querySelectorAll(".card").forEach(c=>reveal.observe(c))}
 function open_(p){const site=/^https?:\/\//i.test(p.website)?p.website:"";
-$("body").innerHTML=`<div class="av">${esc(p.name.replace("Sample ","").slice(0,2).toUpperCase())}</div><h2 id="dn" class="on">${esc(p.name)}</h2><div class="meta">${esc([p.category,p.area,p.rating?"★ "+p.rating:""].filter(Boolean).join(" · "))}</div><p>${esc(p.services)}</p><p class="meta" style="margin-top:14px">Phone: ${esc(p.phone)}<br>Website: ${site?`<a href="${esc(site)}" target="_blank" rel="noopener"><u>Visit website</u></a>`:"Not added yet"}</p><div class="row"><a class="btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,""))}">Call</a><a class="btn" target="_blank" rel="noopener" href="${link("Hi, I found "+p.name+" on CityPros")}">WhatsApp</a><button class="btn" style="background:#efe8fa" onclick="dlg.close()">Close</button></div>`;
+$("body").innerHTML=`<div class="av">${esc(p.name.replace("Sample ","").slice(0,2).toUpperCase())}</div><h2 id="dn" class="on">${esc(p.name)}</h2><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><p>${esc(p.services)}</p><p class="meta" style="margin-top:14px">Phone: ${esc(p.phone)}<br>Website: ${site?`<a href="${esc(site)}" target="_blank" rel="noopener"><u>Visit website</u></a>`:"Not added yet"}</p><div class="row"><a class="btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,""))}">Call</a><a class="btn" target="_blank" rel="noopener" href="${link("Hi, I found "+p.name+" on CityPros")}">WhatsApp</a><button class="btn" style="background:#efe8fa" onclick="dlg.close()">Close</button></div>`;
 $("dlg").showModal()}
-$("cards").onclick=e=>{const c=e.target.closest("[data-i]");if(!c)return;const p=pros[c.dataset.i];if(p.slug)history.replaceState(null,"","#"+encodeURIComponent(p.slug));open_(p)};
-$("dlg").onclose=()=>history.replaceState(null,"",location.pathname+location.search);
-const direct=()=>{const p=pros.find(p=>p.slug&&"#"+encodeURIComponent(p.slug)===location.hash);if(p&&!$("dlg").open)open_(p)};
+$("cards").onclick=e=>{const c=e.target.closest("[data-i]");if(!c)return;const p=pros[c.dataset.i];history.replaceState(null,"",(WEB?"/":"#")+encodeURIComponent(slug(p)));open_(p)};
+$("dlg").onclose=()=>history.replaceState(null,"",WEB?"/":location.pathname);
+const direct=()=>{const cur=decodeURIComponent(WEB?location.pathname.slice(1):location.hash.slice(1));const p=cur&&pros.find(p=>slug(p)===cur);if(p&&!$("dlg").open)open_(p)};
 $("pills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;group=group===b.dataset.g?"":b.dataset.g;cat="";$("cat").value="";filters();draw()};
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=cat===b.dataset.c?"":b.dataset.c;$("cat").value=cat;filters();draw()};
 $("cat").onchange=()=>{cat=$("cat").value;group=cat?Object.keys(G).find(g=>groupCats(g).includes(cat))||"More":"";filters();draw()};
-["q","area","rate"].forEach(i=>$(i).oninput=draw);
+["q","area"].forEach(i=>$(i).oninput=draw);
 /* effects: ripple, card tilt + spotlight, scroll bar */
 addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.pill,.chip");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="rip";s.style.left=e.clientX-r.left+"px";s.style.top=e.clientY-r.top+"px";b.style.position="relative";b.style.overflow="hidden";b.append(s);setTimeout(()=>s.remove(),600)});
 $("cards").onpointermove=e=>{const c=e.target.closest(".card");if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -137,13 +155,38 @@ function csv(t){const out=[[""]];let q=false;for(let i=0;i<t.length;i++){const c
 if(q){if(c==='"'){if(t[i+1]==='"'){r[r.length-1]+='"';i++}else q=false}else r[r.length-1]+=c}
 else if(c==='"')q=true;else if(c===",")r.push("");else if(c==="\n")out.push([""]);else if(c!=="\r")r[r.length-1]+=c}return out}
 function start(){options();filters();draw();direct()}
-async function load(){const id=(SHEET.match(/\/d\/([\w-]+)/)||[])[1];if(!id)return;
-try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1`);if(!res.ok)throw Error(res.status);
-const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
+async function load(){const id=(SHEET.match(/\/d\/([\w-]+)/)||[])[1];if(!id&&!SHEET.includes("script.google.com"))return;
+const pick=o=>({name:o.name,category:o.category,area:o.area,phone:o.phone,website:o.website,slug:o["page link"],services:o.services});
+try{const script=SHEET.includes("script.google.com");
+const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1`);if(!res.ok)throw Error(res.status);
+let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
 if(!h.includes("name")||!h.includes("category")||h.includes("consent"))throw Error("This is not the public sheet");
-pros=rows.map(r=>{const o=Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()]));return{name:o.name,category:o.category,area:o.area,rating:o.rating,phone:o.phone,website:o.website,slug:o["page link"],services:o.services}}).filter(p=>p.name);
+list=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
+pros=list.map(pick).filter(p=>p.name);
 $("note").textContent=pros.some(p=>p.name.startsWith("Sample"))?"Prototype: sample listings.":"";start()}
 catch(e){console.warn("Sheet not loaded, showing samples:",e.message)}}
+/* dropdowns in the page's own style */
+function sync(){for(const id of ["cat","area"]){const s=$(id),w=s.parentNode;if(!w.classList.contains("dd"))continue;
+w.querySelector(".ddb").textContent=(s.selectedOptions[0]||s.options[0]).text;
+w.querySelector(".menu").innerHTML=[...s.options].map(o=>`<button type="button" role="option" aria-selected="${o.selected}" data-v="${esc(o.value)}">${esc(o.text)}</button>`).join("")}}
+for(const id of ["cat","area"]){const s=$(id),w=document.createElement("div");w.className="dd";s.before(w);w.append(s);
+w.insertAdjacentHTML("beforeend",`<button type="button" class="ddb" aria-haspopup="listbox" aria-label="${s.getAttribute("aria-label")}"></button><div class="menu" role="listbox"></div>`);
+w.onclick=e=>{if(e.target.closest(".ddb")){const was=w.classList.contains("open");document.querySelectorAll(".dd").forEach(d=>d.classList.remove("open"));w.classList.toggle("open",!was);return}
+const o=e.target.closest("[data-v]");if(!o)return;s.value=o.dataset.v;w.classList.remove("open");s.dispatchEvent(new Event("input"));s.dispatchEvent(new Event("change"));sync()}}
+addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd").forEach(d=>d.classList.remove("open"))});
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".dd").forEach(d=>d.classList.remove("open"))});
+/* the taxi you can pick up and park */
+{const t=$("taxi"),home=t.parentNode;let g=null,raf=0,x=0,y=0;
+const put=(a,b)=>{x=Math.max(0,Math.min(a,document.documentElement.clientWidth-t.clientWidth));y=Math.max(0,b);t.style.left=x+"px";t.style.top=y+"px"};
+t.onpointerdown=e=>{e.preventDefault();cancelAnimationFrame(raf);const r=t.getBoundingClientRect();g=[e.clientX-r.left,e.clientY-r.top];
+if(!t.classList.contains("loose")){t.classList.add("loose");document.body.append(t)}put(r.left+scrollX,r.top+scrollY);t.classList.add("grab");t.setPointerCapture(e.pointerId)};
+t.onpointermove=e=>{if(!g)return;put(e.clientX+scrollX-g[0],e.clientY+scrollY-g[1]);if(e.clientY<60)scrollBy({top:-18,behavior:"instant"});else if(e.clientY>innerHeight-60)scrollBy({top:18,behavior:"instant"})};
+t.onpointerup=t.onpointercancel=()=>{if(!g)return;g=null;t.classList.remove("grab");const h=t.getBoundingClientRect().height*.97,mid=x+t.clientWidth/2;
+let floor=document.documentElement.scrollHeight;
+document.querySelectorAll(".search,.card,.pill,.chip,.step,.mq,.how,footer,h2,.legal").forEach(el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY;
+if(r.width&&mid>r.left&&mid<r.right&&top>=y+h-20&&top<floor)floor=top});
+let v=0,b=0;const fall=()=>{v+=1.2;let n=y+v;if(n+h>=floor){n=floor-h;v=b++<2?-v*.3:0}put(x,n);if(v)raf=requestAnimationFrame(fall)};fall()};
+t.ondblclick=()=>{cancelAnimationFrame(raf);t.classList.remove("loose");t.removeAttribute("style");home.append(t)}}
 start();load();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -176,7 +219,7 @@ const box=(w,h,d,m,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p);
 const dummy=new THREE.Object3D();
 function inst(g,m,list,p=S){const I=new THREE.InstancedMesh(g,m,list.length);list.forEach((a,i)=>{dummy.position.set(a[0],a[1],a[2]);dummy.scale.set(a[3]??1,a[4]??1,a[5]??1);dummy.rotation.set(0,a[6]??0,0);dummy.updateMatrix();I.setMatrixAt(i,dummy.matrix)});p.add(I);return I}
 /* ---------- Howrah Bridge: balanced cantilever truss ---------- */
-const br=new THREE.Group(); br.position.set(130,0,-260); S.add(br);
+const br=new THREE.Group(); br.position.set(0,0,-260); S.add(br);
 const D=16, W=15, beams=[], lamps=[];
 const sm=t=>t*t*(3-2*t);
 const bot=x=>{const a=Math.abs(x);return a>228?D:D+24*Math.sin(Math.min((228-a)/110,1)*Math.PI/2)};
@@ -206,7 +249,7 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  inst(new THREE.BoxGeometry(1,1,1),M(0x2b1a45,{roughness:1}),b);inst(new THREE.BoxGeometry(2.2,2.6,.3),glow(0xffb84d,1.3),w);
  box(3000,6,520,M(0x1d1230),0,0,-690)}
 /* ---------- Victoria Memorial ---------- */
-const vm=new THREE.Group(); vm.position.set(-335,9,-260); vm.rotation.y=.08; vm.scale.setScalar(1.1); S.add(vm);
+const vm=new THREE.Group(); vm.position.set(-470,9,-260); vm.rotation.y=.08; vm.scale.setScalar(1.1); S.add(vm);
 const marble=M(0xd9d3e4,{roughness:.36,metalness:.35,emissive:0x2e2030}), shade=M(0x9aa0b4,{roughness:.4,metalness:.6,emissive:0x2a1c2c}), win=glow(0xffa93a,1.05), gold=M(0xf4c22b,{metalness:.9,roughness:.25,emissive:0x8a5a00});
 const B=(w,h,d,x,y,z,m=marble)=>box(w,h,d,m,x,y,z,vm);
 B(196,6,96,0,-6,4,M(0x3a2b45));B(172,5,72,0,0,0,shade);B(166,2,68,0,3.5,0);
@@ -250,11 +293,11 @@ inst(new THREE.BoxGeometry(2.6,1.3,2.6),shade,cols.map(c=>[c[0],c[1]+c[4]/2,c[2]
  inst(new THREE.SphereGeometry(.7,6,6),glow(0xffc24a,2.4),l,vm)}
 for(const x of [-60,0,60]){const L=new THREE.PointLight(0xffb060,2200,120,2);L.position.set(x,8,48);vm.add(L)}
 /* bank, gardens, lamps, tram: same depth as the bridge */
-box(330,6,130,M(0x221a38,{roughness:1}),-390,1,-250);
-{const t=[],tr=[];for(let i=0;i<150;i++){const x=-550+rnd()*320,z=-310+rnd()*115;if(x>-450&&x<-222&&z<-200)continue;const r=3+rnd()*4.5;t.push([x,6+r,z,r,r*1.15,r]);tr.push([x,6,z,1,r,1])}
+box(330,6,130,M(0x221a38,{roughness:1}),-525,1,-250);
+{const t=[],tr=[];for(let i=0;i<150;i++){const x=-685+rnd()*320,z=-310+rnd()*115;if(x>-585&&x<-357&&z<-200)continue;const r=3+rnd()*4.5;t.push([x,6+r,z,r,r*1.15,r]);tr.push([x,6,z,1,r,1])}
  inst(new THREE.IcosahedronGeometry(1,2),M(0x20403c,{roughness:1,flatShading:true}),t);inst(new THREE.CylinderGeometry(.6,.8,1.6,6),M(0x2a1c18),tr)}
-box(320,.6,11,M(0x151022),-390,4.3,-192);for(const z of [-194,-190])box(320,.3,.4,M(0x8a8490,{metalness:.9,roughness:.3}),-390,4.8,z);
-for(let x=-540;x<-232;x+=26){box(.5,11,.5,M(0x1a1424),x,9,-186);add(new THREE.SphereGeometry(1,8,8),glow(0xffc466,2.4),x,15,-186)}
+box(320,.6,11,M(0x151022),-525,4.3,-192);for(const z of [-194,-190])box(320,.3,.4,M(0x8a8490,{metalness:.9,roughness:.3}),-525,4.8,z);
+for(let x=-675;x<-367;x+=26){box(.5,11,.5,M(0x1a1424),x,9,-186);add(new THREE.SphereGeometry(1,8,8),glow(0xffc466,2.4),x,15,-186)}
 const tram=new THREE.Group();S.add(tram);
 for(const o of [-13,13]){box(24,6.5,7.5,M(0xf4c22b,{emissive:0x4a3200}),o,9,-192,tram);box(24.4,1.6,7.8,M(0x553a79),o,6.8,-192,tram);box(22,1,6.6,M(0xf3e9dc),o,12.8,-192,tram);
  for(let i=-4;i<=4;i++)box(1.7,2.6,.2,glow(0xfff0b8,1.3),o+i*2.45,10.2,-188.2,tram);for(const w of [-8,8])add(new THREE.CylinderGeometry(1.3,1.3,8,10),M(0x111111),o+w,5.6,-192,tram).rotation.x=Math.PI/2}
@@ -264,6 +307,23 @@ const boats=[[40,-60],[150,-150],[-20,-170],[210,30]].map(([x,z],i)=>{const g=ne
  const h=add(new THREE.SphereGeometry(1,16,8,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0x4a2a22,{side:THREE.DoubleSide}),0,1,0,g);h.scale.set(12,3,3.4);
  const r=add(new THREE.CylinderGeometry(3,3,8,12,1,true,0,Math.PI),M(0xb98a4a,{side:THREE.DoubleSide}),-1,1,0,g);r.rotation.z=Math.PI/2;
  add(new THREE.SphereGeometry(.8,8,8),glow(0xffb545,3),7,3,0,g);S.add(g);return g});
+/* ---------- Shaheed Minar ---------- */
+{const g=new THREE.Group();g.position.set(455,4,-260);S.add(g);const l=[];
+ const cyl=(r1,r2,h,y,m=marble,n=16)=>add(new THREE.CylinderGeometry(r1,r2,h,n),m,0,y,0,g);
+ const ring=(y,r,n)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;l.push([Math.cos(a)*r,y,Math.sin(a)*r])}};
+ box(230,6,130,M(0x221a38,{roughness:1}),30,-3,10,g);
+ box(64,7,64,shade,0,3,0,g);box(50,7,50,marble,0,10,0,g);box(34,14,34,shade,0,20,0,g);box(38,3,38,marble,0,28,0,g);
+ for(const x of [-9,0,9]){box(5,8,.5,win,x,19,17.2,g)}
+ cyl(9,13,82,70,marble,12);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const r=box(1,82,1,shade,Math.cos(a)*11,70,Math.sin(a)*11,g)}
+ cyl(15,11,5,113,shade);cyl(15,15,1.5,116);ring(116.5,15.2,30);
+ cyl(7,8,22,128,marble,12);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;box(2,6,.6,win,Math.sin(a)*7.7,126,Math.cos(a)*7.7,g).rotation.y=a}
+ cyl(12,9,4,141,shade);cyl(12,12,1.2,143.6);ring(144,12.2,24);
+ cyl(5,5,9,149);add(new THREE.SphereGeometry(6.5,24,16,0,Math.PI*2,0,Math.PI/2),marble,0,153,0,g);add(new THREE.ConeGeometry(.8,9,8),gold,0,163,0,g);
+ ring(7,33,36);ring(29.5,21,24);
+ inst(new THREE.SphereGeometry(.8,6,6),glow(0xffc24a,2.4),l,g);
+ for(const x of [-34,34]){const L=new THREE.PointLight(0xffb060,2600,130,2);L.position.set(x,14,34);g.add(L)}
+ const t=[],tr=[];for(let i=0;i<60;i++){const x=-55+rnd()*190,z=-45+rnd()*95;if(Math.abs(x)<45)continue;const r=3+rnd()*4.5;t.push([x,r+1,z,r,r*1.15,r]);tr.push([x,0,z,1,r,1])}
+ inst(new THREE.IcosahedronGeometry(1,2),M(0x20403c,{roughness:1,flatShading:true}),t,g);inst(new THREE.CylinderGeometry(.6,.8,1.6,6),M(0x2a1c18),tr,g)}
 /* ---------- river with live reflections ---------- */
 const water=new Reflector(new THREE.PlaneGeometry(5000,5000),{textureWidth:1024,textureHeight:1024,shader:{
 uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},time:{value:0}},
@@ -283,15 +343,20 @@ const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.55,.5,.85);C.addPass(blo
 let narrow=false,pr=0,mx=0;
 function size(){const w=cv.clientWidth,h=cv.clientHeight;narrow=w/h<.9;R.setSize(w,h,false);C.setSize(w,h);cam.aspect=w/h;cam.fov=narrow?60:42;cam.updateProjectionMatrix()}
 new ResizeObserver(()=>{size();frame(last)}).observe(cv);
-addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5,{passive:true});
+const clamp=v=>Math.max(-.5,Math.min(.5,v));
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||hero.contains(e.target))mx=clamp(e.clientX/innerWidth-.5)},{passive:true});
+const tilt=e=>{if(e.gamma!=null)mx=clamp(e.gamma/50)};
+addEventListener('deviceorientation',tilt);
+if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)addEventListener('click',()=>DeviceOrientationEvent.requestPermission().catch(()=>{}),{once:true});
 let last=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(ms){const t=ms/1000,dt=Math.min((ms-last)/1000,.05)||0;last=ms;
  const r=hero.getBoundingClientRect(),target=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1);pr+=(target-pr)*(still?1:.08);const k=sm(pr);
- const A=narrow?[V(-190,75,760),V(-190,80,-260)]:[V(5,58,455),V(5,84,-260)];
- const Z=narrow?[V(-160,62,730),V(-170,60,-260)]:[V(-10,46,420),V(0,52,-260)];
- cam.position.lerpVectors(A[0],Z[0],k);cam.position.x+=mx*22+(still?0:Math.sin(t*.12)*7);cam.lookAt(A[1].clone().lerp(Z[1],k));
+ const A=narrow?[V(0,75,720),V(0,80,-260)]:[V(0,62,660),V(0,88,-260)];
+ const Z=narrow?[V(0,62,470),V(0,68,-260)]:[V(55,50,250),V(-10,72,-260)];
+ cam.position.lerpVectors(A[0],Z[0],k);const look=A[1].clone().lerp(Z[1],k),pan=narrow?Math.max(-440,Math.min(440,mx*640+(still?0:Math.sin(t*.22)*300))):mx*70;
+ cam.position.x+=pan+(still?0:Math.sin(t*.12)*7);if(narrow)look.x+=pan;cam.lookAt(look);
  cars.forEach(([g,v])=>{g.position.x+=v*dt;if(g.position.x>375)g.position.x=-375;if(g.position.x<-375)g.position.x=375});
- tram.position.x=-530+((t*14+100)%280);
+ tram.position.x=-665+((t*14+100)%280);
  boats.forEach((b,i)=>{b.position.y=.8+Math.sin(t*1.3+i)*.35;b.rotation.z=Math.sin(t+i)*.02;b.position.x+=dt*(i%2?-2:2)});
  water.material.uniforms.time.value=t;
  hero.style.setProperty('--k',pr.toFixed(3));
