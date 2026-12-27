@@ -1,7 +1,7 @@
 {
  "name": "CityPros Kolkata",
  "short_name": "CityPros",
- "description": "Find trusted professionals in Kolkata and call or WhatsApp them directly.",
+ "description": "Find local professionals in Kolkata and call or WhatsApp them directly.",
  "start_url": "/",
  "display": "standalone",
  "background_color": "#FFF8E1",
