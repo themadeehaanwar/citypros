@@ -87,8 +87,15 @@ section>.w{position:relative}.alp{width:230px;height:230px}
 .fg .logo{margin-bottom:14px;line-height:1.2}.fg>div:first-child{line-height:1.9}.fg>div:first-child .logo{line-height:1.2}
 @media(max-width:760px){.alp{width:150px;height:150px}.peek svg{width:200px}#taxi.loose{width:165px}}
 .alp{opacity:.2}
+.mq{background:linear-gradient(90deg,#F4C22B,#FFD85A,#F4C22B);color:#3A215A}
+.btn.yl{background:linear-gradient(110deg,#FFD85A,#F4C22B 40%,#f09a2a);color:#2A1744}
+.step:hover{background:#ffffff14;scale:1}
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:8px}
+#page{position:fixed;inset:0;z-index:40;overflow:auto;background:#fff6d9;padding:20px 0 60px}#page[hidden]{display:none}
+#page .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+#taxi.loose{z-index:60}
 </style></head><body><div class="bar"></div><svg width="0" height="0" style="position:absolute"><symbol id="alp" viewBox="-100 -100 200 200"><g fill="none" stroke="currentColor" stroke-width="1.4"><g transform="rotate(0)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(30)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(60)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(90)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(120)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(150)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(180)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(210)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(240)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(270)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(300)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(330)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><circle r="10"/><circle r="16"/><circle r="42"/></g></symbol></svg><header id="hero"><div class="stick"><canvas id="scene" role="img" aria-label="3D evening view of Howrah Bridge, Victoria Memorial, a tram and boats on the Hooghly"></canvas><div class="veil"></div>
-<nav class="w"><div class="logo">City<b>Pros</b></div><a class="btn wa" data-msg="I want to list my work on CityPros">List your work</a></nav>
+<nav class="w"><div class="logo">City<b>Pros</b></div><a class="btn yl wa" data-msg="I want to list my work on CityPros">List your work</a></nav>
 <div class="copy"><div class="bn">কলকাতার ভরসা</div><h1>Kolkata's trusted pros,<em>one link away.</em></h1><a class="btn" href="#find">Find a pro</a></div>
 <div class="cap"><h2>From the heart of the city</h2><p>Find trusted people in your own neighbourhood.</p></div></div></header>
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
@@ -97,7 +104,7 @@ section>.w{position:relative}.alp{width:230px;height:230px}
 <div class="search rv"><input id="q" type="search" placeholder="Name, profession or service" aria-label="Name, profession or service">
 <select id="cat" aria-label="Category"></select><select id="area" aria-label="Area"></select></div>
 <div class="pills rv" id="pills"></div><div class="chips" id="chips"></div></div></section>
-<section style="padding-top:0"><svg class="alp" style="left:24px;bottom:24px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp" x="-100" y="-100" width="200" height="200"/></svg><div class="w"><h2>Pros near you</h2><p class="meta" id="count" aria-live="polite"></p><div class="cards" id="cards"></div></div></section>
+<section style="padding-top:0"><svg class="alp" style="left:24px;bottom:24px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp" x="-100" y="-100" width="200" height="200"/></svg><div class="w"><h2>Browse by profession</h2><p class="meta" id="count" aria-live="polite"></p><div class="cards" id="cards"></div></div></section>
 <div class="peek w"><svg id="taxi" viewBox="0 0 260 130" aria-hidden="true"><defs>
 <linearGradient id="yl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset=".55" stop-color="#F7C11E"/><stop offset="1" stop-color="#C98A0A"/></linearGradient>
 <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b9bcc6"/><stop offset="1" stop-color="#73757f"/></linearGradient>
@@ -125,13 +132,14 @@ section>.w{position:relative}.alp{width:230px;height:230px}
 <div class="step rv"><b>1</b>Send us your details and photos on WhatsApp.</div>
 <div class="step rv"><b>2</b>We design your page and you approve it.</div>
 <div class="step rv"><b>3</b>Share your own link with every customer.</div></div>
-<a class="btn wa" data-msg="Hi, I want to know more about CityPros">Chat on WhatsApp</a></div></section>
+<a class="btn yl wa" data-msg="Hi, I want to know more about CityPros">Chat on WhatsApp</a></div></section>
 </main>
 <footer><div class="w"><div class="fg">
 <div><div class="logo">City<b>Pros</b></div>Kolkata's trusted pros, one link away.<br><span id="note">Prototype: sample listings.</span></div>
-<div><b>Explore</b><a href="#find">Find a pro</a><a href="#hero">Back to top</a></div>
-<div><b>Get listed</b><a class="wa" data-msg="I want to list my work on CityPros">List your work</a><a class="wa" data-msg="Hi, I want to know more about CityPros">Contact on WhatsApp</a><a href="tel:+917595868655">+91 75958 68655</a></div></div>
+<div><b>Explore</b><a href="#find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg>Find a pro</a><a href="#hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>Back to top</a></div>
+<div><b>Get listed</b><a class="wa" data-msg="I want to list my work on CityPros"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>List your work</a><a class="wa" data-msg="Hi, I want to know more about CityPros"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.500L3 21l4.600-1.2A9 9 0 1 0 12 3zM8.500 8c.5 4 3.500 7 7.500 7.500l1-1.800-2.400-1.2-1 1.2c-1.600-.7-2.800-1.900-3.500-3.500l1.2-1-1.2-2.400z"/></svg>Contact on WhatsApp</a></div></div>
 <div class="legal"><span>© 2026 CityPros. All rights reserved.</span><span>Created by <strong>Madeeha Anwar</strong> &amp; <strong>Faiz Anwar</strong></span></div></div></footer>
+<div id="page" hidden><div class="w"><div class="top"><button class="btn" id="back">← All professions</button><div class="logo">City<b>Pros</b></div></div><h2 id="ptitle" class="on"></h2><p class="meta" id="pcount"></p><div class="cards" id="plist"></div></div></div>
 <dialog id="dlg" aria-labelledby="dn"><div id="body"></div></dialog>
 <script>
 // EDIT HERE
@@ -155,7 +163,7 @@ const WEB=location.protocol.startsWith("http");
 const slug=p=>p.slug||p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const link=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
-const groupCats=g=>g==="More"?[...new Set(pros.map(p=>p.category))].filter(c=>!allCats.includes(c)):G[g][1].split(",");
+const groupCats=g=>g==="More"?[...new Set(pros.map(p=>p.category))].filter(c=>c&&!allCats.includes(c)&&!G[c]):G[g][1].split(",");
 const allCats=Object.values(G).flatMap(g=>g[1].split(","));
 document.querySelectorAll(".wa").forEach(a=>{a.href=link(a.dataset.msg);a.target="_blank";a.rel="noopener"});
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");reveal.unobserve(e.target)}}),{threshold:.15});
@@ -164,7 +172,7 @@ document.querySelectorAll("h2,.rv,.peek").forEach(e=>reveal.observe(e));
 $("mq").innerHTML=allCats.map(c=>`<span>${c} ✦</span>`).join("").repeat(2);
 const PH={Electricians:29491360,Plumbers:6419128,Carpenters:37178416,Interiors:6322359,Appliances:5463581,Computers:7639374,Doctors:8376307,Physiotherapists:4506074,Tutors:5212354,Tailors:5830689,Mehendi:33452609,Caterers:36916402,Bakers:40918274,Photographers:33273434,Decorators:37828118,Accountants:7054402,Lawyers:8693379,Travel:5405598,Movers:4554242,Retail:26309839,Printers:6620972};
 const GP={Home:6322359,Repairs:5463581,Health:8376307,Education:5212354,Fashion:5830689,Food:36916402,Events:37828118,Finance:7054402,Legal:8693379,Travel:5405598,"Daily needs":26309839};
-function pic(p){const g=Object.keys(G).find(k=>G[k][1].split(",").includes(p.category)),id=PH[p.category]||GP[g]||26309839;
+function pic(p){const g=G[p.category]?p.category:Object.keys(G).find(k=>G[k][1].split(",").includes(p.category)),id=PH[p.category]||GP[g]||26309839;
 const src=/^https:\/\//.test(p.photo||"")?p.photo:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=320&fit=crop`;
 return `<div class="pic"><img src="${esc(src)}" alt="${esc(p.category)}" loading="lazy" onerror="this.remove()"></div>`}
 function options(){const extra=groupCats("More");
@@ -172,33 +180,62 @@ $("cat").innerHTML='<option value="">All categories</option>'+[...allCats,...ext
 const a=$("area").value;$("area").innerHTML='<option value="">All areas</option>'+[...new Set(pros.map(p=>p.area))].filter(Boolean).sort().map(x=>`<option>${esc(x)}</option>`).join("");$("area").value=a;sync()}
 function filters(){const names=Object.keys(G).concat(groupCats("More").length?["More"]:[]);
 $("pills").innerHTML=names.map(g=>`<button class="pill" data-g="${g}" aria-pressed="${g===group}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${G[g]?G[g][0]:"M5 12h.1M12 12h.1M19 12h.1"}"/></svg>${g}</button>`).join("");
-$("chips").innerHTML=group?groupCats(group).map((c,i)=>`<button class="chip" style="animation-delay:${i*40}ms" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join(""):"";sync()}
-function draw(){const q=$("q").value.toLowerCase().trim(),a=$("area").value;
-const list=pros.filter(p=>(!q||(p.name+" "+p.category+" "+p.area+" "+p.services).toLowerCase().includes(q))&&(cat?p.category===cat:!group||groupCats(group).includes(p.category))&&(!a||p.area===a));
-$("count").textContent=list.length?list.length+(list.length>1?" listings":" listing"):"No one listed here yet. Try another filter.";
-$("cards").innerHTML=list.map((p,i)=>`<article class="card rv" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-i="${pros.indexOf(p)}">${pic(p)}<h3>${esc(p.name)}</h3><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><button class="btn">View page</button></article>`).join("");
-document.querySelectorAll(".card").forEach(c=>reveal.observe(c))}
-function open_(p){const site=/^https?:\/\//i.test(p.website)?p.website:"";
+sync()}
+const sl=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+let prof="",pushed=false;
+const inGroup=(p,g)=>p.category===g||groupCats(g).includes(p.category);
+const bizCard=(p,i)=>`<article class="card rv" tabindex="0" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-i="${pros.indexOf(p)}">${pic(p)}<h3>${esc(p.name)}</h3><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><button class="btn">View page</button></article>`;
+const profCard=(c,n,i)=>`<article class="card rv" tabindex="0" style="transition-delay:0s,0s,${i%3*.08}s,${i%3*.08}s" data-prof="${esc(c)}">${pic({category:c})}<h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div><button class="btn">Browse</button></article>`;
+function fill(el,html){$(el).innerHTML=html;$(el).querySelectorAll(".card").forEach(c=>reveal.observe(c))}
+function draw(){const q=$("q").value.toLowerCase().trim(),a=$("area").value,here=pros.filter(p=>!a||p.area===a);
+const head=document.querySelector("#cards").parentNode.querySelector("h2");
+head.textContent=q?"Search results":"Browse by profession";
+if(q){const list=here.filter(p=>(p.name+" "+p.category+" "+p.area+" "+p.services).toLowerCase().includes(q));
+$("count").textContent=list.length?list.length+(list.length>1?" listings":" listing"):"Nothing found. Try another word or area.";fill("cards",list.map(bizCard).join(""));return}
+const have=[...new Set(here.map(p=>p.category).filter(Boolean))];
+const list=group?[...new Set([...(group==="More"?[]:groupCats(group)),...have.filter(c=>inGroup({category:c},group))])]:have;
+const n=c=>here.filter(p=>p.category===c).length;list.sort((x,y)=>!!n(y)-!!n(x));
+$("count").textContent=list.length?list.length+(list.length>1?" professions":" profession"):"No one listed here yet. Try another area.";
+fill("cards",list.map((c,i)=>profCard(c,n(c),i)).join(""))}
+function showProf(c){prof=c;const a=$("area").value,list=pros.filter(p=>p.category===c&&(!a||p.area===a));
+$("ptitle").textContent=c;$("pcount").textContent=list.length?list.length+(list.length>1?" listings":" listing")+(a?" in "+a:""):"No one listed here yet"+(a?" in "+a:"")+".";
+fill("plist",list.map(bizCard).join(""));$("page").hidden=false;document.body.style.overflow="hidden"}
+function hideProf(){prof="";$("page").hidden=true;document.body.style.overflow=""}
+const url=s=>(WEB?"/":"#")+s,home=()=>WEB?"/":location.pathname;
+function openProf(c){history.pushState(null,"",url("browse/"+sl(c)));pushed=true;showProf(c);$("page").scrollTop=0}
+function route(){const cur=decodeURIComponent(WEB?location.pathname.slice(1):location.hash.slice(1));
+if($("dlg").open)$("dlg").close();
+if(cur.startsWith("browse/")){const c=[...allCats,...pros.map(p=>p.category),...Object.keys(G)].find(c=>sl(c)===cur.slice(7));if(c)return showProf(c)}
+hideProf();const p=cur&&pros.find(p=>slug(p)===cur);if(p)open_(p)}
+const site_=w=>/^https?:\/\//i.test(w)?w:/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(w||"")?"https://"+w:"";
+function canon(p){const c=(p.category||"").trim(),low=c.toLowerCase();
+const hit=allCats.find(x=>x.toLowerCase()===low||x.toLowerCase()===low+"s");if(hit)return{...p,category:hit};
+const g=Object.keys(G).find(x=>x.toLowerCase()===low);if(!g)return{...p,category:c};
+const s=(p.services||"").toLowerCase();return{...p,category:G[g][1].split(",").find(x=>s.includes(x.toLowerCase().replace(/s$/,"")))||g}}
+function open_(p){const site=site_(p.website);
 $("body").innerHTML=`${pic(p)}<h2 id="dn" class="on">${esc(p.name)}</h2><div class="meta">${esc([p.category,p.area].filter(Boolean).join(" · "))}</div><p>${esc(p.services)}</p><p class="meta" style="margin-top:14px">Phone: ${esc(p.phone)}<br>Website: ${site?`<a href="${esc(site)}" target="_blank" rel="noopener"><u>Visit website</u></a>`:"Not added yet"}</p><div class="row"><a class="btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,""))}">Call</a><a class="btn" target="_blank" rel="noopener" href="${link("Hi, I found "+p.name+" on CityPros")}">WhatsApp</a><button class="btn" style="background:#efe8fa;color:#2A1744" onclick="dlg.close()">Close</button></div>`;
 $("dlg").showModal()}
-$("cards").onclick=e=>{const c=e.target.closest("[data-i]");if(!c)return;const p=pros[c.dataset.i];history.replaceState(null,"",(WEB?"/":"#")+encodeURIComponent(slug(p)));open_(p)};
-$("dlg").onclose=()=>history.replaceState(null,"",WEB?"/":location.pathname);
-const direct=()=>{const cur=decodeURIComponent(WEB?location.pathname.slice(1):location.hash.slice(1));const p=cur&&pros.find(p=>slug(p)===cur);if(p&&!$("dlg").open)open_(p)};
-$("pills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;group=group===b.dataset.g?"":b.dataset.g;cat="";$("cat").value="";filters();draw()};
-$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=cat===b.dataset.c?"":b.dataset.c;$("cat").value=cat;filters();draw()};
-$("cat").onchange=()=>{cat=$("cat").value;group=cat?Object.keys(G).find(g=>groupCats(g).includes(cat))||"More":"";filters();draw()};
-["q","area"].forEach(i=>$(i).oninput=draw);
+function pickCard(c){if(c.dataset.prof)return openProf(c.dataset.prof);const p=pros[c.dataset.i];history.replaceState(null,"",url(encodeURIComponent(slug(p))));open_(p)}
+addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pickCard(c)});
+addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))pickCard(e.target)});
+$("dlg").onclose=()=>history.replaceState(null,"",prof?url("browse/"+sl(prof)):home());
+$("back").onclick=()=>{if(pushed){pushed=false;history.back()}else{history.replaceState(null,"",home());hideProf()}};
+addEventListener("popstate",route);
+$("pills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;group=group===b.dataset.g?"":b.dataset.g;cat="";$("cat").value="";$("q").value="";filters();draw()};
+$("cat").onchange=()=>{const c=$("cat").value;cat="";$("cat").value="";sync();if(c)openProf(c)};
+$("q").oninput=()=>{if($("q").value&&group){group="";filters()}draw()};
+$("area").oninput=draw;
 /* effects: ripple, card tilt + spotlight, scroll bar */
 addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.pill,.chip");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="rip";s.style.left=e.clientX-r.left+"px";s.style.top=e.clientY-r.top+"px";b.style.position="relative";b.style.overflow="hidden";b.append(s);setTimeout(()=>s.remove(),600)});
-$("cards").onpointermove=e=>{const c=e.target.closest(".card");if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-c.style.cssText+=`;--x:${x*100}%;--y:${y*100}%;--ry:${(x-.5)*9}deg;--rx:${(.5-y)*9}deg`};
-$("cards").onpointerout=e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}};
+addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.cssText+=`;--x:${x*100}%;--y:${y*100}%;--ry:${(x-.5)*9}deg;--rx:${(.5-y)*9}deg`});
+addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
 addEventListener("scroll",()=>document.querySelector(".bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
 /* Google Sheet */
 function csv(t){const out=[[""]];let q=false;for(let i=0;i<t.length;i++){const c=t[i],r=out[out.length-1];
 if(q){if(c==='"'){if(t[i+1]==='"'){r[r.length-1]+='"';i++}else q=false}else r[r.length-1]+=c}
 else if(c==='"')q=true;else if(c===",")r.push("");else if(c==="\n")out.push([""]);else if(c!=="\r")r[r.length-1]+=c}return out}
-function start(){options();filters();draw();direct()}
+function start(){options();filters();draw();route()}
 async function load(){const id=(SHEET.match(/\/d\/([\w-]+)/)||[])[1];if(!id&&!SHEET.includes("script.google.com"))return;
 const pick=o=>({name:o.name,category:o.category,area:o.area,phone:o.phone,website:o.website,slug:o["page link"],services:o.services,photo:o.photo});
 try{const script=SHEET.includes("script.google.com");
@@ -206,7 +243,7 @@ const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}
 let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
 if(!h.includes("name")||!h.includes("category")||h.includes("consent"))throw Error("This is not the public sheet");
 list=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
-pros=list.map(pick).filter(p=>p.name);
+pros=list.map(pick).filter(p=>p.name).map(canon);
 $("note").textContent=pros.some(p=>p.name.startsWith("Sample"))?"Prototype: sample listings.":"";start()}
 catch(e){console.warn("Sheet not loaded, showing samples:",e.message)}}
 /* dropdowns in the page's own style */
@@ -227,8 +264,13 @@ if(!t.classList.contains("loose")){t.classList.add("loose");document.body.append
 t.onpointermove=e=>{if(!g)return;put(e.clientX+scrollX-g[0],e.clientY+scrollY-g[1]);if(e.clientY<60)scrollBy({top:-18,behavior:"instant"});else if(e.clientY>innerHeight-60)scrollBy({top:18,behavior:"instant"})};
 t.onpointerup=t.onpointercancel=()=>{if(!g)return;g=null;t.classList.remove("grab");const h=t.getBoundingClientRect().height*.97,mid=x+t.clientWidth/2;
 let floor=document.documentElement.scrollHeight;
-document.querySelectorAll(".search,.card,.pill,.chip,.step,.mq,.how,footer,h2,.legal").forEach(el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY;
-if(r.width&&mid>r.left&&mid<r.right&&top>=y+h-20&&top<floor)floor=top});
+const page=$("page").hidden?null:$("page"),root=page||document.body,tops=[];
+const add=(r,top)=>{if(r.width&&r.height&&mid>r.left&&mid<r.right)tops.push(top+scrollY)};
+root.querySelectorAll(".search,.card,.pill,.step,.mq,.how,footer,.btn").forEach(el=>{const r=el.getBoundingClientRect();add(r,r.top)});
+const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),range=document.createRange();
+for(let node;(node=walk.nextNode());){const el=node.parentElement;if(!node.textContent.trim()||el.closest("script,style,svg,select,dialog,.menu,.mq,#hero,.card,.step,.search,.btn,.pill"+(page?"":",#page")))continue;
+range.selectNodeContents(node);for(const r of range.getClientRects())add(r,r.top+r.height*.2)}
+for(const top of tops)if(top>=y+h-20&&top<floor)floor=top;
 let v=0,b=0;const fall=()=>{v+=1.2;let n=y+v;if(n+h>=floor){n=floor-h;v=b++<2?-v*.3:0}put(x,n);if(v)raf=requestAnimationFrame(fall)};fall()};
 t.ondblclick=()=>{cancelAnimationFrame(raf);t.classList.remove("loose");t.removeAttribute("style");home.append(t)}}
 start();load();
