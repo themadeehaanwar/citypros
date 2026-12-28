@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="description" content="Find local professionals in Kolkata and call or WhatsApp them directly."><meta name="theme-color" content="#3A1463">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
@@ -321,7 +321,7 @@ const yes=p=>/^(yes|y|true)$/i.test((p.verified||"").trim());
 const img=s=>/^https:\/\//i.test(s)?s:(WEB?"/":"")+"photos/"+encodeURIComponent(s);
 const face=p=>p.photo?`<img class="face" src="${esc(img(p.photo))}" alt="" onerror="this.style.visibility='hidden'">`:pic(p).replace('class="pic"','class="pic face"');
 const tel=p=>String(p.phone||"").replace(/[^\d+]/g,"");
-const waTo=p=>{let d=tel(p).replace(/\D/g,"");if(d.length===10)d="91"+d;return "https://wa.me/"+d};
+const waTo=p=>{let d=tel(p).replace(/\D/g,"");if(d.length===10)d="91"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi "+p.name+", I found you on CityPros. I'd like to ask about your work.")};
 const contact=p=>`<div class="row"><a class="btn" href="tel:${esc(tel(p))}">Call</a><a class="btn yl" target="_blank" rel="noopener" href="${esc(waTo(p))}">WhatsApp</a>${site_(p.website)?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(site_(p.website))}">Website</a>`:""}</div>`;
 const meta=p=>esc([p.category,p.area].filter(Boolean).join(" · "));
 const IC={call:"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4q0 2-2 2A16 16 0 0 1 3 6q0-2 2-2z",wa:"M12 3a9 9 0 0 0-7.800 13.500L3 21l4.600-1.2A9 9 0 1 0 12 3zM8.500 8c.5 4 3.500 7 7.500 7.500l1-1.800-2.400-1.2-1 1.2c-1.600-.7-2.800-1.900-3.500-3.500l1.2-1-1.2-2.400z",web:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18",map:"M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z",share:"M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.600 10.500l6.800-3M8.600 13.500l6.800 3",ig:"M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.300 6.700v.01",in:"M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2zM8 10v7M8 7v.01M12 17v-7M12 13q0-3 2.500-3t2.500 3v4"};
@@ -384,7 +384,8 @@ $("cards").className="cards rows";fill("cards",names.map(g=>{const n=here.filter
 return `<article class="card line rv" tabindex="0" data-prof="${esc(g)}"><div><h3>${esc(g)}</h3><div class="meta">${loading&&!pros.length?"Loading…":n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:FACE[g]})}</article>`}).join(""))}
 function addFoot(){if($("page").querySelector("footer"))return;const f=document.querySelector("footer").cloneNode(true);f.innerHTML=f.innerHTML.replace(/lg1/g,"lg3");
 f.addEventListener("click",e=>{const a=e.target.closest('a[href="#find"],a[href="#hero"]');if(!a)return;e.preventDefault();history.replaceState(null,"",home());hideProf();document.querySelector(a.getAttribute("href")).scrollIntoView()});$("page").appendChild(f)}
-function showPage(title,sub,html,cls,back){$("page").classList.toggle("profile",cls==="biz-page");$("ptitle").textContent=title;$("pcount").textContent=sub;$("plist").className=cls;fill("plist",html);$("back").textContent=back;$("page").hidden=false;document.body.style.overflow="hidden";addFoot();$("page").scrollTop=0}
+const HOME_T=document.title;
+function showPage(title,sub,html,cls,back){$("page").classList.toggle("profile",cls==="biz-page");$("ptitle").textContent=title;document.title=(cls==="biz-page"?title:title+" in Kolkata")+" | CityPros";$("pcount").textContent=sub;$("plist").className=cls;fill("plist",html);$("back").textContent=back;$("page").hidden=false;document.body.style.overflow="hidden";addFoot();$("page").scrollTop=0}
 function showProf(c){prof=c;if(G[c]||c==="More"){const a=$("area").value,n=x=>pros.filter(p=>p.category===x&&(!a||p.area===a)).length,l=[...groupCats(c)].sort(abc);
 return showPage(c,loading&&!pros.length?"Loading…":a?"In "+a:"Choose a profession",l.map(x=>profCard(x,n(x))).join(""),"cards rows","← Back")}
 const a=$("area").value,list=pros.filter(p=>p.category===c&&(!a||p.area===a));
@@ -426,7 +427,7 @@ const r=await (await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text
 catch(x){say("Could not send. Please try again.")}btn.disabled=false}
 addEventListener("click",e=>{const a=e.target.closest("[data-join]");if(!a)return;e.preventDefault();go("join");showJoin()});
 
-function hideProf(){prof="";$("page").hidden=true;document.body.style.overflow=""}
+function hideProf(){document.title=HOME_T;prof="";$("page").hidden=true;document.body.style.overflow=""}
 const url=s=>(WEB?"/":"#")+s,home=()=>WEB?"/":location.pathname;
 const go=s=>history.pushState({d:(history.state?.d||0)+1},"",url(s));
 function openProf(c){go("browse/"+sl(c));showProf(c)}
@@ -577,7 +578,7 @@ const pin=$("pin");addEventListener("scroll",()=>{const gone=q.getBoundingClient
 pin.onclick=()=>{bring();q.focus({preventScroll:true});pin.hidden=true}}
 function showBiz(p){const works=items(p.works),sv=items(p.services),prices=items(p.prices),map=site_(p.map)||(p.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address):"");
 const about=p.about||`${p.name} is listed under ${p.category}${p.area?" in "+p.area:""}, Kolkata.`;
-const ask=x=>waTo(p)+"?text="+encodeURIComponent("Hi, I found you on CityPros. I want to ask about "+x);
+const ask=x=>waTo(p).split("?")[0]+"?text="+encodeURIComponent("Hi "+p.name+", I found you on CityPros. I'd like to ask about "+x+".");
 const used=new Set(),price=x=>{const i=prices.findIndex((l,i)=>!used.has(i)&&l.toLowerCase().startsWith(x.toLowerCase()));if(i<0)return"";used.add(i);return prices[i].slice(x.length).replace(/^\s*[:\-–]\s*/,"")};
 const rows=sv.map((x,i)=>{const c=price(x);return `<a class="srow${i>5?" xtra":""}" target="_blank" rel="noopener" href="${esc(ask(x))}"><span>${esc(x)}${c?`<small>${esc(c)}</small>`:""}</span><b>Ask →</b></a>`}).join("");
 const rest=prices.filter((l,i)=>!used.has(i));
@@ -587,7 +588,7 @@ const groups=[];ph.slice(1).forEach(o=>{const n=o.g||"Photos";let x=groups.find(
 const extra=(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"")+(map?act("map","Directions",map):"")+act("share","Share this page","https://wa.me/?text="+encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p)));
 const row=(a,b)=>b?`<p><b>${a}:</b> ${esc(b)}</p>`:"";
 showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${named(p)}</h1><p class="hl">${head(p,'<i class="sep"></i>')}</p><p>${p.area?esc(p.area)+", ":""}Kolkata</p></div></header>
-<div class="fact"><div class="fbtn"><a class="w" target="_blank" rel="noopener" href="${esc(ask("your work."))}">WhatsApp</a><a class="c" href="tel:${esc(tel(p))}">Call</a></div>
+<div class="fact"><div class="fbtn"><a class="w" target="_blank" rel="noopener" href="${esc(ask("your work"))}">WhatsApp</a><a class="c" href="tel:${esc(tel(p))}">Call</a></div>
 <div class="fx">${extra}</div></div>
 <p class="about">${esc(about)}</p>
 ${ph.length?pic_(ph[0],"lead"):""}
