@@ -321,7 +321,7 @@ ${works.length?`<section class="box"><h3>Work</h3><div class="works">${works.map
 <section class="box"><h3>Contact</h3><dl>${row("Phone",p.phone)}${row("Address",p.address)}${row("Area",p.area)}</dl></section>
 `,"biz-page","← Back")}
 /* join form. ENDPOINT = the Google Apps Script web app link */
-const ENDPOINT="";
+const ENDPOINT="https://script.google.com/macros/s/AKfycbxCMdU34VQtmn9349jNUTqdBOtVvJiRiA7qIVvE40h4S46LS9p6pdOBF801yL2zxIHqlw/exec";
 function showJoin(){prof="";const f=(n,l,x="")=>`<label>${l}<input name="${n}" ${x}></label>`;
 showPage("Join CityPros","Only your name and phone number are needed.",`<form class="join" id="jf">
 ${f("name","Name or business name *",'required maxlength="80" autocomplete="name"')}
