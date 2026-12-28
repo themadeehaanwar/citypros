@@ -425,8 +425,26 @@ const d={name:v("name"),phone:v("phone"),category:v("category"),area:v("area"),a
 if(!ENDPOINT){window.open(link("I want to be listed on CityPros.\n"+Object.entries(d).filter(([k,x])=>x&&k!=="company").map(([k,x])=>k+": "+x).join("\n")),"_blank");return say("WhatsApp will open. Press send there to finish.")}
 btn.disabled=true;say("Sending…");
 try{const file=F.elements.photo?.files[0];if(file)d.photo=await shrink(file);
-const r=await (await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})).json();if(!r.ok)throw Error();F.reset();$("jm").innerHTML='<span class="sentok" aria-hidden="true">✓</span>Thank you! We will check your details and add you soon.';$("jm").scrollIntoView({block:"center"})}
+const r=await (await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})).json();if(!r.ok)throw Error();showPlans(F,d)}
 catch(x){say("Could not send. Please try again.")}btn.disabled=false}
+function showPlans(F,d){const n=esc(d.name),work=esc([d.category,d.area].filter(Boolean).join(" · ")||"Your work · Kolkata"),ini=esc(d.name.trim().charAt(0).toUpperCase()),face=d.photo?`<img src="data:image/jpeg;base64,${d.photo}" alt="">`:ini,
+want="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I'm "+d.name+". I just sent my details to CityPros and I'm interested in the Featured listing (₹99 a year). My number: "+d.phone),
+box=document.createElement("div");box.className="cmp";
+box.innerHTML=`<p class="ok"><span class="sentok" aria-hidden="true">✓</span>Thank you, ${n}! We will check your details and add you soon.</p>
+<h3>Here is how you could look</h3>
+<h4>Free listing <b>₹0</b></h4>
+<div class="pv free"><strong>${n}</strong><small>${work}</small><small>${esc(d.phone)}</small><div class="pb"><span>Call</span><span>WhatsApp</span></div></div>
+<h4>Featured page <b>₹99 a year</b></h4>
+<div class="pv feat"><div class="ph"><i>${face}</i><div><strong>${n} <em>✓</em></strong><small>${work}</small></div></div>
+<div class="pbody"><div class="pb"><span class="g">WhatsApp</span><span>Call</span></div>
+<p>${esc(d.about||"A short, well written description of your work goes here.")}</p>
+<h5>Photos of your work</h5><div class="tiles"><u>Photo</u><u>Photo</u><u>Photo</u></div>
+<h5>Services and prices</h5><div class="ln">Your first service<span>Ask →</span></div><div class="ln">Your second service<span>Ask →</span></div></div></div>
+<ul><li>Your own page and link to share</li><li>Your photos, services and prices</li><li>A tick beside your name</li><li>Shown above free listings</li></ul>
+<a class="btn yl" target="_blank" rel="noopener" href="${esc(want)}">I'm interested</a>
+<button type="button" class="btn ghost">Stay with free</button>
+<p class="meta">Nothing to pay now. We will talk to you on WhatsApp first. Your free listing stays free either way.</p>`;
+F.replaceWith(box);box.querySelector("button").onclick=()=>{box.innerHTML='<p class="ok"><span class="sentok" aria-hidden="true">✓</span>All set! Your free listing is on its way.</p>'};$("page").scrollTop=0}
 addEventListener("click",e=>{const a=e.target.closest("[data-join]");if(!a)return;e.preventDefault();go("join");showJoin()});
 
 function hideProf(){document.title=HOME_T;prof="";$("page").hidden=true;document.body.style.overflow=""}
@@ -794,7 +812,7 @@ disclaimer:["Disclaimer",`<p>CityPros is a directory. It only helps you find and
 <p>Listing details come from the people listed and may be incomplete or out of date. Please check them yourself before you hire, book, pay or follow anyone's advice, especially for medical, legal or financial matters.</p>
 <p>Any deal or dealing is directly between you and that person. CityPros is not a party to it and is not responsible for any loss or dispute arising from it.</p>
 <p>A listing is not an advertisement claim by CityPros, and it is not medical, legal or financial advice.</p>`],
-terms:["Listing terms & removal",`<p>Listing is free at present.</p>
+terms:["Listing terms & removal",`<p>A basic listing is free. A Featured page is optional and costs ₹99 a year. Nothing is charged on this website: we confirm with you on WhatsApp before any payment.</p>
 <p>By saying yes, you confirm that the details are yours (or that you may share them), that they are true, and that your work is lawful and you are allowed to be listed under your profession's rules.</p>
 <p>We may edit, decline or remove any listing.</p>
 <h3>Removal or correction</h3><p>Message ${C} from the listed number. No reason needed.</p>
@@ -806,6 +824,13 @@ document.getElementById("lawx").onclick=()=>d.close();
 d.onclick=e=>{if(e.target===d)d.close()};
 open(location.hash.slice(1));})();
 </script>
+<style>.cmp{display:grid;gap:12px;max-width:460px;margin:auto;width:100%;text-align:center}.cmp .ok{font-weight:700}.cmp h3{margin:6px 0 0}.cmp h4{margin:8px 0 0;display:flex;justify-content:space-between;text-align:left;font-size:15px}
+.pv{border-radius:22px;overflow:hidden;text-align:left;background:#fffaf3;border:1px solid #dccdf5}.pv strong{display:block;font-size:19px;line-height:1.25}.pv small{display:block;font-size:13px;opacity:.8}.pv.free{padding:16px}
+.pb{display:flex;gap:8px;margin-top:12px}.pb span{flex:1;text-align:center;padding:9px;border-radius:12px;background:#4b2a75;color:#fff;font-weight:700;font-size:13px}.pb span.g{background:linear-gradient(#f8e7b4,#e9c56a);color:#241340}
+.feat{box-shadow:0 14px 36px rgba(36,19,64,.22);border:2px solid #e9c56a}.ph{display:flex;gap:14px;align-items:center;padding:26px 18px 34px;background:linear-gradient(#140a2a,#3a215a 60%,#9a628f);color:#fff}.ph i{flex:0 0 72px;height:72px;border-radius:50%;overflow:hidden;background:#e9c56a;color:#241340;display:grid;place-items:center;font:800 30px 'Plus Jakarta Sans',sans-serif;font-style:normal}.ph img{width:100%;height:100%;object-fit:cover}.ph em{font-style:normal;font-size:12px;background:#ffc62b;color:#241340;border-radius:50%;padding:1px 5px;vertical-align:middle}
+.pbody{padding:4px 16px 16px}.pbody p{font-size:14px;margin:12px 0}.pbody h5{margin:12px 0 6px;font-size:13px}.tiles{display:flex;gap:8px}.tiles u{flex:1;aspect-ratio:1;border:2px dashed #c9b4ec;border-radius:12px;display:grid;place-items:center;text-decoration:none;font-size:12px;opacity:.7}.ln{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eadff9;font-size:14px}
+.cmp button.ghost{background:transparent!important;border:2px solid #4b2a75!important;color:#4b2a75!important;box-shadow:none!important}
+.cmp ul{list-style:none;padding:0;margin:0;text-align:left;font-size:14px}.cmp li::before{content:"✓ ";color:#b8860b;font-weight:800}</style>
 <style>#ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:420px;margin:auto;background:#1d1036;color:#fff;border-radius:14px;padding:12px 14px;font:500 13px/1.45 'Plus Jakarta Sans',sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 #ck[hidden]{display:none}#ck div{justify-content:center;gap:12px}#ck div button{flex:0 0 132px}#ck{padding-top:24px!important}#ck .ckx{position:absolute;top:4px;right:6px;flex:none;border:0;padding:6px 8px;background:none;color:#cbbfe0;font-size:14px;line-height:1}
 @media(prefers-reduced-motion:no-preference){#ck:not([hidden]){animation:ckin .7s ease-out both}#ck .ckw,#ck button[data-v=yes]{display:inline-block;animation:ckwig .8s ease-in-out 1s 1}#ck button[data-v=yes]{animation-name:cknudge}}
@@ -840,7 +865,7 @@ else if(h.startsWith("https://wa.me/")){let m="";try{m=new URL(h).searchParams.g
 const hi=m.match(/^Hi (.+?), I found you on CityPros\. I'd like to ask about (.+?)\.$/);
 if(h.startsWith("https://wa.me/?")){ev="share_tap";name=m.split(" on CityPros:")[0]}
 else if(hi){name=hi[1];if(hi[2]==="your work")ev="whatsapp_tap";else{ev="ask_tap";item=hi[2]}}
-else ev="contact_citypros_tap"}
+else ev=m.includes("Featured listing")?"featured_interest":"contact_citypros_tap"}
 if(ev){const d=[ev,{listing:(name||"CityPros").trim(),item}];choice==="yes"?gtag("event",...d):held.push(d)}},true)})();
 </script>
 </body></html>
