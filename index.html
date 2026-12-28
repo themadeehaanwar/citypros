@@ -406,22 +406,25 @@ ${works.length?`<section class="box"><h3>Work</h3><div class="works">${works.map
 /* join form. ENDPOINT = the Google Apps Script web app link */
 const ENDPOINT="https://script.google.com/macros/s/AKfycbxCMdU34VQtmn9349jNUTqdBOtVvJiRiA7qIVvE40h4S46LS9p6pdOBF801yL2zxIHqlw/exec";
 function showJoin(){prof="";const f=(n,l,x="")=>`<label>${l}<input name="${n}" ${x}></label>`;
-showPage("Join CityPros","Only your name and phone number are needed.",`<form class="join" id="jf">
+showPage("Join CityPros","Name, phone, profession and area are needed.",`<form class="join" id="jf">
 ${f("name","Name or business name *",'required maxlength="80" autocomplete="name"')}
 ${f("phone","Phone number *",'required type="tel" maxlength="20" autocomplete="tel"')}
-${f("category","Profession",'list="jc" maxlength="60" placeholder="e.g. Tailors"')}<datalist id="jc">${allCats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-${f("area","Area",'maxlength="60" placeholder="All areas you serve, e.g. Park Circus, Ballygunge"')}
+${f("category","Profession *",'required list="jc" maxlength="60" placeholder="Pick or type, e.g. Tailors"')}<datalist id="jc">${allCats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+<fieldset class="ja"><legend>Areas you serve * <small>(tick one or more)</small></legend><div>${["All Kolkata",...AL.map(a=>a.n).sort((a,b)=>a.localeCompare(b)),"Other"].map(a=>`<label><input type="checkbox" name="areas" value="${esc(a)}"><span>${esc(a)}</span></label>`).join("")}</div><input name="other" maxlength="60" placeholder="Type your area" aria-label="Other area" hidden></fieldset>
 <label>Tell us about your work<textarea name="about" rows="4" maxlength="600" placeholder="What do you do? Which services do you offer?"></textarea></label>
 ${f("website","Website or social link",'maxlength="200"')}
 ${ENDPOINT?f("photo","Photo <small>(it will be shown on your listing)</small>",'type="file" accept="image/*"'):""}
 <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 <small>By sending this, you agree to CityPros publishing these details. You can ask us to remove them anytime.</small>
 <button class="btn yl" type="submit">${ENDPOINT?"Send my details":"Send on WhatsApp"}</button><p id="jm" class="meta" role="status"></p></form>`,"joinbox","← Back");
-$("jf").onsubmit=sendJoin}
+$("jf").onsubmit=sendJoin;$("jf").addEventListener("change",e=>{if(e.target.value==="Other"){const o=$("jf").elements.other;o.hidden=!e.target.checked;o.required=e.target.checked}})}
 const shrink=file=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.82).split(",")[1])};i.onerror=no;i.src=URL.createObjectURL(file)});
 async function sendJoin(e){e.preventDefault();const F=e.target,v=n=>(F.elements[n]?.value||"").trim(),say=m=>$("jm").textContent=m,btn=F.querySelector("button");
 if(v("phone").replace(/\D/g,"").length<10)return say("Please enter a 10-digit phone number.");
-const d={name:v("name"),phone:v("phone"),category:v("category"),area:v("area"),about:v("about"),website:v("website"),company:v("company")};
+const areas=[...F.querySelectorAll("[name=areas]:checked")].map(x=>x.value==="Other"?v("other"):x.value).filter(Boolean);
+if(!v("category"))return say("Please add your profession.");
+if(!areas.length)return say("Please tick at least one area.");
+const d={name:v("name"),phone:v("phone"),category:v("category"),area:areas.join(", "),about:v("about"),website:v("website"),company:v("company")};
 if(!ENDPOINT){window.open(link("I want to be listed on CityPros.\n"+Object.entries(d).filter(([k,x])=>x&&k!=="company").map(([k,x])=>k+": "+x).join("\n")),"_blank");return say("WhatsApp will open. Press send there to finish.")}
 btn.disabled=true;say("Sending…");
 try{const file=F.elements.photo?.files[0];if(file)d.photo=await shrink(file);
@@ -824,7 +827,8 @@ document.getElementById("lawx").onclick=()=>d.close();
 d.onclick=e=>{if(e.target===d)d.close()};
 open(location.hash.slice(1));})();
 </script>
-<style>.cmp{display:grid;gap:12px;max-width:460px;margin:auto;width:100%;text-align:center}.cmp .ok{font-weight:700}.cmp h3{margin:6px 0 0}.cmp h4{margin:8px 0 0;display:flex;justify-content:space-between;text-align:left;font-size:15px}
+<style>.join fieldset.ja{border:0;padding:0;margin:0;min-width:0}.ja legend{font-weight:700;font-size:14px;margin-bottom:8px}.ja>div{display:flex;flex-wrap:wrap;gap:8px;max-height:190px;overflow:auto;padding:10px;border:1px solid #d9c8f3;border-radius:14px;background:#fff}.join .ja label{display:block;position:relative;font-weight:500}.join .ja label input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.ja span{display:block;padding:7px 12px;border:1px solid #d9c8f3;border-radius:99px;font-size:13px;cursor:pointer}.ja input:checked+span{background:#4b2a75;border-color:#4b2a75;color:#fff}.ja input:checked+span::before{content:"✓ "}.ja input:focus-visible+span{outline:2px solid #e9c56a}.ja>input{width:100%;margin-top:8px}
+.cmp{display:grid;gap:12px;max-width:460px;margin:auto;width:100%;text-align:center}.cmp .ok{font-weight:700}.cmp h3{margin:6px 0 0}.cmp h4{margin:8px 0 0;display:flex;justify-content:space-between;text-align:left;font-size:15px}
 .pv{border-radius:22px;overflow:hidden;text-align:left;background:#fffaf3;border:1px solid #dccdf5}.pv strong{display:block;font-size:19px;line-height:1.25}.pv small{display:block;font-size:13px;opacity:.8}.pv.free{padding:16px}
 .pb{display:flex;gap:8px;margin-top:12px}.pb span{flex:1;text-align:center;padding:9px;border-radius:12px;background:#4b2a75;color:#fff;font-weight:700;font-size:13px}.pb span.g{background:linear-gradient(#f8e7b4,#e9c56a);color:#241340}
 .feat{box-shadow:0 14px 36px rgba(36,19,64,.22);border:2px solid #e9c56a}.ph{display:flex;gap:14px;align-items:center;padding:26px 18px 34px;background:linear-gradient(#140a2a,#3a215a 60%,#9a628f);color:#fff}.ph i{flex:0 0 72px;height:72px;border-radius:50%;overflow:hidden;background:#e9c56a;color:#241340;display:grid;place-items:center;font:800 30px 'Plus Jakarta Sans',sans-serif;font-style:normal}.ph img{width:100%;height:100%;object-fit:cover}.ph em{font-style:normal;font-size:12px;background:#ffc62b;color:#241340;border-radius:50%;padding:1px 5px;vertical-align:middle}
