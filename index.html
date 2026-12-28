@@ -806,8 +806,12 @@ d.onclick=e=>{if(e.target===d)d.close()};
 open(location.hash.slice(1));})();
 </script>
 <style>#ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:420px;margin:auto;background:#1d1036;color:#fff;border-radius:14px;padding:12px 14px;font:500 13px/1.45 'Plus Jakarta Sans',sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35)}
-#ck[hidden]{display:none}#ck{text-align:center}#ck p{margin:0 0 6px;text-wrap:balance}#ck div{display:flex;gap:8px;margin-top:10px}#ck button{flex:1;padding:9px;border-radius:999px;border:1px solid #e9c56a;background:none;color:#fff;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}#ck button[data-v=yes]{background:linear-gradient(#f8e7b4,#e9c56a);color:#241340}</style>
-<div id="ck" role="dialog" aria-label="Cookie choice" hidden><p>Chai comes with biscuits, websites come with cookies.</p><p>Hope you don't mind one. 🍪</p><p><small>It helps us count visits and taps · <a href="#privacy" data-l="privacy" style="color:#f8e7b4">Privacy policy</a></small></p><div><button type="button" data-v="no">No, thank you</button><button type="button" data-v="yes">Sure</button></div></div>
+#ck[hidden]{display:none}#ck div{justify-content:center;gap:12px}#ck div button{flex:0 0 132px}#ck{padding-top:24px!important}#ck .ckx{position:absolute;top:4px;right:6px;flex:none;border:0;padding:6px 8px;background:none;color:#cbbfe0;font-size:14px;line-height:1}
+@media(prefers-reduced-motion:no-preference){#ck:not([hidden]){animation:ckin .7s ease-out both}#ck .ckw,#ck button[data-v=yes]{display:inline-block;animation:ckwig .8s ease-in-out 1s 1}#ck button[data-v=yes]{animation-name:cknudge}}
+@keyframes ckin{from{transform:translateY(130%);opacity:0}70%{transform:translateY(-8px);opacity:1}to{transform:none}}
+@keyframes cknudge{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(1px)}}
+@keyframes ckwig{20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}#ck{text-align:center}#ck p{margin:0 0 6px;text-wrap:balance}#ck div{display:flex;gap:8px;margin-top:10px}#ck button{flex:1;padding:9px;border-radius:999px;border:1px solid #e9c56a;background:none;color:#fff;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}#ck button[data-v=yes]{background:linear-gradient(#f8e7b4,#e9c56a);color:#241340}</style>
+<div id="ck" role="dialog" aria-label="Cookie choice" hidden><button type="button" class="ckx" aria-label="Close">✕</button><p>Chai comes with biscuits, websites come with cookies.</p><p>Hope you don't mind one. <span class="ckw">🍪</span></p><p><small>It helps us count visits and taps · <a href="#privacy" data-l="privacy" style="color:#f8e7b4">Privacy policy</a></small></p><div><button type="button" data-v="no">No, thank you</button><button type="button" data-v="yes">Sure</button></div></div>
 <script>
 (()=>{const ID="G-V9M98DH7GH",KEY="cp-cookies",box=document.getElementById("ck");let on=false,choice="";
 try{choice=localStorage.getItem(KEY)||""}catch(e){}
@@ -816,12 +820,18 @@ function start(){window["ga-disable-"+ID]=false;if(on)return;on=true;
 const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
 gtag("js",new Date());gtag("config",ID,{allow_google_signals:false,allow_ad_personalization_signals:false})}
 function stop(){window["ga-disable-"+ID]=true;document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>n.startsWith("_ga")).forEach(n=>{for(const d of ["",";domain="+location.hostname,";domain=."+location.hostname])document.cookie=n+"=;max-age=0;path=/"+d})}
-if(choice==="yes")start();else if(!choice)box.hidden=false;
+let waiting=!choice;const held=[],pages=[];
+function note(){setTimeout(()=>{if(waiting&&pages.at(-1)?.page_location!==location.href)pages.push({page_location:location.href,page_title:document.title})},300)}
+const push=history.pushState;history.pushState=function(...a){push.apply(this,a);note()};addEventListener("popstate",note);note();
+function send(){pages.filter((p,i)=>i<pages.length-1||p.page_location!==location.href).forEach(p=>gtag("event","page_view",p));held.forEach(h=>gtag("event",...h));drop()}
+function drop(){waiting=false;pages.length=0;held.length=0}
+if(choice==="yes")start();else if(!choice)setTimeout(()=>{if(waiting)box.hidden=false},5000);
 document.addEventListener("click",e=>{const t=e.target.closest?e.target:e.target.parentElement;if(!t)return;
-const b=t.closest("#ck button");if(b){choice=b.dataset.v;try{localStorage.setItem(KEY,choice)}catch(x){}box.hidden=true;choice==="yes"?start():stop();return}
+const b=t.closest("#ck button[data-v]");if(b){choice=b.dataset.v;try{localStorage.setItem(KEY,choice)}catch(x){}box.hidden=true;if(choice==="yes"){start();send()}else{drop();stop()}return}
+if(t.closest("#ck .ckx")){box.hidden=true;drop();return}
 const l=t.closest("[data-l]");if(l&&!l.onclick){e.preventDefault();[...document.querySelectorAll('[data-l="'+l.dataset.l+'"]')].find(x=>x.onclick)?.click();return}
 if(t.closest("[data-cookies]")){e.preventDefault();e.stopPropagation();document.querySelectorAll("dialog[open]").forEach(d=>d.close());box.hidden=false;return}
-const a=t.closest("a[href]");if(!a||choice!=="yes")return;
+const a=t.closest("a[href]");if(!a||(choice!=="yes"&&!waiting))return;
 const h=a.getAttribute("href"),card=a.closest("article"),page=document.getElementById("page");
 let ev="",name="",item="";
 if(h.startsWith("tel:")){ev="call_tap";name=card?.querySelector("h3")?.textContent||(page.classList.contains("profile")?document.getElementById("ptitle").textContent:"")}
@@ -830,6 +840,6 @@ const hi=m.match(/^Hi (.+?), I found you on CityPros\. I'd like to ask about (.+
 if(h.startsWith("https://wa.me/?")){ev="share_tap";name=m.split(" on CityPros:")[0]}
 else if(hi){name=hi[1];if(hi[2]==="your work")ev="whatsapp_tap";else{ev="ask_tap";item=hi[2]}}
 else ev="contact_citypros_tap"}
-if(ev)gtag("event",ev,{listing:(name||"CityPros").trim(),item})},true)})();
+if(ev){const d=[ev,{listing:(name||"CityPros").trim(),item}];choice==="yes"?gtag("event",...d):held.push(d)}},true)})();
 </script>
 </body></html>
