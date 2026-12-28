@@ -254,7 +254,7 @@ if(!own&&!id)return `<div class="pic emo" role="img" aria-label="${esc(p.categor
 const src=own?p.photo:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=320&fit=crop`;
 return `<div class="pic"><img src="${esc(src)}" alt="${esc(p.category)}" loading="lazy" onerror="this.remove()"></div>`}
 function options(){const extra=groupCats("More");
-$("cat").innerHTML='<option value="">All categories</option>'+[...allCats,...extra].map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;
+$("cat").innerHTML='<option value="">All categories</option>'+[...allCats,...extra].sort(abc).map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;
 const a=$("area").value;$("area").innerHTML='<option value="">All areas</option>'+[...new Set(pros.map(p=>p.area))].filter(Boolean).sort().map(x=>`<option>${esc(x)}</option>`).join("");$("area").value=a;sync()}
 function filters(){const names=Object.keys(G).concat(groupCats("More").length?["More"]:[]);
 $("pills").innerHTML=names.map(g=>`<button class="pill" data-g="${g}" aria-pressed="${g===group}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${G[g]?G[g][0]:"M5 12h.1M12 12h.1M19 12h.1"}"/></svg>${g}</button>`).join("");
@@ -282,7 +282,8 @@ const items=s=>String(s||"").split(String(s).includes(";")?/[;\n]+/:/[,\n]+/).ma
 const bizCard=p=>yes(p)?`<article class="card biz full rv" tabindex="0" data-i="${pros.indexOf(p)}">${face(p)}<div><h3>${named(p)}</h3><div class="meta">${head(p,"<br>")}${p.area?"<br>"+esc(p.area):""}<br><b>${esc(p.phone)}</b></div></div><div class="tags">${items(p.services).slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="row">${act("call","Call","tel:"+tel(p),"",false)}${act("wa","WhatsApp",waTo(p))}<span class="go">View page ›</span></div></article>`
 :`<article class="card biz plain rv"><div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}</div></div></article>`;
 const profCard=(c,n)=>`<article class="card line rv" tabindex="0" data-prof="${esc(c)}"><div><h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:c})}</article>`;
-const order=l=>[...l].sort((a,b)=>yes(b)-yes(a));
+const abc=(a,b)=>String(a).localeCompare(String(b),'en',{sensitivity:'base'});
+const order=l=>[...l].sort((a,b)=>yes(b)-yes(a)||abc(a.name,b.name));
 function fill(el,html){$(el).innerHTML=html;$(el).querySelectorAll(".card").forEach(c=>reveal.observe(c))}
 /* search that understands related words and forgives spelling */
 const REL=[ // [words people type, what that should also match]
@@ -327,7 +328,7 @@ $("count").textContent=loading&&!pros.length?"Loading listings…":"Pick a group
 $("cards").className="cards rows";fill("cards",names.map(g=>{const n=here.filter(p=>groupCats(g).includes(p.category)).length;
 return `<article class="card line rv" tabindex="0" data-prof="${esc(g)}"><div><h3>${esc(g)}</h3><div class="meta">${loading&&!pros.length?"Loading…":n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:FACE[g]})}</article>`}).join(""))}
 function showPage(title,sub,html,cls,back){$("page").classList.toggle("profile",cls==="biz-page");$("ptitle").textContent=title;$("pcount").textContent=sub;$("plist").className=cls;fill("plist",html);$("back").textContent=back;$("page").hidden=false;document.body.style.overflow="hidden";$("page").scrollTop=0}
-function showProf(c){prof=c;if(G[c]||c==="More"){const a=$("area").value,n=x=>pros.filter(p=>p.category===x&&(!a||p.area===a)).length,l=[...groupCats(c)].sort((x,y)=>!!n(y)-!!n(x));
+function showProf(c){prof=c;if(G[c]||c==="More"){const a=$("area").value,n=x=>pros.filter(p=>p.category===x&&(!a||p.area===a)).length,l=[...groupCats(c)].sort(abc);
 return showPage(c,loading&&!pros.length?"Loading…":a?"In "+a:"Choose a profession",l.map(x=>profCard(x,n(x))).join(""),"cards rows","← Back")}
 const a=$("area").value,list=pros.filter(p=>p.category===c&&(!a||p.area===a));
 showPage(c,list.length?list.length+(list.length>1?" listings":" listing")+(a?" in "+a:""):"No one listed here yet"+(a?" in "+a:"")+".",order(list).map(bizCard).join(""),"cards","← Back")}
@@ -476,17 +477,17 @@ const all=rest?find(rest,pros):pros,list=inSel(all,sel),where=[...sel].join(", "
 if(list.length)return show(countIn(list,sel,where),listHTML(list,sel));
 if(all.length)return show("Nothing near "+where+" yet. Showing all areas.",order(all).map(bizCard).join(""));
 return show("Nothing found. Try another word.","")}
-const names=Object.keys(G).concat(groupCats("More").length?["More"]:[]),here=inSel(pros);
+const names=Object.keys(G).sort(abc).concat(groupCats("More").length?["More"]:[]),here=inSel(pros);
 $("count").textContent=loading&&!pros.length?"Loading listings…":SEL.size?"In and around "+[...SEL].join(", "):"Pick a group";
 $("cards").className="cards rows";fill("cards",names.map(g=>{const n=here.filter(p=>groupCats(g).includes(p.category)).length;
 return `<article class="card line rv" tabindex="0" data-prof="${esc(g)}"><div><h3>${esc(g)}</h3><div class="meta">${loading&&!pros.length?"Loading…":n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:FACE[g]})}</article>`}).join(""))}
 function showProf(c){prof=c;const where=[...SEL].join(", ");
-if(G[c]||c==="More"){const n=x=>inSel(pros.filter(p=>p.category===x)).length,l=[...groupCats(c)].sort((x,y)=>!!n(y)-!!n(x));
+if(G[c]||c==="More"){const n=x=>inSel(pros.filter(p=>p.category===x)).length,l=[...groupCats(c)].sort(abc);
 return showPage(c,loading&&!pros.length?"Loading…":where?"In and around "+where:"Choose a profession",l.map(x=>profCard(x,n(x))).join(""),"cards rows","← Back")}
 const all=pros.filter(p=>p.category===c),list=inSel(all),none=!list.length&&all.length;
 showPage(c,none?"Nothing near "+where+" yet. Showing all areas.":list.length?countIn(list,SEL,where):"No one listed here yet.",none?order(all).map(bizCard).join(""):listHTML(list),"cards","← Back")}
 function options(){const extra=groupCats("More");
-$("cat").innerHTML='<option value="">All professions</option>'+[...allCats,...extra].map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;sync();areaMenu()}
+$("cat").innerHTML='<option value="">All professions</option>'+[...allCats,...extra].sort(abc).map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;sync();areaMenu()}
 /* several areas at once */
 function areaMenu(){$("areab").textContent=SEL.size?(SEL.size>2?SEL.size+" areas":[...SEL].join(", ")):"All areas";
 $("areal").innerHTML=`<button type="button" data-near>📍 Near me</button><button type="button" data-all>All areas</button>`+[...AL].sort((a,b)=>a.n.localeCompare(b.n)).map(a=>`<label><input type="checkbox" value="${a.n}"${SEL.has(a.n)?" checked":""}> ${a.n}</label>`).join("")}
