@@ -158,6 +158,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}dt{color:#6
 @keyframes pulse{0%{box-shadow:0 0 0 0 #1f9d5599;transform:scale(.8)}60%{transform:scale(1.05)}100%{box-shadow:0 0 0 22px #1f9d5500;transform:scale(1)}}
 #jm{text-align:center}
 img[src$="#logo"]{object-fit:contain!important;background:#fff!important;padding:10px!important;box-sizing:border-box}
+.qw,.ms{position:relative;min-width:0}@media(max-width:700px){.search .qw{grid-column:1/-1}}.qw input{width:100%;box-sizing:border-box}
+.ms .ddb{min-height:52px}
+#areal,#sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--l);border-radius:14px;box-shadow:0 14px 34px #2a174033;max-height:320px;overflow:auto;padding:6px;text-align:left}
+#areal[hidden],#sug[hidden],#pin[hidden]{display:none}
+#areal label,#areal button,#sug button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;background:none;color:var(--i);font:500 16px 'Baloo Da 2',Manrope,sans-serif;text-align:left;cursor:pointer}
+#areal input{width:20px;height:20px;min-height:0;accent-color:#6b3fa0}
+#sug button{justify-content:space-between}#sug small{opacity:.6}
+.sec{grid-column:1/-1;margin:14px 0 0}
+#pin{position:fixed;top:10px;left:12px;right:12px;z-index:35;min-height:52px;border:1px solid var(--l);border-radius:40px;background:#fff;color:var(--i);box-shadow:0 10px 28px #2a174040;font:600 17px 'Baloo Da 2',Manrope,sans-serif;text-align:left;padding:0 20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 </style></head><body><div class="bar"></div><svg width="0" height="0" style="position:absolute"><symbol id="alp" viewBox="-100 -100 200 200"><g fill="none" stroke="currentColor" stroke-width="1.4"><g transform="rotate(0)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(30)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(60)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(90)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(120)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(150)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(180)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(210)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(240)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(270)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(300)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><g transform="rotate(330)"><path d="M0-42C16-58 14-76 0-88C-14-76-16-58 0-42Z"/><circle cy="-95" r="3"/><path d="M0-18C8-26 7-34 0-40C-7-34-8-26 0-18Z"/></g><circle r="10"/><circle r="16"/><circle r="42"/></g></symbol></svg><header id="hero"><div class="stick"><canvas id="scene" role="img" aria-label="3D evening view of Howrah Bridge, Victoria Memorial, a tram and boats on the Hooghly"></canvas><div class="veil"></div>
 <nav class="w"><div class="logo"><svg class="lm" viewBox="45 35 365 400" aria-hidden="true"><mask id="lg0" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="460"><rect width="440" height="460" fill="#fff"/><circle cx="200" cy="190" r="102" fill="#000"/><path d="M200 190L392.800 -39.800L493.400 126.400Z" fill="#000"/><path d="M150 248L200 298L368 122" fill="none" stroke="#000" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/></mask>
 <path mask="url(#lg0)" fill="#FFF8E1" d="M200 430L82.900 283.750A150 150 0 1 1 317.100 283.750Z"/>
@@ -339,8 +348,8 @@ function showJoin(){prof="";const f=(n,l,x="")=>`<label>${l}<input name="${n}" $
 showPage("Join CityPros","Only your name and phone number are needed.",`<form class="join" id="jf">
 ${f("name","Name or business name *",'required maxlength="80" autocomplete="name"')}
 ${f("phone","Phone number *",'required type="tel" maxlength="20" autocomplete="tel"')}
-${f("category","Profession / category",'list="jc" maxlength="60" placeholder="e.g. Tailors"')}<datalist id="jc">${allCats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-${f("area","Area",'maxlength="60" placeholder="e.g. Park Circus"')}
+${f("category","Profession",'list="jc" maxlength="60" placeholder="e.g. Tailors"')}<datalist id="jc">${allCats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+${f("area","Area",'maxlength="60" placeholder="All areas you serve, e.g. Park Circus, Ballygunge"')}
 <label>Tell us about your work<textarea name="about" rows="4" maxlength="600" placeholder="What do you do? Which services do you offer?"></textarea></label>
 ${f("website","Website or social link",'maxlength="200"')}
 ${ENDPOINT?f("photo","Photo <small>(it will be shown on your listing)</small>",'type="file" accept="image/*"'):""}
@@ -408,7 +417,7 @@ loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);
 start()}
 catch(e){console.warn("Sheet not loaded, showing samples:",e.message)}}
 /* dropdowns in the page's own style */
-function sync(){for(const id of ["cat","area"]){const s=$(id),w=s.parentNode;if(!w.classList.contains("dd"))continue;
+function sync(){for(const id of ["cat","area"]){const s=$(id),w=s.parentNode;if(!w.classList.contains("dd")||!s.options.length)continue;
 w.querySelector(".ddb").textContent=(s.selectedOptions[0]||s.options[0]).text;
 w.querySelector(".menu").innerHTML=[...s.options].map(o=>`<button type="button" role="option" aria-selected="${o.selected}" data-v="${esc(o.value)}">${esc(o.text)}</button>`).join("")}}
 for(const id of ["cat","area"]){const s=$(id),w=document.createElement("div");w.className="dd";s.before(w);w.append(s);
@@ -420,6 +429,94 @@ addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".d
 /* tap the taxi: it drives off to the right, returns from the left, stops where it was */
 {const t=$("taxi");let run=false;t.onclick=()=>{if(run)return;run=true;const r=t.getBoundingClientRect(),b=t.parentNode.getBoundingClientRect(),out=b.right-r.left,inn=b.left-r.right,x=v=>({transform:`translateX(${v}px)`});
 t.animate([x(0),{...x(out),offset:.5},{...x(inn),offset:.501},x(0)],{duration:3200,easing:"linear"}).onfinish=()=>run=false}}
+/* neighbourhoods: name, lat, lon, pincodes, other spellings / landmarks */
+const AREAS=[["Park Circus",22.539,88.370,"700017","parkcircus,shamshulhuda,shamsul huda,warsi lane"],
+["Beniapukur",22.545,88.370,"700014","beniapukur,beni pukur,vidyapith,vidyapeeth,gora chand,tanti bagan,jannagar"],
+["Entally",22.556,88.372,"700014","entally"],["Karaya",22.538,88.366,"700019","karaya"],["Ballygunge",22.527,88.364,"700019","ballygunge,ballygunj,ballygumge,balligunge"],
+["Topsia",22.540,88.385,"700039,700046","topsia"],["Tiljala",22.533,88.386,"700039","tiljala,ponchonno,panchanna"],["Picnic Garden",22.526,88.387,"700039","picnic garden"],
+["Tangra",22.553,88.388,"700015","tangra,dhapa"],["Taltala",22.558,88.357,"700016","taltala,talltala,jora girja"],["Park Street",22.552,88.354,"700016,700071","park street,theatre r"],
+["Sealdah",22.567,88.371,"700009","sealdah"],["Rajabazar",22.576,88.372,"700009","rajabazar,raja bazar"],["College Street",22.575,88.363,"700073","college street"],
+["EM Bypass",22.530,88.398,"700107","em bypass,e m bypass"],["Kidderpore",22.541,88.323,"700023","kidderpore,khidderpore,ekbalpore"],["Metiabruz",22.535,88.265,"700024","metiabruz,metia bruj,garden reach"],
+["New Town",22.580,88.460,"700156","newtown,new town"],["Salt Lake",22.585,88.415,"700064,700091","salt lake,saltlake"]];
+const RADIUS=2.5, SEL=new Set();
+const AL=AREAS.map(a=>({n:a[0],y:a[1],x:a[2],pins:a[3].split(","),al:[a[0].toLowerCase(),...a[4].split(",")]}));
+const AN=Object.fromEntries(AL.map(a=>[a.n,a]));
+const km=(a,b)=>Math.hypot((a.y-b.y)*111,(a.x-b.x)*103);
+function areasOf(p){const t=(p.area+" "+(p.address||"")).toLowerCase(),named=AL.filter(a=>a.al.some(w=>t.includes(w))),pins=t.match(/\b700\s?\d{3}\b/g)||[];
+return[...new Set([...named,...AL.filter(a=>pins.some(n=>a.pins.includes(n.replace(/\s/,""))))])]}
+/* 0 in the chosen area (or same pincode), 1 nearby, 2 area not given, -1 too far */
+function tier(p,sel){const mine=areasOf(p);if(!mine.length)return String(p.area||"").trim()?-1:2;
+const S=[...sel].map(n=>AN[n]);if(mine.some(m=>S.some(s=>s===m||m.pins.some(x=>s.pins.includes(x)))))return 0;
+return mine.some(m=>S.some(s=>km(s,m)<=RADIUS))?1:-1}
+function listHTML(list,sel=SEL){if(!sel.size)return order(list).map(bizCard).join("");
+const t=[[],[],[]];list.forEach(p=>{const n=tier(p,sel);if(n>=0)t[n].push(p)});
+return["","Nearby","Area not given"].map((h,i)=>t[i].length?(h?`<h3 class="sec">${h}</h3>`:"")+order(t[i]).map(bizCard).join(""):"").join("")}
+const inSel=(list,sel=SEL)=>sel.size?list.filter(p=>tier(p,sel)>=0):list;
+const nL=n=>n+(n===1?" listing":" listings");
+function countIn(list,sel,where){if(!sel.size)return nL(list.length);const u=list.filter(p=>tier(p,sel)===2).length,k=list.length-u;
+return (k?nL(k)+" in and around "+where:"None listed in "+where+" yet")+(u?" · "+u+" with area not given":"")}
+/* everyday words */
+REL.push(["darzi darji dorji","tailor"],["mistri mistry mistiri","mason|carpenter|plumber|electrician|painter"],["bijli wiring","electrician"],["nai hajam","barber"],["halwai bawarchi","cater|cook"],["rangwala rang","painter"],["dawai medicine chemist","pharmac|medical"],["kirana ration","grocer"],["gaadi gadi","driver|taxi|vehicle"]);
+/* a typed name ignores every filter */
+function byName(q){const t=words(q);if(!t.join("").length||t.join("").length<3)return[];
+if([...allCats,...Object.keys(G)].some(c=>{const w=words(c);return t.every(x=>w.some(y=>y.startsWith(x)||x.startsWith(y)))}))return[];
+if(REL.some(([k])=>t.some(x=>k.split(" ").includes(x))))return[];
+return pros.filter(p=>{const w=words(p.name);return t.every(x=>w.some(y=>y.startsWith(x)))})}
+/* "doctor in park circus" or "plumber 700014" */
+function split(q){let s=" "+q.toLowerCase()+" ";const found=new Set();
+AL.forEach(a=>a.al.forEach(w=>{if(s.includes(" "+w+" ")){found.add(a.n);s=s.replace(" "+w+" "," ")}}));
+(s.match(/\b700\d{3}\b/g)||[]).forEach(n=>{AL.filter(a=>a.pins.includes(n)).forEach(a=>found.add(a.n));s=s.replace(n," ")});
+return{rest:s.replace(/\b(in|near|at|around)\b/g," ").trim(),found}}
+function draw(){const q=$("q").value.toLowerCase().trim();
+const head=document.querySelector("#cards").parentNode.querySelector("h2");head.textContent=q?"Search results":"Browse by profession";
+if(q){const show=(msg,html)=>{$("count").textContent=msg;$("cards").className="cards";fill("cards",html)};
+const named=byName(q);if(named.length)return show(nL(named.length)+" by name, all areas",order(named).map(bizCard).join(""));
+const{rest,found}=split(q),sel=found.size?found:SEL;
+const all=rest?find(rest,pros):pros,list=inSel(all,sel),where=[...sel].join(", ");
+if(list.length)return show(countIn(list,sel,where),listHTML(list,sel));
+if(all.length)return show("Nothing near "+where+" yet. Showing all areas.",order(all).map(bizCard).join(""));
+return show("Nothing found. Try another word.","")}
+const names=Object.keys(G).concat(groupCats("More").length?["More"]:[]),here=inSel(pros);
+$("count").textContent=loading&&!pros.length?"Loading listings…":SEL.size?"In and around "+[...SEL].join(", "):"Pick a group";
+$("cards").className="cards rows";fill("cards",names.map(g=>{const n=here.filter(p=>groupCats(g).includes(p.category)).length;
+return `<article class="card line rv" tabindex="0" data-prof="${esc(g)}"><div><h3>${esc(g)}</h3><div class="meta">${loading&&!pros.length?"Loading…":n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:FACE[g]})}</article>`}).join(""))}
+function showProf(c){prof=c;const where=[...SEL].join(", ");
+if(G[c]||c==="More"){const n=x=>inSel(pros.filter(p=>p.category===x)).length,l=[...groupCats(c)].sort((x,y)=>!!n(y)-!!n(x));
+return showPage(c,loading&&!pros.length?"Loading…":where?"In and around "+where:"Choose a profession",l.map(x=>profCard(x,n(x))).join(""),"cards rows","← Back")}
+const all=pros.filter(p=>p.category===c),list=inSel(all),none=!list.length&&all.length;
+showPage(c,none?"Nothing near "+where+" yet. Showing all areas.":list.length?countIn(list,SEL,where):"No one listed here yet.",none?order(all).map(bizCard).join(""):listHTML(list),"cards","← Back")}
+function options(){const extra=groupCats("More");
+$("cat").innerHTML='<option value="">All professions</option>'+[...allCats,...extra].map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;sync();areaMenu()}
+/* several areas at once */
+function areaMenu(){$("areab").textContent=SEL.size?(SEL.size>2?SEL.size+" areas":[...SEL].join(", ")):"All areas";
+$("areal").innerHTML=`<button type="button" data-near>📍 Near me</button><button type="button" data-all>All areas</button>`+[...AL].sort((a,b)=>a.n.localeCompare(b.n)).map(a=>`<label><input type="checkbox" value="${a.n}"${SEL.has(a.n)?" checked":""}> ${a.n}</label>`).join("")}
+function changed(){areaMenu();draw();if(prof&&!$("page").hidden)showProf(prof)}
+{const box=$("area").closest(".dd")||$("area");box.style.display="none";
+box.insertAdjacentHTML("afterend",'<div class="ms"><button type="button" class="ddb" id="areab">All areas</button><div id="areal" hidden></div></div>');
+$("areab").onclick=()=>$("areal").hidden=!$("areal").hidden;
+$("areal").onchange=e=>{const c=e.target;c.checked?SEL.add(c.value):SEL.delete(c.value);const y=$("areal").scrollTop;changed();$("areal").scrollTop=y};
+$("areal").onclick=e=>{e.stopPropagation();if(e.target.closest("[data-all]")){SEL.clear();$("areal").hidden=true;changed()}
+if(e.target.closest("[data-near]")){const b=e.target.closest("[data-near]");b.textContent="Finding you…";
+const fail=()=>b.textContent="Location not available. Pick an area below.";
+if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(g=>{const me={y:g.coords.latitude,x:g.coords.longitude},a=[...AL].sort((i,j)=>km(me,i)-km(me,j))[0];
+if(km(me,a)>6)return b.textContent="You seem far from the listed areas.";SEL.clear();SEL.add(a.n);$("areal").hidden=true;changed()},fail,{timeout:8000})}};
+addEventListener("click",e=>{if(!e.target.closest(".ms")&&e.target.isConnected)$("areal").hidden=true});areaMenu()}
+$("cat").setAttribute("aria-label","Profession");$("cat").parentNode.querySelector(".ddb").setAttribute("aria-label","Profession");
+/* suggestions, and a search bar that never gets lost */
+{const q=$("q"),wrap=document.createElement("div");wrap.className="qw";q.before(wrap);wrap.append(q);wrap.insertAdjacentHTML("beforeend",'<div id="sug" hidden></div>');
+const sug=$("sug"),hide=()=>sug.hidden=true,off=()=>{const r=q.getBoundingClientRect();return r.top<0||r.bottom>innerHeight};
+const bring=()=>q.scrollIntoView({block:"start",behavior:"smooth"});
+function suggest(){const v=q.value.toLowerCase().trim();if(v.length<2)return hide();const has=s=>words(s).some(w=>w.startsWith(v))||s.toLowerCase().startsWith(v);
+const out=[...allCats.filter(has).slice(0,3).map(x=>["p",x,"Profession"]),...AL.filter(a=>a.al.some(has)).slice(0,2).map(a=>["a",a.n,"Area"]),...pros.filter(p=>has(p.name)).slice(0,4).map(p=>["n",p.name,p.category])];
+sug.innerHTML=out.map(([k,n,s])=>`<button type="button" data-k="${k}" data-v="${esc(n)}"><b>${esc(n)}</b><small>${esc(s)}</small></button>`).join("");sug.hidden=!out.length}
+q.oninput=()=>{if(off())bring();draw();suggest()};
+q.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape"){hide();if(e.key==="Enter")q.blur()}});
+sug.onclick=e=>{const b=e.target.closest("button");if(!b)return;const{k,v}=b.dataset;hide();
+if(k==="p"){q.value="";draw();return openProf(v)}if(k==="a"){q.value="";SEL.add(v);return changed()}q.value=v;draw();q.blur()};
+addEventListener("click",e=>{if(!e.target.closest(".qw"))hide()});
+document.body.insertAdjacentHTML("beforeend",'<button type="button" id="pin" hidden></button>');
+const pin=$("pin");addEventListener("scroll",()=>{const gone=q.getBoundingClientRect().bottom<0&&(q.value||document.activeElement===q);pin.hidden=!gone;if(gone)pin.textContent="🔍 "+(q.value||"Search")},{passive:true});
+pin.onclick=()=>{bring();q.focus({preventScroll:true});pin.hidden=true}}
 start();load();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
