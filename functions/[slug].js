@@ -1,4 +1,4 @@
-/* Gives each Featured page its own link preview (WhatsApp, etc). Runs on Cloudflare Pages. */
+/* Gives each listing page its own link preview (WhatsApp, etc). Runs on Cloudflare Pages. */
 const SHEET="https://docs.google.com/spreadsheets/d/1sbdty2O9NxyGsnHgysCsyttSWrO5SHfkzoMVy5MCG0U/gviz/tq?tqx=out:csv&headers=1";
 const clean=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function csv(t){const out=[];let row=[],v="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c!=='"')v+=c;else if(t[i+1]==='"'){v+='"';i++}else q=false}else if(c==='"')q=true;else if(c===","){row.push(v);v=""}else if(c==="\n"){row.push(v.replace(/\r$/,""));out.push(row);row=[];v=""}else v+=c}if(v||row.length){row.push(v);out.push(row)}return out}
@@ -14,11 +14,12 @@ try{
 const r=await fetch(SHEET,{cf:{cacheTtl:300,cacheEverything:true}});if(!r.ok)return res;
 const [head,...rows]=csv(await r.text()),h=head.map(x=>x.trim().toLowerCase());
 const list=rows.map(row=>Object.fromEntries(h.map((k,i)=>[k,(row[i]||"").trim()]))).filter(p=>p.name);links(list);
-const p=list.find(x=>x.link===slug&&/^(yes|y|true)$/i.test(x.verified));if(!p)return res;
+const p=list.find(x=>x.link===slug);if(!p)return res;
 const origin=new URL(request.url).origin;
 let image=origin+"/preview.jpg",wide=true;
-const card=await env.ASSETS.fetch(new URL("/card-"+slug+".png",origin));
-if((card.headers.get("content-type")||"").startsWith("image/"))image=origin+"/card-"+slug+".png?v=1";
+const has=async path=>((await env.ASSETS.fetch(new URL(path,origin))).headers.get("content-type")||"").startsWith("image/");
+if(await has("/card-"+slug+".png"))image=origin+"/card-"+slug+".png?v=1";
+else if(await has("/cards/"+slug+".jpg"))image=origin+"/cards/"+slug+".jpg?v=1";
 else if(p.photo){image=/^https:\/\//i.test(p.photo)?p.photo:origin+"/photos/"+encodeURIComponent(p.photo);wide=false}
 const work=(p.headline||p.category).split("·")[0].trim(),title=p.name+" | "+work,
 desc=work+(p.area?" · "+p.area:"")+" · Call or WhatsApp on CityPros";

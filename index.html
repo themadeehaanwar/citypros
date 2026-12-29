@@ -152,7 +152,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}dt{color:#6
 .join label{display:grid;gap:6px;font-weight:700;font-size:14px}.join input,.join textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9c8f3;border-radius:14px;background:#fff;color:var(--i);width:100%;box-sizing:border-box;min-width:0}
 .join .hp{position:absolute;left:-9999px}.join small{font-weight:400;opacity:.75}
 #pills{display:none!important}
-.card.biz.plain{display:block!important}
+.card.biz.plain{display:block!important;cursor:pointer}.biz.plain>.face{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:8px}
 .card.biz .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px;width:100%;align-self:stretch;align-items:center}
 .card.biz .row .ib.call,.card.biz .row .ib.wa{min-width:0!important}
 .card.biz .row .ib.call,.card.biz .row .ib.wa{flex:1 1 115px;width:auto;height:54px;border-radius:40px;gap:8px;font:800 15px 'Plus Jakarta Sans',sans-serif;text-decoration:none}
@@ -351,7 +351,7 @@ const head=(p,sep)=>String(p.headline||p.category).split("·").map(x=>esc(x.trim
 const actions=p=>act("call","Call","tel:"+tel(p),"",false)+act("wa","WhatsApp",waTo(p),"yl")+(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"");
 const items=s=>String(s||"").split(String(s).includes(";")?/[;\n]+/:/[,\n]+/).map(x=>x.trim()).filter(Boolean);
 const bizCard=p=>yes(p)?`<article class="card biz full rv" tabindex="0" data-i="${pros.indexOf(p)}">${face(p)}<div><h3>${named(p)}</h3><div class="meta">${head(p,"<br>")}${p.area?"<br>"+esc(p.area):""}<br><b>${esc(p.phone)}</b></div></div><div class="tags">${items(p.services).slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="row">${act("call","Call","tel:"+tel(p),"",false)}${act("wa","WhatsApp",waTo(p))}<span class="go">View page ›</span></div></article>`
-:`<article class="card biz plain rv"><div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}</div></div></article>`;
+:`<article class="card biz plain rv" tabindex="0" data-i="${pros.indexOf(p)}">${p.photo?face(p):""}<div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}<span class="go">View page ›</span></div></div></article>`;
 const profCard=(c,n)=>`<article class="card line rv" tabindex="0" data-prof="${esc(c)}"><div><h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:c})}</article>`;
 const abc=(a,b)=>String(a).localeCompare(String(b),'en',{sensitivity:'base'});
 const order=l=>[...l].sort((a,b)=>yes(b)-yes(a)||abc(a.name,b.name));
@@ -468,7 +468,7 @@ box=document.createElement("div");box.className="cmp";
 box.innerHTML=`<p class="ok"><span class="sentok" aria-hidden="true">✓</span>Thank you, ${n}! We will check your details and add you soon.</p>
 <h3>Here is how you could look</h3>
 <h4 class="plan"><i>1</i>Free listing <b>₹0</b></h4>
-<div class="pv free"><strong>${n}</strong><small>${work}</small><small>${esc(d.phone)}</small><div class="pb"><span>Call</span><span>WhatsApp</span></div></div>
+<div class="pv free"><strong>${n}</strong><small>${work}</small><small>${esc(d.phone)}</small><div class="pb"><span>Call</span><span>WhatsApp</span></div><small>Includes your photo, your own page and a link preview.</small></div>
 <div class="or"><span>OR</span></div>
 <h4 class="plan two"><i>2</i>Featured page <b>${OFFER?"<s>₹99</s> ₹49 for a year":"₹99 a year"}</b></h4>${OFFER?'<p class="offer">Year-end offer. Sign up by 31 January 2027.</p>':""}
 <div class="pv feat"><div class="ph"><i>${face}</i><div><strong>${n} <em>✓</em></strong><small>${work}</small></div></div>
@@ -476,7 +476,7 @@ box.innerHTML=`<p class="ok"><span class="sentok" aria-hidden="true">✓</span>T
 <p>${esc(d.about||"A short, well written description of your work goes here.")}</p>
 <h5>Photos of your work</h5><div class="tiles"><u>Photo</u><u>Photo</u><u>Photo</u></div>
 <h5>Services and prices</h5><div class="ln">Your first service<span>Ask →</span></div><div class="ln">Your second service<span>Ask →</span></div></div></div>
-<ul><li>Your own page, with a link you choose if it is free</li><li>Your photos, services and prices</li><li>A tick beside your name</li><li>Shown above free listings</li></ul>
+<ul><li>Shown above free listings</li><li>Your services, products and prices listed</li><li>Photos of your work and an About section</li><li>A link name you choose, if available</li></ul>
 <a class="btn yl" target="_blank" rel="noopener" href="${esc(want)}">I'm interested</a>
 <button type="button" class="btn ghost">Stay with free</button>
 <p class="meta">Nothing to pay now. We will talk to you on WhatsApp first. Your free listing stays free either way.</p>`;
@@ -495,7 +495,7 @@ function showInfo(k){prof="";const wa=`<a class="btn yl" target="_blank" rel="no
 const body=k==="about"?`<p><b>Need a tailor, tutor or electrician? You ask around, wait for replies, and dig through old WhatsApp chats for a contact card someone once sent.</b> Often the number is outdated, and the next time, you're asking all over again.</p>
 <p>CityPros ends that hunt. It puts local pros in one place that keeps growing, so you can share one link, find who you need and call or message them directly.</p>
 <p>It's also a simple start for people without a business page online. All you need is your <b>name, phone number, work and area</b>.</p>
-<p>Listing your work is free. We don't take a cut from your customers. Featured pages are optional, for those who want to show their photos and services.</p>
+<p>Listing your work is free. We don't take a cut from your customers. Every listing gets its own page. Featured pages are optional, for those who want to list their services and products, show their work and appear first.</p>
 <p>CityPros began as an idea from my father, <b>Faiz Anwar</b>, and we shaped it together. It is created by <b>Madeeha Anwar</b> in Kolkata.</p>
 <p><small>A listing isn't a recommendation, so please check someone's work before you hire.</small></p>${join}`:FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")+wa;
 const t=k==="about"?"About CityPros":"Questions and answers";showPage(t,"",`<div class="info">${body}</div>`,"joinbox","← Back");document.title=(k==="about"?"About us":"FAQ")+" | CityPros"}
@@ -510,7 +510,7 @@ function route(){const cur=decodeURIComponent(WEB?location.pathname.slice(1):loc
 if(cur==="join")return showJoin();
 if(cur==="about"||cur==="faq")return showInfo(cur);
 if(cur.startsWith("browse/")){const c=[...allCats,...pros.map(p=>p.category),...Object.keys(G)].find(c=>sl(c)===cur.slice(7));if(c)return showProf(c)}
-const p=cur&&pros.find(p=>slug(p)===cur&&yes(p));if(p)return showBiz(p);hideProf()}
+const p=cur&&pros.find(p=>slug(p)===cur);if(p)return showBiz(p);hideProf()}
 const site_=w=>/^https?:\/\//i.test(w)?w:/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(w||"")?"https://"+w:"";
 const OLD={"beauty services":"Beauticians","beauty service":"Beauticians",jeweller:"Jewellers",jewellery:"Jewellers",jewelry:"Jewellers",jeweler:"Jewellers","gold jewellery":"Jewellers","meat and fish":"Chicken, Meat and Fish",chicken:"Chicken, Meat and Fish","chicken supplier":"Chicken, Meat and Fish",poultry:"Chicken, Meat and Fish",meat:"Chicken, Meat and Fish",fish:"Chicken, Meat and Fish",interiors:"Interior designers",mehendi:"Mehendi artists",journalist:"Journalists",journalism:"Journalists",journalization:"Journalists",reporter:"Journalists",reporters:"Journalists",writing:"Writers","content writer":"Writers","content writers":"Writers",blogger:"Content creators",influencer:"Content creators",ngo:"NGOs","ngo's":"NGOs","non profit":"NGOs","non-profit":"NGOs",charity:"NGOs","web developer":"Web developers","web designer":"Web developers","yoga teacher":"Yoga instructors",cleaner:"Home cleaning",cleaning:"Home cleaning",maid:"Domestic help",gardener:"Gardeners",musician:"Musicians","makeup artist":"Makeup artists",architect:"Architects",translator:"Translators"};
 function canon(p){const k=(p.category||"").trim(),c=OLD[k.toLowerCase()]||k,low=c.toLowerCase();
@@ -652,7 +652,7 @@ addEventListener("click",e=>{if(!e.target.closest(".qw"))hide()});
 document.body.insertAdjacentHTML("beforeend",'<button type="button" id="pin" hidden></button>');
 const pin=$("pin");addEventListener("scroll",()=>{const gone=q.getBoundingClientRect().bottom<0&&(q.value||document.activeElement===q);pin.hidden=!gone;if(gone)pin.textContent="🔍 "+(q.value||"Search")},{passive:true});
 pin.onclick=()=>{bring();q.focus({preventScroll:true});pin.hidden=true}}
-function showBiz(p){const works=items(p.works),sv=items(p.services),prices=items(p.prices),map=site_(p.map)||(p.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address):"");
+function showBiz(p){const full=yes(p),works=full?items(p.works):[],sv=full?items(p.services):[],prices=full?items(p.prices):[],map=site_(p.map)||(p.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address):"");
 const about=p.about||`${p.name} is listed under ${p.category}${p.area?" in "+p.area:""}, Kolkata.`;
 const ask=x=>waTo(p).split("?")[0]+"?text="+encodeURIComponent("Hi "+p.name+", I found you on CityPros. I'd like to ask about "+x+".");
 const used=new Set(),price=x=>{const i=prices.findIndex((l,i)=>!used.has(i)&&l.toLowerCase().startsWith(x.toLowerCase()));if(i<0)return"";used.add(i);return prices[i].slice(x.length).replace(/^\s*[:\-–]\s*/,"")};
@@ -663,10 +663,10 @@ const pic_=(o,k)=>`<figure class="${k}"><img src="${esc(img(o.u))}" alt="${esc(o
 const groups=[];ph.slice(1).forEach(o=>{const n=o.g||"Photos";let x=groups.find(y=>y.n===n);if(!x)groups.push(x={n,l:[]});x.l.push(o)});
 const extra=(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"")+(map?act("map","Directions",map):"")+act("share","Share this page","https://wa.me/?text="+encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p)));
 const row=(a,b)=>b?`<p><b>${a}:</b> ${esc(b)}</p>`:"";
-showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${named(p)}</h1><p class="hl">${head(p,'<i class="sep"></i>')}</p><p>${p.area?esc(p.area)+", ":""}Kolkata</p></div></header>
+showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(p.category)}</p><p>${p.area?esc(p.area)+", ":""}Kolkata</p></div></header>
 <div class="fact"><div class="fbtn"><a class="w" target="_blank" rel="noopener" href="${esc(ask("your work"))}">WhatsApp</a><a class="c" href="tel:${esc(tel(p))}">Call</a></div>
 <div class="fx">${extra}</div></div>
-<p class="about">${esc(about)}</p>
+${full?`<p class="about">${esc(about)}</p>`:""}
 ${ph.length?pic_(ph[0],"lead"):""}
 ${sv.length?`<section><h3>Services</h3>${rows}${sv.length>6?`<button type="button" class="more" onclick="this.parentNode.classList.add('all');this.remove()">Show all ${sv.length} services</button>`:""}</section>`:""}
 ${rest.length?`<section><h3>Prices</h3>${rest.map(x=>`<p>${esc(x)}</p>`).join("")}</section>`:""}
