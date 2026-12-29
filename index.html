@@ -152,7 +152,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}dt{color:#6
 .join label{display:grid;gap:6px;font-weight:700;font-size:14px}.join input,.join textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9c8f3;border-radius:14px;background:#fff;color:var(--i);width:100%;box-sizing:border-box;min-width:0}
 .join .hp{position:absolute;left:-9999px}.join small{font-weight:400;opacity:.75}
 #pills{display:none!important}
-.card.biz.plain{display:block!important;cursor:pointer}.biz.plain>.face{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:8px}
+.card.biz.plain{display:block!important;cursor:pointer}.biz.plain>.face{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 0;margin-bottom:8px}
 .card.biz .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px;width:100%;align-self:stretch;align-items:center}
 .card.biz .row .ib.call,.card.biz .row .ib.wa{min-width:0!important}
 .card.biz .row .ib.call,.card.biz .row .ib.wa{flex:1 1 115px;width:auto;height:54px;border-radius:40px;gap:8px;font:800 15px 'Plus Jakarta Sans',sans-serif;text-decoration:none}
@@ -173,7 +173,7 @@ img[src$="#logo"]{object-fit:contain!important;background:#fff!important;padding
 .fp{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;border-radius:22px;overflow:hidden;color:#22142f;padding-bottom:8px;box-shadow:0 10px 30px #2a17401f}
 .fp h1,.fp h3,.fp p{font-family:'Plus Jakarta Sans',sans-serif}
 .fp header{background:#4a2178;color:#fff;border-bottom:5px solid #f7c11e;padding:26px 20px;display:flex;gap:16px;align-items:center}
-.fp header .face{width:104px;height:104px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #f7c11e;margin:0}
+.fp header .face{object-position:50% 0;width:104px;height:104px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #f7c11e;margin:0}
 .fp header h1{margin:0;font-size:25px;font-weight:800;line-height:1.2;color:#fff}.fp header p{margin:4px 0 0;color:#e6d9f5;font-size:14px}
 .fp>*:not(header){margin-left:20px;margin-right:20px}
 .fp .fbtn{display:flex;gap:10px;margin-top:20px}.fbtn a{flex:1;text-align:center;border-radius:12px;padding:14px;font-weight:800;text-decoration:none}
@@ -335,6 +335,9 @@ const inCat=(p,c)=>p.category===c||(p.tags||[]).includes(c);
 const inGroup=(p,g)=>inCat(p,g)||groupCats(g).some(c=>inCat(p,c));
 const yes=p=>/^(yes|y|true)$/i.test((p.verified||"").trim());
 const img=s=>/^https:\/\//i.test(s)?s:(WEB?"/":"")+"photos/"+encodeURIComponent(s);
+/* crop round photos on the face: positions are found by the preview-card job */
+if(WEB)fetch("/cards/focus.json").then(r=>r.ok?r.json():{}).then(j=>{const q=s=>String(s).replace(/["\\\n\r]/g,"\\$&");
+const st=document.createElement("style");st.textContent=Object.entries(j).filter(([,v])=>/^\d+% \d+%$/.test(v)).map(([k,v])=>`img.face[src="${q(img(k))}"]{object-position:${v}!important}`).join("");document.head.append(st)}).catch(()=>{});
 const face=p=>p.photo?`<img class="face" src="${esc(img(p.photo))}" alt="" onerror="this.style.visibility='hidden'">`:pic(p).replace('class="pic"','class="pic face"');
 const tel=p=>String(p.phone||"").replace(/[^\d+]/g,"");
 const waTo=p=>{let d=tel(p).replace(/\D/g,"");if(d.length===10)d="91"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi "+p.name+", I found you on CityPros. I'd like to ask about your work.")};
@@ -410,7 +413,7 @@ return showPage(c,loading&&!pros.length?"Loading…":a?"In "+a:"Choose a profess
 const a=$("area").value,list=pros.filter(p=>inCat(p,c)&&(!a||p.area===a));
 showPage(c,list.length?list.length+(list.length>1?" listings":" listing")+(a?" in "+a:""):"No one listed here yet"+(a?" in "+a:"")+".",order(list).map(bizCard).join(""),"cards","← Back")}
 function showBiz(p){const works=items(p.works),sv=items(p.services),prices=items(p.prices),map=site_(p.map)||(p.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address):"");
-const first=p.about||`${p.name} is listed under ${p.category}${p.area?" in "+p.area:""}, Kolkata.`;
+const first=p.about||`${p.name} is listed under ${p.category}${p.area?" in "+p.area:""}${/kolkata/i.test(p.area||"")?"":", Kolkata"}.`;
 const row=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:"";
 showPage(p.name,"",`<header class="phero">${face(p)}<div><h1>${named(p)}</h1><p>${head(p,"</p><p>")}</p>${p.area?`<p class="where">${esc(p.area)}, Kolkata</p>`:""}</div></header>
 <div class="row acts">${actions(p)}${map?act("map","Directions",map):""}${act("share","Share this page","https://wa.me/?text="+encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p)))}</div>
@@ -656,7 +659,7 @@ document.body.insertAdjacentHTML("beforeend",'<button type="button" id="pin" hid
 const pin=$("pin");addEventListener("scroll",()=>{const gone=q.getBoundingClientRect().bottom<0&&(q.value||document.activeElement===q);pin.hidden=!gone;if(gone)pin.textContent="🔍 "+(q.value||"Search")},{passive:true});
 pin.onclick=()=>{bring();q.focus({preventScroll:true});pin.hidden=true}}
 function showBiz(p){const full=yes(p),works=full?items(p.works):[],sv=full?items(p.services):[],prices=full?items(p.prices):[],map=site_(p.map)||(p.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address):"");
-const about=p.about||`${p.name} is listed under ${p.category}${p.area?" in "+p.area:""}, Kolkata.`;
+const about=p.about||`${p.name} is listed under ${p.category}${p.area?" in "+p.area:""}${/kolkata/i.test(p.area||"")?"":", Kolkata"}.`;
 const ask=x=>waTo(p).split("?")[0]+"?text="+encodeURIComponent("Hi "+p.name+", I found you on CityPros. I'd like to ask about "+x+".");
 const used=new Set(),price=x=>{const i=prices.findIndex((l,i)=>!used.has(i)&&l.toLowerCase().startsWith(x.toLowerCase()));if(i<0)return"";used.add(i);return prices[i].slice(x.length).replace(/^\s*[:\-–]\s*/,"")};
 const rows=sv.map((x,i)=>{const c=price(x);return `<a class="srow${i>5?" xtra":""}" target="_blank" rel="noopener" href="${esc(ask(x))}"><span>${esc(x)}${c?`<small>${esc(c)}</small>`:""}</span><b>Ask →</b></a>`}).join("");
@@ -666,7 +669,7 @@ const pic_=(o,k)=>`<figure class="${k}"><img src="${esc(img(o.u))}" alt="${esc(o
 const groups=[];ph.slice(1).forEach(o=>{const n=o.g||"Photos";let x=groups.find(y=>y.n===n);if(!x)groups.push(x={n,l:[]});x.l.push(o)});
 const extra=(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"")+(map?act("map","Directions",map):"")+act("share","Share this page","https://wa.me/?text="+encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p)));
 const row=(a,b)=>b?`<p><b>${a}:</b> ${esc(b)}</p>`:"";
-showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(one(p.category))}</p><p>${p.area?esc(p.area)+", ":""}Kolkata</p></div></header>
+showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(one(p.category))}</p><p>${p.area?esc(p.area)+(/kolkata/i.test(p.area)?"":", Kolkata"):"Kolkata"}</p></div></header>
 <div class="fact"><div class="fbtn"><a class="w" target="_blank" rel="noopener" href="${esc(ask("your work"))}">WhatsApp</a><a class="c" href="tel:${esc(tel(p))}">Call</a></div>
 <div class="fx">${extra}</div></div>
 ${full?`<p class="about">${esc(about)}</p>`:""}
@@ -996,4 +999,9 @@ else{c.style.transitionDelay=Math.min(n++,6)*90+"ms";setTimeout(()=>c.style.tran
 update()})();
 {const m=document.getElementById("mq"),pace=()=>{m.style.animationDuration=innerWidth<760?Math.max(50,m.scrollWidth/2/50)+"s":""};pace();document.fonts.ready.then(pace);addEventListener("resize",pace)}
 </script>
+<style>/* lift the scroll prompt above the cookie banner */
+.sh,.tl{translate:0 calc(-1 * var(--ckh,0px));transition:translate .5s}</style>
+<script>(()=>{const b=document.getElementById("ck");if(!b)return;
+const f=()=>document.documentElement.style.setProperty("--ckh",b.hidden?"0px":b.offsetHeight+"px");
+new MutationObserver(f).observe(b,{attributes:true});addEventListener("resize",f);f()})()</script>
 </body></html>
