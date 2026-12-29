@@ -230,7 +230,8 @@ h2,h3{font-weight:700}#hero h1,#hero h2{font-weight:400}
 <path d="M150 248L200 298L368 122" fill="none" stroke="#FFC62B" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
 <path transform="translate(120 140) scale(4.500)" fill="#FFF8E1" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
 <path d="M186 152A28 28 0 0 1 214 180M186 126A54 54 0 0 1 240 180" fill="none" stroke="#FFC62B" stroke-width="15" stroke-linecap="round"/></svg><span>City<b>Pros</b></span></div><a class="btn yl" data-join href="/join">Get listed</a></nav>
-<div class="copy"><div class="bn">কলকাতার নিজস্ব</div><h1>Kolkata's local pros,<em>one link away.</em></h1><a class="btn" href="#find">Find a pro</a></div>
+<div class="copy"><div class="bn">কলকাতার নিজস্ব</div><h1>Kolkata's local pros,<em>one link away.</em></h1><p id="cnt" hidden>Find a pro from among <b></b> professionals</p><a class="btn" href="#find">Find a pro</a></div>
+<p class="tl">Tilt your phone left and right<br>to see the beauty of Kolkata</p>
 <a class="sh" href="#find">Scroll<span>↓</span></a>
 <div class="cap"><h2>From the heart of the city</h2><p>Find local people in your own neighbourhood.</p></div></div></header>
 <div class="sail" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M31 4v30" stroke="#3A215A" stroke-width="2.5"/><path d="M33 6l17 24H33z" fill="#F4C22B" stroke="#3A215A" stroke-width="2"/><path d="M29 11L14 30h15z" fill="#fff" stroke="#3A215A" stroke-width="2"/><path d="M5 33h54l-9 11H15z" fill="#FFC62B" stroke="#3A215A" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
@@ -302,6 +303,7 @@ function links(l){const clean=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+
 l.forEach(p=>{const k=clean(p.slug);p.slug=k&&!used.has(k)?k:"";if(p.slug)used.add(p.slug)});
 l.filter(p=>!p.slug).forEach(p=>{const n=clean(p.name)||"pro",c=clean(p.category),a=clean(String(p.area||"").split(",")[0]);
 const base=[n,[n,c].join("-"),[n,c,a].filter(Boolean).join("-")];let k=base.find(x=>x&&!used.has(x)),i=2;while(!k){if(!used.has(base[2]+"-"+i))k=base[2]+"-"+i;i++}p.slug=k;used.add(k)})}
+/* year-end offer: ends by itself after 31 January 2027 */const OFFER=Date.now()<Date.parse("2027-02-01T00:00:00+05:30");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const link=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
 const TC=s=>String(s||"").trim().split(/\s+/).map((w,i)=>/^(ac|cctv|pan|tv|it)$/i.test(w)?w.toUpperCase():i&&/^(and|of)$/i.test(w)?w.toLowerCase():w.replace(/[a-z]/i,x=>x.toUpperCase())).join(" ");
@@ -457,14 +459,14 @@ try{const file=F.elements.photo?.files[0];if(file)d.photo=await shrink(file);
 const r=await (await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})).json();if(!r.ok)throw Error();showPlans(F,d)}
 catch(x){say("Could not send. Please try again.")}btn.disabled=false}
 function showPlans(F,d){const n=esc(d.name),work=esc([d.category,d.area].filter(Boolean).join(" · ")||"Your work · Kolkata"),ini=esc(d.name.trim().charAt(0).toUpperCase()),face=d.photo?`<img src="data:image/jpeg;base64,${d.photo}" alt="">`:ini,
-want="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I'm "+d.name+". I just sent my details to CityPros and I'm interested in the Featured listing (₹99 a year). My number: "+d.phone+". The page link I would like: "),
+want="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I'm "+d.name+". I just sent my details to CityPros and I'm interested in the Featured listing ("+(OFFER?"₹49 year-end offer":"₹99 a year")+"). My number: "+d.phone+". The page link I would like: "),
 box=document.createElement("div");box.className="cmp";
 box.innerHTML=`<p class="ok"><span class="sentok" aria-hidden="true">✓</span>Thank you, ${n}! We will check your details and add you soon.</p>
 <h3>Here is how you could look</h3>
 <h4 class="plan"><i>1</i>Free listing <b>₹0</b></h4>
 <div class="pv free"><strong>${n}</strong><small>${work}</small><small>${esc(d.phone)}</small><div class="pb"><span>Call</span><span>WhatsApp</span></div></div>
 <div class="or"><span>OR</span></div>
-<h4 class="plan two"><i>2</i>Featured page <b>₹99 a year</b></h4>
+<h4 class="plan two"><i>2</i>Featured page <b>${OFFER?"<s>₹99</s> ₹49 for a year":"₹99 a year"}</b></h4>${OFFER?'<p class="offer">Year-end offer. Sign up by 31 January 2027.</p>':""}
 <div class="pv feat"><div class="ph"><i>${face}</i><div><strong>${n} <em>✓</em></strong><small>${work}</small></div></div>
 <div class="pbody"><div class="pb"><span class="g">WhatsApp</span><span>Call</span></div>
 <p>${esc(d.about||"A short, well written description of your work goes here.")}</p>
@@ -475,7 +477,7 @@ box.innerHTML=`<p class="ok"><span class="sentok" aria-hidden="true">✓</span>T
 <button type="button" class="btn ghost">Stay with free</button>
 <p class="meta">Nothing to pay now. We will talk to you on WhatsApp first. Your free listing stays free either way.</p>`;
 F.replaceWith(box);box.querySelector("button").onclick=()=>{box.innerHTML='<p class="ok"><span class="sentok" aria-hidden="true">✓</span>All set! Your free listing is on its way.</p>'};$("page").scrollTop=0}
-const FAQ=[["Is it free to list my work?","Yes. A basic listing is free. A Featured page is optional and costs ₹99 a year."],
+const FAQ=[["Is it free to list my work?","Yes. A basic listing is free. A Featured page is optional and costs ₹99 a year."+(Date.now()<Date.parse("2027-02-01T00:00:00+05:30")?" Year-end offer: ₹49 for a year if you sign up by 31 January 2027.":"")],
 ["How do I list my work?",'Fill in the <a href="/join" data-join><u>join form</u></a> with your name, phone number, work and area. A photo and a description are optional.'],
 ["When will my listing appear?","We check your details first and then add you."],
 ["My profession is not in the list. Can I still join?","Yes. Just type it in the profession box."],
@@ -542,7 +544,7 @@ const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}
 let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
 if(!h.includes("name")||!h.includes("category")||h.includes("consent"))throw Error("This is not the public sheet");
 list=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
-loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);links(pros);
+loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);links(pros);if(pros.length){const c=document.getElementById("cnt");c.querySelector("b").textContent=pros.length;c.hidden=false}
 start()}
 catch(e){console.warn("Sheet not loaded, showing samples:",e.message)}}
 /* dropdowns in the page's own style */
@@ -862,7 +864,7 @@ disclaimer:["Disclaimer",`<p>CityPros is a directory. It only helps you find and
 <p>Listing details come from the people listed and may be incomplete or out of date. Please check them yourself before you hire, book, pay or follow anyone's advice, especially for medical, legal or financial matters.</p>
 <p>Any deal or dealing is directly between you and that person. CityPros is not a party to it and is not responsible for any loss or dispute arising from it.</p>
 <p>A listing is not an advertisement claim by CityPros, and it is not medical, legal or financial advice.</p>`],
-terms:["Listing terms & removal",`<p>A basic listing is free. A Featured page is optional and costs ₹99 a year. Nothing is charged on this website: we confirm with you on WhatsApp before any payment.</p>
+terms:["Listing terms & removal",`<p>A basic listing is free. A Featured page is optional and costs ₹99 a year.${Date.now()<Date.parse("2027-02-01T00:00:00+05:30")?' Year-end offer: ₹49 for a year if you sign up by 31 January 2027.':''} Nothing is charged on this website: we confirm with you on WhatsApp before any payment.</p>
 <p>By saying yes, you confirm that the details are yours (or that you may share them), that they are true, and that your work is lawful and you are allowed to be listed under your profession's rules.</p>
 <p>We may edit, decline or remove any listing.</p>
 <h3>Removal or correction</h3><p>Message ${C} from the listed number. No reason needed.</p>
@@ -875,7 +877,7 @@ d.onclick=e=>{if(e.target===d)d.close()};
 open(location.hash.slice(1));})();
 </script>
 <style>#pk{position:fixed;inset:0;z-index:10000;background:rgba(20,10,42,.55);display:flex;align-items:flex-end;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif}.pkbox{background:#fbf9ff;color:var(--i);width:100%;max-width:520px;height:88%;height:88dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding:14px 16px 0;box-sizing:border-box}.pkh{display:flex;justify-content:space-between;align-items:center;font-size:17px}.pkx{border:0;background:none;font-size:20px;padding:6px 8px;color:inherit;cursor:pointer}.pkq{font:inherit;font-size:16px;padding:12px 14px;margin:10px 0 6px;border:1px solid #d9c8f3;border-radius:14px;background:#fff;color:var(--i)}.pkl{overflow:auto;flex:1;overscroll-behavior:contain;padding-bottom:20px}.pkl h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7a5aa8}.pkl p{margin:14px 4px}.pki{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:inherit;background:none;border:0;border-bottom:1px solid #ebe3f8;padding:13px 4px;cursor:pointer}.pki:hover,.pki:focus-visible{background:#f0e9fc}@media(min-width:700px){#pk{align-items:center}.pkbox{height:70vh;border-radius:22px}}.join input[name=category]{cursor:pointer}
-.join fieldset.ja{border:0;padding:0;margin:0;min-width:0}.ja legend{font-weight:700;font-size:14px;margin-bottom:8px}.ja>div{display:flex;flex-wrap:wrap;gap:8px;max-height:190px;overflow:auto;padding:10px;border:1px solid #d9c8f3;border-radius:14px;background:#fff}.join .ja label{display:block;position:relative;font-weight:500}.join .ja label input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.ja span{display:block;padding:7px 12px;border:1px solid #d9c8f3;border-radius:99px;font-size:13px;cursor:pointer}.ja input:checked+span{background:#4b2a75;border-color:#4b2a75;color:#fff}.ja input:checked+span::before{content:"✓ "}.ja input:focus-visible+span{outline:2px solid #e9c56a}.ja>input{width:100%;margin-top:8px}
+.offer{margin:0 0 6px;font-size:13px;font-weight:700;color:#8a5a00}#cnt{margin:12px 0 14px;color:#fff;font-weight:600;font-size:16px;text-shadow:0 1px 8px rgba(20,10,42,.8)}#cnt[hidden]{display:none}#cnt b{color:#ffc62b;font-size:1.25em}.join fieldset.ja{border:0;padding:0;margin:0;min-width:0}.ja legend{font-weight:700;font-size:14px;margin-bottom:8px}.ja>div{display:flex;flex-wrap:wrap;gap:8px;max-height:190px;overflow:auto;padding:10px;border:1px solid #d9c8f3;border-radius:14px;background:#fff}.join .ja label{display:block;position:relative;font-weight:500}.join .ja label input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.ja span{display:block;padding:7px 12px;border:1px solid #d9c8f3;border-radius:99px;font-size:13px;cursor:pointer}.ja input:checked+span{background:#4b2a75;border-color:#4b2a75;color:#fff}.ja input:checked+span::before{content:"✓ "}.ja input:focus-visible+span{outline:2px solid #e9c56a}.ja>input{width:100%;margin-top:8px}
 .info{max-width:620px;margin:auto;width:100%;display:grid;gap:12px;line-height:1.65}.info p{margin:0}.info .btn{justify-self:center;margin-top:8px;text-align:center}.info details{background:#fffaf3;border:1px solid #dccdf5;border-radius:16px;padding:14px 16px}.info summary{font-weight:700;cursor:pointer}.info details p{margin-top:10px}
 .cmp{display:grid;gap:12px;max-width:460px;margin:auto;width:100%;text-align:center}.cmp .ok{font-weight:700}.cmp h3{margin:6px 0 0}.cmp h4{margin:8px 0 0;display:flex;justify-content:space-between;text-align:left;font-size:15px}
 .pv{border-radius:22px;overflow:hidden;text-align:left;background:#fffaf3;border:1px solid #dccdf5}.pv strong{display:block;font-size:19px;line-height:1.25}.pv small{display:block;font-size:13px;opacity:.8}.pv.free{padding:16px}
@@ -890,7 +892,7 @@ open(location.hash.slice(1));})();
 @keyframes ckin{0%{transform:translateY(120%)}55%{transform:translateY(-14px)}72%{transform:translateY(6px)}86%{transform:translateY(-3px)}100%{transform:none}}
 @keyframes cknudge{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(1px)}}
 @keyframes ckwig{20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}#ck{text-align:center}#ck p{margin:0 0 6px;text-wrap:balance}#ck div{display:flex;gap:8px;margin-top:10px}#ck button{flex:1;padding:9px;border-radius:999px;border:1px solid #e9c56a;background:none;color:#fff;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}#ck button[data-v=yes]{background:linear-gradient(#f8e7b4,#e9c56a);color:#241340}</style>
-<div id="ck" role="dialog" aria-label="Cookie choice" hidden><button type="button" class="ckx" aria-label="Close">✕</button><p>Chai comes with biscuits, websites come with cookies.</p><p>Hope you don't mind one. <span class="ckw">🍪</span></p><p><small>It helps us count visits and taps · <a href="#privacy" data-l="privacy" style="color:#f8e7b4">Privacy policy</a></small></p><div><button type="button" data-v="no">No, thank you</button><button type="button" data-v="yes">Sure</button></div></div>
+<div id="ck" role="dialog" aria-label="Cookie choice" hidden><button type="button" class="ckx" aria-label="Close">✕</button><p>Hope you don't mind a cookie. <span class="ckw">🍪</span></p><p><small>It helps us count visits and taps · <a href="#privacy" data-l="privacy" style="color:#f8e7b4">Privacy policy</a></small></p><div><button type="button" data-v="no">No, thank you</button><button type="button" data-v="yes">Sure</button></div></div>
 <script>
 (()=>{const ID="G-V9M98DH7GH",KEY="cp-cookies",box=document.getElementById("ck");let on=false,choice="";
 try{choice=localStorage.getItem(KEY)||""}catch(e){}
@@ -904,7 +906,7 @@ function note(){setTimeout(()=>{if(waiting&&pages.at(-1)?.page_location!==locati
 const push=history.pushState;history.pushState=function(...a){push.apply(this,a);note()};addEventListener("popstate",note);note();
 function send(){pages.filter((p,i)=>i<pages.length-1||p.page_location!==location.href).forEach(p=>gtag("event","page_view",p));held.forEach(h=>gtag("event",...h));drop()}
 function drop(){waiting=false;pages.length=0;held.length=0}
-if(choice==="yes")start();else if(!choice)setTimeout(()=>{if(waiting)box.hidden=false},5000);
+if(choice==="yes")start();else if(!choice)setTimeout(()=>{if(waiting)box.hidden=false},10000);
 document.addEventListener("click",e=>{const t=e.target.closest?e.target:e.target.parentElement;if(!t)return;
 const b=t.closest("#ck button[data-v]");if(b){choice=b.dataset.v;try{localStorage.setItem(KEY,choice)}catch(x){}box.hidden=true;if(choice==="yes"){start();send()}else{drop();stop()}return}
 if(t.closest("#ck .ckx")){box.hidden=true;drop();return}
@@ -942,6 +944,7 @@ footer{padding-top:32px}.fg{padding-bottom:20px;row-gap:22px}footer .lg{margin-t
 footer .lg,#page footer .lg{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px;justify-content:stretch;text-align:left}footer .lg a:last-child{grid-column:1/-1}
 footer .legal{flex-direction:column;gap:4px}}
 .sh{position:absolute;left:50%;translate:-50% 0;bottom:3vh;z-index:2;display:flex;flex-direction:column;align-items:center;color:#fff;font-weight:700;font-size:13px;text-decoration:none;text-shadow:0 1px 8px #0e0720;opacity:calc(1 - var(--k,0)*4)}
+.tl{display:none}@media(max-width:760px) and (pointer:coarse){.tl{display:block;position:absolute;left:20px;right:20px;bottom:calc(3vh + 66px);z-index:2;margin:0;text-align:center;color:#eadcff;opacity:calc(.7 - var(--k,0)*3);font-weight:300;font-size:13px;letter-spacing:.03em;line-height:1.5;text-shadow:0 1px 8px #0e0720;pointer-events:none}}
 .sh span{font-size:24px;line-height:1.1;animation:shb 1.4s ease-in-out infinite}@keyframes shb{50%{transform:translateY(8px)}}
 .ja>div{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2px 12px!important;max-height:264px!important}
 .join .ja label input{position:static!important;opacity:1!important;width:22px!important;height:22px!important;flex:none;margin:0;accent-color:#4b2a75;cursor:pointer}
