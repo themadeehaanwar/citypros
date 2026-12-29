@@ -3,7 +3,15 @@
 import base64, csv, hashlib, html, io, json, os, re, urllib.request
 
 SHEET = os.environ.get("SHEET_URL", "https://docs.google.com/spreadsheets/d/1sbdty2O9NxyGsnHgysCsyttSWrO5SHfkzoMVy5MCG0U/gviz/tq?tqx=out:csv&headers=1")
-DESIGN = "1"  # change this number to redraw every card
+DESIGN = "2"  # change this number to redraw every card
+
+PL = "electricians|plumbers|carpenters|painters|masons|tile workers|key makers|locksmiths|property brokers|fabricators|gardeners|doctors|child specialists|skin doctors|dentists|nurses|clinics|pharmacies|physiotherapists|counsellors|chiropractors|vets|tutors|trainers|music teachers|dance teachers|yoga instructors|book sellers|caterers|home chefs|bakers|restaurants|drivers|travel agents|tailors|beauticians|mehendi artists|barbers|boutiques|fashion designers|makeup artists|jewellers|decorators|photographers|videographers|event planners|event halls|artists|musicians|grocers|water suppliers|accountants|tax consultants|consultants|lawyers|notaries|motor vehicle agents|interior designers|graphic designers|architects|journalists|writers|content creators|translators|social media managers|web developers|app developers|social workers|ngos".split("|")
+
+def one(c):  # "Accountants" -> "Accountant" for one person
+    c = (c or "").strip()
+    if c.lower() not in PL:
+        return c
+    return c[:-3] + "y" if c.lower() in ("pharmacies", "notaries") else c[:-1]
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "CityPros cards"})
@@ -53,6 +61,7 @@ def card(p, logo):
     e = html.escape
     name, verified = p["name"], (p.get("verified") or "").lower() in ("yes", "y", "true")
     work = ((verified and p.get("headline")) or p.get("category") or "").split("·")[0].strip()
+    work = one(work)
     area = (p.get("area") or "").strip()
     if len(area.split(",")) > 3:
         area = ",".join(area.split(",")[:3]) + " and more"
