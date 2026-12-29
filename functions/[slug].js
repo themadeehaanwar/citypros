@@ -7,6 +7,9 @@ function links(l){const used=new Set(["about","faq","join","browse"]);
 l.forEach(p=>{const k=clean(p["page link"]);p.link=k&&!used.has(k)?k:"";if(p.link)used.add(p.link)});
 l.filter(p=>!p.link).forEach(p=>{const n=clean(p.name)||"pro",c=clean(p.category),a=clean(String(p.area||"").split(",")[0]);
 const base=[n,[n,c].join("-"),[n,c,a].filter(Boolean).join("-")];let k=base.find(x=>x&&!used.has(x)),i=2;while(!k){if(!used.has(base[2]+"-"+i))k=base[2]+"-"+i;i++}p.link=k;used.add(k)})}
+/* "Accountants" -> "Accountant" for one person */
+const PL="electricians|plumbers|carpenters|painters|masons|tile workers|key makers|locksmiths|property brokers|fabricators|gardeners|doctors|child specialists|skin doctors|dentists|nurses|clinics|pharmacies|physiotherapists|counsellors|chiropractors|vets|tutors|trainers|music teachers|dance teachers|yoga instructors|book sellers|caterers|home chefs|bakers|restaurants|drivers|travel agents|tailors|beauticians|mehendi artists|barbers|boutiques|fashion designers|makeup artists|jewellers|decorators|photographers|videographers|event planners|event halls|artists|musicians|grocers|water suppliers|accountants|tax consultants|consultants|lawyers|notaries|motor vehicle agents|interior designers|graphic designers|architects|journalists|writers|content creators|translators|social media managers|web developers|app developers|social workers|ngos".split("|");
+const one=c=>{const k=String(c||"").trim().toLowerCase();if(!PL.includes(k))return c||"";return String(c).trim().replace(/ies$/i,m=>k==="pharmacies"||k==="notaries"?"y":m).replace(/s$/i,"")};
 export async function onRequestGet({request,params,next,env}){
 const res=await next(),slug=String(params.slug).toLowerCase();
 if(slug.includes(".")||["about","faq","join","browse"].includes(slug)||!(res.headers.get("content-type")||"").includes("text/html"))return res;
@@ -19,9 +22,9 @@ const origin=new URL(request.url).origin;
 let image=origin+"/preview.jpg",wide=true;
 const has=async path=>((await env.ASSETS.fetch(new URL(path,origin))).headers.get("content-type")||"").startsWith("image/");
 if(await has("/card-"+slug+".png"))image=origin+"/card-"+slug+".png?v=1";
-else if(await has("/cards/"+slug+".jpg"))image=origin+"/cards/"+slug+".jpg?v=1";
+else if(await has("/cards/"+slug+".jpg"))image=origin+"/cards/"+slug+".jpg?v=2";
 else if(p.photo){image=/^https:\/\//i.test(p.photo)?p.photo:origin+"/photos/"+encodeURIComponent(p.photo);wide=false}
-const work=(p.headline||p.category).split("·")[0].trim(),title=p.name+" | "+work,
+const work=one((p.headline||p.category).split("·")[0].trim()),title=p.name+" | "+work,
 desc=work+(p.area?" · "+p.area:"")+" · Call or WhatsApp on CityPros";
 const set=v=>({element(e){e.setAttribute("content",v)}}),drop={element(e){e.remove()}};
 let w=new HTMLRewriter().on("title",{element(e){e.setInnerContent(title+" | CityPros")}})
