@@ -231,6 +231,7 @@ h2,h3{font-weight:700}#hero h1,#hero h2{font-weight:400}
 <path transform="translate(120 140) scale(4.500)" fill="#FFF8E1" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
 <path d="M186 152A28 28 0 0 1 214 180M186 126A54 54 0 0 1 240 180" fill="none" stroke="#FFC62B" stroke-width="15" stroke-linecap="round"/></svg><span>City<b>Pros</b></span></div><a class="btn yl" data-join href="/join">Get listed</a></nav>
 <div class="copy"><div class="bn">কলকাতার নিজস্ব</div><h1>Kolkata's local pros,<em>one link away.</em></h1><a class="btn" href="#find">Find a pro</a></div>
+<a class="sh" href="#find">Scroll<span>↓</span></a>
 <div class="cap"><h2>From the heart of the city</h2><p>Find local people in your own neighbourhood.</p></div></div></header>
 <div class="sail" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M31 4v30" stroke="#3A215A" stroke-width="2.5"/><path d="M33 6l17 24H33z" fill="#F4C22B" stroke="#3A215A" stroke-width="2"/><path d="M29 11L14 30h15z" fill="#fff" stroke="#3A215A" stroke-width="2"/><path d="M5 33h54l-9 11H15z" fill="#FFC62B" stroke="#3A215A" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
@@ -294,6 +295,10 @@ const FACE={Home:"Electricians",Medical:"Doctors",Repairs:"AC Repair",Education:
 const $=id=>document.getElementById(id);
 const WEB=location.protocol.startsWith("http");
 const slug=p=>p.slug||p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function links(l){const clean=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),used=new Set(["about","faq","join","browse"]);
+l.forEach(p=>{const k=clean(p.slug);p.slug=k&&!used.has(k)?k:"";if(p.slug)used.add(p.slug)});
+l.filter(p=>!p.slug).forEach(p=>{const n=clean(p.name)||"pro",c=clean(p.category),a=clean(String(p.area||"").split(",")[0]);
+const base=[n,[n,c].join("-"),[n,c,a].filter(Boolean).join("-")];let k=base.find(x=>x&&!used.has(x)),i=2;while(!k){if(!used.has(base[2]+"-"+i))k=base[2]+"-"+i;i++}p.slug=k;used.add(k)})}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const link=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
 const TC=s=>String(s||"").trim().split(/\s+/).map((w,i)=>/^(ac|cctv|pan|tv|it)$/i.test(w)?w.toUpperCase():i&&/^(and|of)$/i.test(w)?w.toLowerCase():w.replace(/[a-z]/i,x=>x.toUpperCase())).join(" ");
@@ -410,14 +415,14 @@ showPage("Join CityPros","Name, phone, profession and area are needed.",`<form c
 ${f("name","Name or business name *",'required maxlength="80" autocomplete="name"')}
 ${f("phone","Phone number *",'required type="tel" maxlength="20" autocomplete="tel"')}
 ${f("category","Profession *",'required list="jc" maxlength="60" ')}<datalist id="jc">${allCats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-<fieldset class="ja"><legend>Areas you serve * <small>(tick one or more)</small></legend><div>${["All Kolkata",...AL.map(a=>a.n).sort((a,b)=>a.localeCompare(b)),"Other"].map(a=>`<label><input type="checkbox" name="areas" value="${esc(a)}"><span>${esc(a)}</span></label>`).join("")}</div><input name="other" maxlength="60" placeholder="Type your area" aria-label="Other area" hidden></fieldset>
+<fieldset class="ja"><legend>Areas you serve * <small>(tick one or more)</small></legend><div>${["All Kolkata","Kolkata and outside","Online / no fixed area",...AL.map(a=>a.n).sort((a,b)=>a.localeCompare(b)),"Other"].map(a=>`<label><input type="checkbox" name="areas" value="${esc(a)}"><span>${esc(a)}</span></label>`).join("")}</div><input name="other" maxlength="60" placeholder="Please specify your area" aria-label="Please specify your area" hidden></fieldset>
 <label class="fl"><textarea name="about" rows="4" maxlength="600" placeholder=" "></textarea><span>Tell us about your work and services</span></label>
 ${f("website","Website or social link",'maxlength="200"')}
 ${ENDPOINT?f("photo","Photo <small>(it will be shown on your listing)</small>",'type="file" accept="image/*"'):""}
 <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 <small>By sending this, you agree to CityPros publishing these details. You can ask us to remove them anytime.</small>
 <button class="btn yl" type="submit">${ENDPOINT?"Send my details":"Send on WhatsApp"}</button><p id="jm" class="meta" role="status"></p></form>`,"joinbox","← Back");
-$("jf").onsubmit=sendJoin;$("jf").addEventListener("change",e=>{if(e.target.value==="Other"){const o=$("jf").elements.other;o.hidden=!e.target.checked;o.required=e.target.checked}})}
+$("jf").onsubmit=sendJoin;$("jf").addEventListener("change",e=>{const F=$("jf"),on=[...F.querySelectorAll("[name=areas]:checked")].map(x=>x.value),o=F.elements.other;o.hidden=!on.includes("Other");o.required=on.length===1&&on[0]==="Other"})}
 const shrink=file=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.82).split(",")[1])};i.onerror=no;i.src=URL.createObjectURL(file)});
 async function sendJoin(e){e.preventDefault();const F=e.target,v=n=>(F.elements[n]?.value||"").trim(),say=m=>$("jm").textContent=m,btn=F.querySelector("button");
 if(v("phone").replace(/\D/g,"").length<10)return say("Please enter a 10-digit phone number.");
@@ -431,19 +436,20 @@ try{const file=F.elements.photo?.files[0];if(file)d.photo=await shrink(file);
 const r=await (await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})).json();if(!r.ok)throw Error();showPlans(F,d)}
 catch(x){say("Could not send. Please try again.")}btn.disabled=false}
 function showPlans(F,d){const n=esc(d.name),work=esc([d.category,d.area].filter(Boolean).join(" · ")||"Your work · Kolkata"),ini=esc(d.name.trim().charAt(0).toUpperCase()),face=d.photo?`<img src="data:image/jpeg;base64,${d.photo}" alt="">`:ini,
-want="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I'm "+d.name+". I just sent my details to CityPros and I'm interested in the Featured listing (₹99 a year). My number: "+d.phone),
+want="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I'm "+d.name+". I just sent my details to CityPros and I'm interested in the Featured listing (₹99 a year). My number: "+d.phone+". The page link I would like: "),
 box=document.createElement("div");box.className="cmp";
 box.innerHTML=`<p class="ok"><span class="sentok" aria-hidden="true">✓</span>Thank you, ${n}! We will check your details and add you soon.</p>
 <h3>Here is how you could look</h3>
-<h4>Free listing <b>₹0</b></h4>
+<h4 class="plan"><i>1</i>Free listing <b>₹0</b></h4>
 <div class="pv free"><strong>${n}</strong><small>${work}</small><small>${esc(d.phone)}</small><div class="pb"><span>Call</span><span>WhatsApp</span></div></div>
-<h4>Featured page <b>₹99 a year</b></h4>
+<div class="or"><span>OR</span></div>
+<h4 class="plan two"><i>2</i>Featured page <b>₹99 a year</b></h4>
 <div class="pv feat"><div class="ph"><i>${face}</i><div><strong>${n} <em>✓</em></strong><small>${work}</small></div></div>
 <div class="pbody"><div class="pb"><span class="g">WhatsApp</span><span>Call</span></div>
 <p>${esc(d.about||"A short, well written description of your work goes here.")}</p>
 <h5>Photos of your work</h5><div class="tiles"><u>Photo</u><u>Photo</u><u>Photo</u></div>
 <h5>Services and prices</h5><div class="ln">Your first service<span>Ask →</span></div><div class="ln">Your second service<span>Ask →</span></div></div></div>
-<ul><li>Your own page and link to share</li><li>Your photos, services and prices</li><li>A tick beside your name</li><li>Shown above free listings</li></ul>
+<ul><li>Your own page, with a link you choose if it is free</li><li>Your photos, services and prices</li><li>A tick beside your name</li><li>Shown above free listings</li></ul>
 <a class="btn yl" target="_blank" rel="noopener" href="${esc(want)}">I'm interested</a>
 <button type="button" class="btn ghost">Stay with free</button>
 <p class="meta">Nothing to pay now. We will talk to you on WhatsApp first. Your free listing stays free either way.</p>`;
@@ -452,7 +458,7 @@ const FAQ=[["Is it free to list my work?","Yes. A basic listing is free. A Featu
 ["How do I list my work?",'Fill in the <a href="/join" data-join><u>join form</u></a> with your name, phone number, work and area. A photo and a description are optional.'],
 ["When will my listing appear?","We check your details first and then add you."],
 ["My profession is not in the list. Can I still join?","Yes. Just type it in the profession box."],
-["I work in more than one area. What do I tick?","Tick every area you serve, choose All Kolkata, or choose Other and type yours."],
+["I work in more than one area. What do I tick?","Tick every area you serve. You can also pick All Kolkata, Kolkata and outside, or Online / no fixed area. If yours is missing, tick Other and type it."],
 ["Who can see my phone number?","Anyone who visits CityPros, so that customers can call or message you."],
 ["Do you take a cut from my work?","No. Customers contact you directly and pay you directly."],
 ["How do I pay for a Featured page?","Nothing is paid on this website. We talk to you on WhatsApp first."],
@@ -515,7 +521,7 @@ const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}
 let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
 if(!h.includes("name")||!h.includes("category")||h.includes("consent"))throw Error("This is not the public sheet");
 list=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
-loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);
+loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);links(pros);
 start()}
 catch(e){console.warn("Sheet not loaded, showing samples:",e.message)}}
 /* dropdowns in the page's own style */
@@ -547,7 +553,7 @@ const km=(a,b)=>Math.hypot((a.y-b.y)*111,(a.x-b.x)*103);
 function areasOf(p){const t=(p.area+" "+(p.address||"")).toLowerCase(),named=AL.filter(a=>a.al.some(w=>t.includes(w))),pins=t.match(/\b700\s?\d{3}\b/g)||[];
 return[...new Set([...named,...AL.filter(a=>pins.some(n=>a.pins.includes(n.replace(/\s/,""))))])]}
 /* 0 in the chosen area (or same pincode), 1 nearby, 2 area not given, -1 too far */
-function tier(p,sel){const mine=areasOf(p);if(!mine.length)return String(p.area||"").trim()?-1:2;
+function tier(p,sel){if(/all kolkata|kolkata and outside|no fixed area/i.test(p.area||""))return 0;const mine=areasOf(p);if(!mine.length)return String(p.area||"").trim()?-1:2;
 const S=[...sel].map(n=>AN[n]);if(mine.some(m=>S.some(s=>s===m||m.pins.some(x=>s.pins.includes(x)))))return 0;
 return mine.some(m=>S.some(s=>km(s,m)<=RADIUS))?1:-1}
 function listHTML(list,sel=SEL){if(!sel.size)return order(list).map(bizCard).join("");
@@ -913,6 +919,18 @@ footer{padding-top:32px}.fg{padding-bottom:20px;row-gap:22px}footer .lg{margin-t
 @media(max-width:760px){.fg{grid-template-columns:1fr 1fr!important;column-gap:16px}.fg a{padding:6px 0}
 footer .lg,#page footer .lg{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px;justify-content:stretch;text-align:left}footer .lg a:last-child{grid-column:1/-1}
 footer .legal{flex-direction:column;gap:4px}}
+.sh{position:absolute;left:50%;translate:-50% 0;bottom:3vh;z-index:2;display:flex;flex-direction:column;align-items:center;color:#fff;font-weight:700;font-size:13px;text-decoration:none;text-shadow:0 1px 8px #0e0720;opacity:calc(1 - var(--k,0)*4)}
+.sh span{font-size:24px;line-height:1.1;animation:shb 1.4s ease-in-out infinite}@keyframes shb{50%{transform:translateY(8px)}}
+.ja>div{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2px 12px!important;max-height:264px!important}
+.join .ja label input{position:static!important;opacity:1!important;width:22px!important;height:22px!important;flex:none;margin:0;accent-color:#4b2a75;cursor:pointer}
+.join .ja label{display:flex!important;flex-direction:row;align-items:center;gap:9px;padding:7px 2px;cursor:pointer}
+.ja span,.ja input:checked+span{display:inline!important;padding:0!important;border:0!important;background:none!important;color:inherit!important;font-size:14px!important}
+.ja input:checked+span{font-weight:700}.ja input:checked+span::before{content:none!important}
+.cmp h4.plan{display:flex;align-items:center;gap:10px;justify-content:flex-start;font-size:19px}.cmp h4.plan b{margin-left:auto}
+.plan i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4b2a75;color:#fff;font-style:normal}.plan.two i{background:#e9c56a;color:#2a1740}
+.cmp .or{display:flex;align-items:center;gap:12px;margin:18px 0 6px;font-weight:800;font-size:22px;color:#4b2a75}.cmp .or::before,.cmp .or::after{content:"";flex:1;border-top:2px dashed #b9a3dd}
+.legal a strong{color:#fff!important;font-weight:400}
+@media(prefers-reduced-motion:reduce){.sh span{animation:none}}
 </style>
 <header id="nv" class="off"><a class="nb" href="/" data-nav="home">City<b>Pros</b></a><button type="button" id="nvb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nvm"><a href="/" data-nav="home">Home</a><a href="#find" data-nav="search">Search</a><a href="/about" data-pg="about" data-nav="about">About</a><a href="/faq" data-pg="faq" data-nav="faq">FAQ</a><a href="/join" data-join data-nav="join">Join</a><i id="nvl"></i></nav></header>
 <script>
@@ -944,5 +962,6 @@ if(old&&old.width){c.style.transition="none";c.classList.add("on");const now=c.g
 c.animate([{transform:`translate(${old.left-now.left}px,${old.top-now.top}px)`},{transform:"none"}],{duration:420,easing:"cubic-bezier(.3,.7,.3,1)"})}
 else{c.style.transitionDelay=Math.min(n++,6)*90+"ms";setTimeout(()=>c.style.transitionDelay="",1400)}});snap()}).observe(box,{childList:true})});
 update()})();
+{const m=document.getElementById("mq"),pace=()=>{m.style.animationDuration=innerWidth<760?Math.max(50,m.scrollWidth/2/50)+"s":""};pace();document.fonts.ready.then(pace);addEventListener("resize",pace)}
 </script>
 </body></html>
