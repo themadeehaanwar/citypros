@@ -12,3 +12,5 @@ main{max-width:660px;margin:auto;padding:22px 18px 46px}h2{font:800 21px/1.3 'Pl
 .step{display:flex;gap:14px;background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #2a17400f}.step i{flex:none;width:38px;height:38px;border-radius:50%;background:#4a2178;color:#ffc62b;font:800 18px/38px 'Plus Jakarta Sans';text-align:center;font-style:normal}.step b{display:block}.step span{font-size:15px;line-height:1.55}
 footer{text-align:center;font-size:14px;padding:0 18px 30px}footer a{color:#5b2a91}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}@keyframes float{50%{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.hero .e{animation:none}.rv{opacity:1;transform:none}}
+
+.pc .av.lg{background-color:#fff;background-size:72%;background-repeat:no-repeat;background-position:center}
