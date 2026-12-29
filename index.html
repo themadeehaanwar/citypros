@@ -127,7 +127,7 @@ section>.w{position:relative}.alp{width:230px;height:230px}
 .svc{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.svc div{background:#fff6d9;border-radius:16px;padding:14px 16px;font-weight:600}.svc i{display:block;font:600 20px Fraunces,serif;color:#7a45bd;font-style:normal}
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}dt{color:#6B5A80}dd{margin:0;font-weight:600}
 @media(max-width:560px){.phero{flex-direction:column;text-align:center}.phero h1{text-align:center}.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{justify-content:center}}
-.card.biz.full .go{font:800 14px 'Plus Jakarta Sans',sans-serif;margin-left:auto}
+.card.biz.full .vp{font:800 14px 'Plus Jakarta Sans',sans-serif;margin-left:auto}
 .ib{flex:none;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#efe8fa;color:#2A1846;transition:transform .2s}.ib:hover{transform:translateY(-2px)}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ib.call{background:linear-gradient(135deg,#8a55c4,#5a2d91);color:#fff}.ib.wa{background:#25D366;color:#fff}.ib.wa svg{fill:currentColor;stroke:none;width:26px;height:26px}
@@ -331,7 +331,7 @@ let prof="";
 /* a person's services also list them under those professions */
 const TAGS=[[/\b(tax|gst|itr)\b/,"Tax Consultants"],[/\b(audit|accounting|accountancy|bookkeeping)/,"Accountants"],[/tuition|tutoring/,"Tutors"],[/coaching/,"Coaching"],[/\bcakes?\b|\bbaking\b/,"Bakers"],[/cater/,"Caterers"],[/skin ?care|cosmetic|beauty product/,"Beauty Products"],[/meh[ae]ndi|henna/,"Mehendi Artists"],[/make ?up/,"Makeup Artists"],[/photograph/,"Photographers"],[/insurance/,"Insurance"],[/\bloans?\b/,"Loans"]];
 const tagsOf=p=>{const t=String(p.services||"").toLowerCase();if(!t)return[];const hit=TAGS.filter(([r])=>r.test(t)).map(x=>x[1]).concat(allCats.filter(c=>{const k=c.toLowerCase().replace(/s$/,"");return k.length>3&&(" "+t).includes(" "+k)}));return[...new Set(hit)].filter(c=>c!==p.category&&allCats.includes(c))};
-const inCat=(p,c)=>p.category===c||(p.tags||[]).includes(c);
+const inCat=(p,c)=>p.category===c||(p.tags||[]).includes(c)||(c==="Doctors"&&/^(child specialists|skin doctors|dentists)$/i.test(p.category));
 const inGroup=(p,g)=>inCat(p,g)||groupCats(g).some(c=>inCat(p,c));
 const yes=p=>/^(yes|y|true)$/i.test((p.verified||"").trim());
 const img=s=>/^https:\/\//i.test(s)?s:(WEB?"/":"")+"photos/"+encodeURIComponent(s);
@@ -356,8 +356,8 @@ const one=c=>{const k=String(c||"").trim().toLowerCase();if(!PL.includes(k))retu
 const head=(p,sep)=>String(p.headline||one(p.category)).split("·").map(x=>esc(x.trim())).join(sep);
 const actions=p=>act("call","Call","tel:"+tel(p),"",false)+act("wa","WhatsApp",waTo(p),"yl")+(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"");
 const items=s=>String(s||"").split(String(s).includes(";")?/[;\n]+/:/[,\n]+/).map(x=>x.trim()).filter(Boolean);
-const bizCard=p=>yes(p)?`<article class="card biz full rv" tabindex="0" data-i="${pros.indexOf(p)}">${face(p)}<div><h3>${named(p)}</h3><div class="meta">${head(p,"<br>")}${p.area?"<br>"+esc(p.area):""}<br><b>${esc(p.phone)}</b></div></div><div class="tags">${items(p.services).slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="row">${act("call","Call","tel:"+tel(p),"",false)}${act("wa","WhatsApp",waTo(p))}<span class="go">View page ›</span></div></article>`
-:`<article class="card biz plain rv" tabindex="0" data-i="${pros.indexOf(p)}">${p.photo?face(p):""}<div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}<span class="go">View page ›</span></div></div></article>`;
+const bizCard=p=>yes(p)?`<article class="card biz full rv" tabindex="0" data-i="${pros.indexOf(p)}">${face(p)}<div><h3>${named(p)}</h3><div class="meta">${head(p,"<br>")}${p.area?"<br>"+esc(p.area):""}<br><b>${esc(p.phone)}</b></div></div><div class="tags">${items(p.services).slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="row">${act("call","Call","tel:"+tel(p),"",false)}${act("wa","WhatsApp",waTo(p))}<span class="vp">View page ›</span></div></article>`
+:`<article class="card biz plain rv" tabindex="0" data-i="${pros.indexOf(p)}">${p.photo?face(p):""}<div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}<span class="vp">View page ›</span></div></div></article>`;
 const profCard=(c,n)=>`<article class="card line rv" tabindex="0" data-prof="${esc(c)}"><div><h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:c})}</article>`;
 const abc=(a,b)=>String(a).localeCompare(String(b),'en',{sensitivity:'base'});
 const order=l=>[...l].sort((a,b)=>yes(b)-yes(a)||abc(a.name,b.name));
