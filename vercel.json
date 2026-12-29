@@ -1,5 +1,5 @@
 {
   "redirects": [
-    { "source": "/:path*", "destination": "https://citypros.pages.dev/:path*", "permanent": true }
+    { "source": "/:path*", "destination": "https://citypros.in/:path*", "permanent": true }
   ]
 }
