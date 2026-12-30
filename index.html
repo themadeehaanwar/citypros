@@ -399,7 +399,7 @@ const all=new Set(words(pros.map(p=>[p.name,p.category,p.area,p.services,...(p.t
 const exact=t.map((x,i)=>REL.some(([k])=>k.split(" ").includes(x))||all.has(x)||all.has(x+"s"));
 return list.map(p=>{const hay=words([p.name,p.category,p.area,p.services,p.headline,p.about,...(p.tags||[])].join(" ")),cat=" "+words(p.category+" "+p.services).join(" ");let sum=0;
 for(let i=0;i<t.length;i++){const x=t[i],s=x.length>3&&x.endsWith("s")?x.slice(0,-1):x;
-let n=hay.some(w=>w===x||w===s||w===x+"s"||(s.length>3&&w.startsWith(s)))?10:!exact[i]&&hay.some(w=>near(x,w)||near(x,w.replace(/s$/,"")))?6:0;
+let n=hay.some(w=>w===x||w===s||w===x+"s"||((s.length>3||s.length===3&&!exact[i])&&w.startsWith(s)))?10:!exact[i]&&hay.some(w=>near(x,w)||near(x,w.replace(/s$/,"")))?6:0;
 if(!n&&rel[i].some(r=>r.split("|").some(k=>cat.includes(" "+k))))n=1;
 if(!n)return null;sum+=n}return{p,sum}}).filter(Boolean).sort((a,b)=>b.sum-a.sum).map(x=>x.p)}
 
