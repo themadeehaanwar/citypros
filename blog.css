@@ -20,3 +20,4 @@ body{font-size:16px;line-height:1.5}.hero h1{font-size:28px;font-weight:700;line
 .hero p,.note,.post span,.post em,footer,.step span{font-size:14px}.step span{font-size:16px}.post b,.cta p{font-size:16px;font-weight:700}.cta p{font-size:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px}.row a{min-height:44px;display:flex;align-items:center;justify-content:center}
 .btn:active,.row a:active,a.back:active{transform:scale(.96)}.btn:focus-visible,.row a:focus-visible,a.back:focus-visible{outline:3px solid #f4c22b;outline-offset:2px}
+*{-webkit-tap-highlight-color:transparent}

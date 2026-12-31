@@ -246,7 +246,7 @@ h2,h3{font-weight:700}#hero h1,#hero h2{font-weight:400}
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 <main>
 <section id="find"><svg class="alp" style="right:24px;top:24px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp" x="-100" y="-100" width="200" height="200"/></svg><div class="w"><h2>Who do you need today?</h2>
-<div class="search rv"><input id="q" type="search" placeholder="Name, profession or service" aria-label="Name, profession or service">
+<div class="search rv"><input id="q" type="search" placeholder=" " aria-label="Name, profession or service">
 <select id="cat" aria-label="Category"></select><select id="area" aria-label="Area"></select></div>
 <div class="pills rv" id="pills"></div><div class="chips" id="chips"></div></div></section>
 <section style="padding-top:0"><svg class="alp" style="left:24px;bottom:24px" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#alp" x="-100" y="-100" width="200" height="200"/></svg><div class="w"><h2>Browse by profession</h2><p class="meta" id="count" aria-live="polite"></p><div class="cards" id="cards"></div></div></section>
@@ -644,10 +644,10 @@ const names=Object.keys(G).sort(abc).concat(groupCats("More").length?["More"]:[]
 $("count").textContent=loading&&!pros.length?"Loading listings…":SEL.size?"In and around "+[...SEL].join(", "):"Pick a group";
 $("cards").className="cards rows";fill("cards",names.map(g=>{const n=here.filter(p=>groupCats(g).some(c=>inCat(p,c))).length;
 return `<article class="card line rv" tabindex="0" data-prof="${esc(g)}"><div><h3>${esc(g)}</h3><div class="meta">${loading&&!pros.length?"Loading…":n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:FACE[g]})}</article>`}).join(""))}
-function showProf(c){prof=c;const where=[...SEL].join(", ");
-if(G[c]||c==="More"){const n=x=>inSel(pros.filter(p=>inCat(p,x))).length,l=[...groupCats(c)].sort(abc);
+function showProf(c){prof=c;const where=[...SEL].join(", "),solo=c==="FMCG Distributors"?"Distributors":"";
+if(!solo&&(G[c]||c==="More")){const n=x=>inSel(pros.filter(p=>inCat(p,x))).length,l=[...groupCats(c)].sort(abc);
 return showPage(c,loading&&!pros.length?"Loading…":where?"In and around "+where:"Choose a profession",l.map(x=>profCard(x,n(x))).join(""),"cards rows","← Back")}
-const all=pros.filter(p=>inCat(p,c)),list=inSel(all),none=!list.length&&all.length;
+const all=pros.filter(p=>inCat(p,solo||c)),list=inSel(all),none=!list.length&&all.length;
 showPage(c,none?"Nothing near "+where+" yet. Showing all areas.":list.length?countIn(list,SEL,where):"No one listed here yet.",none?order(all).map(bizCard).join(""):listHTML(list),"cards","← Back")}
 function options(){const extra=groupCats("More");
 $("cat").innerHTML='<option value="">All professions</option>'+[...allCats,...extra].sort(abc).map(c=>`<option>${esc(c)}</option>`).join("");$("cat").value=cat;sync();areaMenu()}
@@ -667,7 +667,7 @@ if(km(me,a)>6)return b.textContent="You seem far from the listed areas.";SEL.cle
 addEventListener("click",e=>{if(!e.target.closest(".ms")&&e.target.isConnected)$("areal").hidden=true});areaMenu()}
 $("cat").setAttribute("aria-label","Profession");$("cat").parentNode.querySelector(".ddb").setAttribute("aria-label","Profession");
 /* suggestions, and a search bar that never gets lost */
-{const q=$("q"),wrap=document.createElement("div");wrap.className="qw";q.before(wrap);wrap.append(q);wrap.insertAdjacentHTML("beforeend",'<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><button type="button" class="qx" aria-label="Clear search">✕</button><kbd class="qk" aria-hidden="true">/</kbd><div id="sug" hidden></div>');
+{const q=$("q"),wrap=document.createElement("div");wrap.className="qw";q.before(wrap);wrap.append(q);wrap.insertAdjacentHTML("beforeend",'<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><button type="button" class="qx" aria-label="Clear search">✕</button><kbd class="qk" aria-hidden="true">/</kbd><label class="ql" for="q" aria-hidden="true">Name, profession or service</label><div id="sug" hidden></div>');
 const sug=$("sug"),hide=()=>sug.hidden=true,off=()=>{const r=q.getBoundingClientRect();return r.top<0||r.bottom>innerHeight};
 const bring=()=>q.scrollIntoView({block:"start",behavior:"smooth"});
 function suggest(){const v=q.value.toLowerCase().trim();if(v.length<2)return hide();const has=s=>words(s).some(w=>w.startsWith(v))||s.toLowerCase().startsWith(v);
@@ -859,6 +859,7 @@ water.rotation.x=-Math.PI/2;S.add(water);
 const C=new EffectComposer(R);C.addPass(new RenderPass(S,cam));
 const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.55,.5,.85);C.addPass(bloom);C.addPass(new OutputPass());
 let narrow=false,pr=0,mx=0;
+const phone=matchMedia('(max-width:760px)');
 function size(){const w=cv.clientWidth,h=cv.clientHeight;narrow=w/h<.9;R.setSize(w,h,false);C.setSize(w,h);cam.aspect=w/h;cam.fov=narrow?60:42;cam.updateProjectionMatrix()}
 new ResizeObserver(()=>{size();frame(last)}).observe(cv);
 const clamp=v=>Math.max(-.5,Math.min(.5,v));
@@ -871,11 +872,11 @@ addEventListener('deviceorientation',tilt);
 if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)addEventListener('click',()=>DeviceOrientationEvent.requestPermission().catch(()=>{}),{once:true});
 let last=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(ms){const t=ms/1000,dt=Math.min((ms-last)/1000,.05)||0;last=ms;mx+=(tx-mx)*(1-Math.exp(-dt*5));
- const r=hero.getBoundingClientRect(),target=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1);pr+=(target-pr)*(still?1:.08);const k=sm(pr);
+ const r=hero.getBoundingClientRect(),target=Math.min(Math.max(-r.top/(phone.matches?r.height*.7:r.height-innerHeight),0),1);pr+=(target-pr)*(still?1:.08);const k=sm(pr);
  const A=narrow?[V(0,75,720),V(0,80,-260)]:[V(0,62,660),V(0,88,-260)];
  const Z=narrow?[V(0,62,470),V(0,68,-260)]:[V(55,50,250),V(-10,72,-260)];
  cam.position.lerpVectors(A[0],Z[0],k);const look=A[1].clone().lerp(Z[1],k),pan=narrow?Math.max(-440,Math.min(440,mx*640+(still||gyro||drag?0:Math.sin(t*.22)*300))):mx*70;
- cam.position.x+=pan+(still?0:Math.sin(t*.12)*7);if(narrow)look.x+=pan;cam.lookAt(look);
+ cam.position.x+=pan+(still?0:Math.sin(t*.12)*7);if(narrow)look.x+=pan;if(phone.matches)look.y+=150;cam.lookAt(look);
  cars.forEach(([g,v])=>{g.position.x+=v*dt;if(g.position.x>375)g.position.x=-375;if(g.position.x<-375)g.position.x=375});
  tram.position.x=-665+((t*14+100)%280);
  boats.forEach((b,i)=>{b.position.y=.8+Math.sin(t*1.3+i)*.35;b.rotation.z=Math.sin(t+i)*.02;b.position.x+=dt*(i%2?-2:2)});
@@ -1062,5 +1063,25 @@ a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;m
 #page.profile .phero p{font-size:16px;line-height:1.5}#page.profile .phero .where,#page.profile .srow small{font-size:14px}
 .info{line-height:1.5}
 @media(prefers-reduced-motion:reduce){#pk,.pkbox,.btn.busy::after{animation:none}}
+</style>
+<style>
+/* phone opening: shorter, scrolls like the rest of the page */
+@media(max-width:760px){#hero{height:86vh;height:86svh;min-height:560px}#hero .stick{position:relative;height:100%}#hero .copy{top:11svh;opacity:1;transform:none}#hero .cap{display:none}#hero .tl{bottom:calc(2svh + 58px)}#hero .sh{bottom:2svh}}
+.sh,.tl{translate:0 calc(-1 * var(--ckh,0px))}.sh{translate:-50% calc(-1 * var(--ckh,0px))}
+/* search label moves up while typing */
+.search .qw input{height:54px;padding-top:20px;padding-bottom:4px}
+.ql{position:absolute;left:46px;right:40px;top:50%;translate:0 -50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;line-height:1.2;color:#22142f;opacity:.65;pointer-events:none;transition:top .18s,font-size .18s,opacity .18s}
+.qw input:focus~.ql,.qw input:not(:placeholder-shown)~.ql{top:13px;font-size:11px;font-weight:700;color:#4b2a75;opacity:1}
+/* dropdowns: glide open and shut, soft highlight */
+.dd .menu,.ms #areal{display:block;visibility:hidden;opacity:0;translate:0 -8px;scale:.97;transform-origin:top;animation:none!important;transition:opacity .22s,translate .22s,scale .22s,visibility .22s}
+.dd.open .menu,.ms #areal:not([hidden]){visibility:visible;opacity:1;translate:0 0;scale:1}
+.menu button[aria-selected=true],.menu button[aria-selected=true]:hover{background:#ece2fb;color:#3A215A;font-weight:700}
+.menu button[aria-selected=true]::after{content:"✓";float:right}
+/* no blue box on tap: things press in instead */
+*{-webkit-tap-highlight-color:transparent}
+.card:focus:not(:focus-visible){outline:0}
+.btn:active,.row a:active,.row button:active,.acts a:active,.acts button:active,.ddb:active,.pill:active,.chip:active{scale:.96!important;filter:brightness(.93)}
+.card:active:not(:has(a:active,button:active)){scale:.98;filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){.dd .menu,.ms #areal,.ql{transition:none}}
 </style>
 </body></html>
