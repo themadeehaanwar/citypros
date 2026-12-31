@@ -364,8 +364,9 @@ const one=c=>{const k=String(c||"").trim().toLowerCase();if(!PL.includes(k))retu
 const head=(p,sep)=>String(p.headline||one(p.category)).split("·").map(x=>esc(x.trim())).join(sep);
 const actions=p=>act("call","Call","tel:"+tel(p),"",false)+act("wa","WhatsApp",waTo(p),"yl")+(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"");
 const items=s=>String(s||"").split(String(s).includes(";")?/[;\n]+/:/[,\n]+/).map(x=>x.trim()).filter(Boolean);
+const what=p=>!yes(p)&&p.services?`<p class="what">${esc(String(p.services).replace(/\s*;\s*/g," · "))}</p>`:"";
 const bizCard=p=>yes(p)?`<article class="card biz full rv" tabindex="0" data-i="${pros.indexOf(p)}">${face(p)}<div><h3>${named(p)}</h3><div class="meta">${head(p,"<br>")}${p.area?"<br>"+esc(p.area):""}<br><b>${esc(p.phone)}</b></div></div><div class="tags">${items(p.services).slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="row">${act("call","Call","tel:"+tel(p),"",false)}${act("wa","WhatsApp",waTo(p))}<span class="vp">View page ›</span></div></article>`
-:`<article class="card biz plain rv" tabindex="0" data-i="${pros.indexOf(p)}">${p.photo?face(p):""}<div><h3>${esc(p.name)}</h3><div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}<span class="vp">View page ›</span></div></div></article>`;
+:`<article class="card biz plain rv" tabindex="0" data-i="${pros.indexOf(p)}">${p.photo?face(p):""}<div><h3>${esc(p.name)}</h3>${what(p)}<div class="meta">${meta(p)}${p.address?"<br>"+esc(p.address):""}<br><b>${esc(p.phone)}</b></div><div class="row">${actions(p)}<span class="vp">View page ›</span></div></div></article>`;
 const profCard=(c,n)=>`<article class="card line rv" tabindex="0" data-prof="${esc(c)}"><div><h3>${esc(c)}</h3><div class="meta">${n?n+(n>1?" pros":" pro"):"Coming soon"}</div></div>${pic({category:c})}</article>`;
 const abc=(a,b)=>String(a).localeCompare(String(b),'en',{sensitivity:'base'});
 const order=l=>[...l].sort((a,b)=>yes(b)-yes(a)||abc(a.name,b.name));
@@ -696,7 +697,7 @@ const pic_=(o,k)=>`<figure class="${k}"><img src="${esc(img(o.u))}" alt="${esc(o
 const groups=[];ph.slice(1).forEach(o=>{const n=o.g||"Photos";let x=groups.find(y=>y.n===n);if(!x)groups.push(x={n,l:[]});x.l.push(o)});
 const extra=(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"")+(map?act("map","Directions",map):"")+act("share","Share this page","https://wa.me/?text="+encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p)));
 const row=(a,b)=>b?`<p><b>${a}:</b> ${esc(b)}</p>`:"";
-showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(one(p.category))}</p><p>${p.area?esc(p.area)+(/kolkata/i.test(p.area)?"":", Kolkata"):"Kolkata"}</p>${p.tags&&p.tags.length?`<p>Also in ${p.tags.map(x=>esc(x)).join(" · ")}</p>`:""}</div></header>
+showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(one(p.category))}</p>${what(p)}<p>${p.area?esc(p.area)+(/kolkata/i.test(p.area)?"":", Kolkata"):"Kolkata"}</p>${p.tags&&p.tags.length?`<p>Also in ${p.tags.map(x=>esc(x)).join(" · ")}</p>`:""}</div></header>
 <div class="fact"><div class="fbtn"><a class="w" target="_blank" rel="noopener" href="${esc(ask("your work"))}">WhatsApp</a><a class="c" href="tel:${esc(tel(p))}">Call</a></div>
 <div class="fx">${extra}</div></div>
 ${full?`<p class="about">${esc(about)}</p>`:""}
@@ -1033,7 +1034,8 @@ update()})();
 const f=()=>document.documentElement.style.setProperty("--ckh",b.hidden?"0px":b.offsetHeight+"px");
 new MutationObserver(f).observe(b,{attributes:true});addEventListener("resize",f);f()})()</script>
 <style>/* no-photo emoji stays inside the circle */
-.fp header .pic.face{width:104px;height:104px;margin:0;flex:none;border-radius:50%;border:3px solid #f7c11e}.fp header .pic.face.emo{font-size:52px}</style>
+.fp header .pic.face{width:104px;height:104px;margin:0;flex:none;border-radius:50%;border:3px solid #f7c11e}.fp header .pic.face.emo{font-size:52px}
+.card.biz p.what{margin:3px 0 5px;font:700 14px/1.4 'Plus Jakarta Sans',sans-serif;color:#4a2178;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.fp header p.what{color:#fff;font-weight:700}</style>
 <style>
 /* page transitions */
 #nv{view-transition-name:nv}
