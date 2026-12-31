@@ -338,7 +338,7 @@ const sl=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 let prof="";
 /* a person's services also list them under those professions */
 const TAGS=[[/\b(tax|gst|itr)\b/,"Tax Consultants"],[/\b(audit|accounting|accountancy|bookkeeping)/,"Accountants"],[/tuition|tutoring/,"Tutors"],[/coaching/,"Coaching"],[/\bcakes?\b|\bbaking\b/,"Bakers"],[/cater/,"Caterers"],[/skin ?care|cosmetic|beauty product/,"Beauty Products"],[/meh[ae]ndi|henna/,"Mehendi Artists"],[/make ?up/,"Makeup Artists"],[/photograph/,"Photographers"],[/insurance/,"Insurance"],[/\bloans?\b/,"Loans"]];
-const tagsOf=p=>{const t=String(p.services||"").toLowerCase();if(!t)return[];const hit=TAGS.filter(([r])=>r.test(t)).map(x=>x[1]).concat(allCats.filter(c=>{const k=c.toLowerCase().replace(/s$/,"");return k.length>3&&(" "+t).includes(" "+k)}));return[...new Set(hit)].filter(c=>c!==p.category&&allCats.includes(c))};
+const tagsOf=p=>{const own=String(p.also||"").trim();if(own)return[...new Set(own.split(/[;|]/).map(x=>allCats.find(c=>c.toLowerCase()===x.trim().toLowerCase())).filter(c=>c&&c!==p.category))];const t=String(p.services||"").toLowerCase();if(!t)return[];const hit=TAGS.filter(([r])=>r.test(t)).map(x=>x[1]).concat(allCats.filter(c=>{const k=c.toLowerCase().replace(/s$/,"");return k.length>3&&(" "+t).includes(" "+k)}));return[...new Set(hit)].filter(c=>c!==p.category&&allCats.includes(c))};
 const inCat=(p,c)=>p.category===c||(p.tags||[]).includes(c)||(c==="Doctors"&&/^(child specialists|skin doctors|dentists)$/i.test(p.category));
 const inGroup=(p,g)=>inCat(p,g)||groupCats(g).some(c=>inCat(p,c));
 const yes=p=>/^(yes|y|true)$/i.test((p.verified||"").trim());
@@ -571,7 +571,7 @@ else if(c==='"')q=true;else if(c===",")r.push("");else if(c==="\n")out.push([""]
 function start(){options();filters();draw();route()}
 async function load(){try{await load_()}finally{if(loading){loading=false;draw();route()}}}
 async function load_(){const id=(SHEET.match(/\/d\/([\w-]+)/)||[])[1];if(!id&&!SHEET.includes("script.google.com"))return;
-const pick=o=>({name:o.name,category:o.category,area:o.area,phone:o.phone,website:o.website,slug:o["page link"],services:o.services,photo:o.photo,verified:o.verified,works:o["work photos"],prices:o.prices,map:o.map,address:o.address,headline:o.headline,about:o.about,instagram:o.instagram,linkedin:o.linkedin});
+const pick=o=>({name:o.name,category:o.category,area:o.area,phone:o.phone,website:o.website,slug:o["page link"],services:o.services,photo:o.photo,verified:o.verified,works:o["work photos"],prices:o.prices,map:o.map,address:o.address,also:o["also in"],headline:o.headline,about:o.about,instagram:o.instagram,linkedin:o.linkedin});
 try{const script=SHEET.includes("script.google.com");
 const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1`);if(!res.ok)throw Error(res.status);
 let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
@@ -696,7 +696,7 @@ const pic_=(o,k)=>`<figure class="${k}"><img src="${esc(img(o.u))}" alt="${esc(o
 const groups=[];ph.slice(1).forEach(o=>{const n=o.g||"Photos";let x=groups.find(y=>y.n===n);if(!x)groups.push(x={n,l:[]});x.l.push(o)});
 const extra=(site_(p.website)?act("web","Website",site_(p.website),"ghost"):"")+(site_(p.instagram)?act("ig","Instagram",site_(p.instagram),"ghost"):"")+(site_(p.linkedin)?act("in","LinkedIn",site_(p.linkedin),"ghost"):"")+(map?act("map","Directions",map):"")+act("share","Share this page","https://wa.me/?text="+encodeURIComponent(p.name+" on CityPros: "+location.origin+"/"+slug(p)));
 const row=(a,b)=>b?`<p><b>${a}:</b> ${esc(b)}</p>`:"";
-showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(one(p.category))}</p><p>${p.area?esc(p.area)+(/kolkata/i.test(p.area)?"":", Kolkata"):"Kolkata"}</p></div></header>
+showPage(p.name,"",`<div class="fp"><header>${face(p)}<div><h1>${full?named(p):esc(p.name)}</h1><p class="hl">${full?head(p,'<i class="sep"></i>'):esc(one(p.category))}</p><p>${p.area?esc(p.area)+(/kolkata/i.test(p.area)?"":", Kolkata"):"Kolkata"}</p>${p.tags&&p.tags.length?`<p>Also in ${p.tags.map(x=>esc(x)).join(" · ")}</p>`:""}</div></header>
 <div class="fact"><div class="fbtn"><a class="w" target="_blank" rel="noopener" href="${esc(ask("your work"))}">WhatsApp</a><a class="c" href="tel:${esc(tel(p))}">Call</a></div>
 <div class="fx">${extra}</div></div>
 ${full?`<p class="about">${esc(about)}</p>`:""}
@@ -1083,5 +1083,8 @@ a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;m
 .btn:active,.row a:active,.row button:active,.acts a:active,.acts button:active,.ddb:active,.pill:active,.chip:active{scale:.96!important;filter:brightness(.93)}
 .card:active:not(:has(a:active,button:active)){scale:.98;filter:brightness(.96)}
 @media(prefers-reduced-motion:reduce){.dd .menu,.ms #areal,.ql{transition:none}}
+</style>
+<style>/* professions are found by search and the list below */
+.search .dd{display:none}.search{grid-template-columns:2fr 1fr}@media(max-width:760px){.search{grid-template-columns:1fr}.search .qw,.search .ms{grid-column:1/-1}}
 </style>
 </body></html>
