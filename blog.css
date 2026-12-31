@@ -14,3 +14,9 @@ footer{text-align:center;font-size:14px;padding:0 18px 30px}footer a{color:#5b2a
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}@keyframes float{50%{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.hero .e{animation:none}.rv{opacity:1;transform:none}}
 
 .pc .av.lg{background-color:#fff;background-size:72%;background-repeat:no-repeat;background-position:center}
+
+header a.back{font:700 14px 'Plus Jakarta Sans';color:#fff;border:1px solid #ffffff55;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;padding:0 16px}
+body{font-size:16px;line-height:1.5}.hero h1{font-size:28px;font-weight:700;line-height:1.2}h2{font-size:20px;font-weight:700}main>p,main .box p,main .box li{text-align:left}
+.hero p,.note,.post span,.post em,footer,.step span{font-size:14px}.step span{font-size:16px}.post b,.cta p{font-size:16px;font-weight:700}.cta p{font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px}.row a{min-height:44px;display:flex;align-items:center;justify-content:center}
+.btn:active,.row a:active,a.back:active{transform:scale(.96)}.btn:focus-visible,.row a:focus-visible,a.back:focus-visible{outline:3px solid #f4c22b;outline-offset:2px}

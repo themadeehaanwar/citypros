@@ -434,7 +434,7 @@ ${works.length?`<section class="box"><h3>Work</h3><div class="works">${works.map
 /* join form. ENDPOINT = the Google Apps Script web app link */
 const ENDPOINT="https://script.google.com/macros/s/AKfycbxCMdU34VQtmn9349jNUTqdBOtVvJiRiA7qIVvE40h4S46LS9p6pdOBF801yL2zxIHqlw/exec";
 function showJoin(){prof="";const f=(n,l,x="")=>x.includes('type="file"')?`<label>${l}<input name="${n}" ${x}></label>`:`<label class="fl"><input name="${n}" placeholder=" " ${x}><span>${l}</span></label>`;
-showPage("Join CityPros","Name, phone, profession and area are needed.",`<form class="join" id="jf">
+showPage("Join CityPros","Name, phone, profession and area are needed.",`<form class="join" id="jf" novalidate>
 ${f("name","Name or business name *",'required maxlength="80" autocomplete="name"')}
 ${f("phone","Phone number *",'required type="tel" maxlength="20" autocomplete="tel"')}
 ${f("category","Profession *",'readonly maxlength="60" aria-haspopup="dialog"')}
@@ -445,7 +445,9 @@ ${ENDPOINT?f("photo","Photo <small>(it will be shown on your listing)</small>",'
 <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 <small>By sending this, you agree to CityPros publishing these details. You can ask us to remove them anytime.</small>
 <button class="btn yl" type="submit">${ENDPOINT?"Send my details":"Send on WhatsApp"}</button><p id="jm" class="meta" role="status"></p></form>`,"joinbox","← Back");
-$("jf").onsubmit=sendJoin;const pf=$("jf").elements.category;pf.onclick=()=>pickProf(pf);pf.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickProf(pf)}};$("jf").addEventListener("change",e=>{const F=$("jf"),on=[...F.querySelectorAll("[name=areas]:checked")].map(x=>x.value),o=F.elements.other;o.hidden=!on.includes("Other");o.required=on.length===1&&on[0]==="Other"})}
+$("jf").onsubmit=sendJoin;const pf=$("jf").elements.category;pf.onclick=()=>pickProf(pf);pf.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickProf(pf)}};$("jf").addEventListener("change",e=>{const F=$("jf"),on=[...F.querySelectorAll("[name=areas]:checked")].map(x=>x.value),o=F.elements.other;o.hidden=!on.includes("Other");o.required=on.length===1&&on[0]==="Other"});
+const clr=t=>{const box=t.closest("fieldset")||t.closest("label")||t;if(box.nextElementSibling?.classList.contains("er"))box.nextElementSibling.remove();t.removeAttribute("aria-invalid")};
+["input","change"].forEach(ev=>$("jf").addEventListener(ev,e=>clr(e.target)))}
 
 const KW={"Distributors":"fmcg distributor supplier wholesale salesman bulk snacks drinks","Jewellers":"jewellery jewelry jeweler gold silver diamond ornaments bridal","Chicken, Meat and Fish":"chicken poultry mutton butcher egg eggs seafood","Journalists":"journalism reporter news press","Writers":"writing content author copywriter blogger","Content Creators":"influencer youtuber blogger reels","NGOs":"charity nonprofit trust foundation","Social Workers":"volunteer social work","Electricians":"electric wiring light fan","Plumbers":"plumbing pipe tap leak","Carpenters":"wood furniture","Painters":"paint","Masons":"construction mason raj mistri","Doctors":"physician","Child Specialists":"pediatrician paediatrician","Skin Doctors":"dermatologist","Dentists":"teeth dental","Pharmacies":"medicine chemist","Diagnostics":"lab test blood","Vets":"animal pet doctor","AC Repair":"air conditioner cooling","Vehicle Repair":"car bike mechanic garage","Mobile Shops and Repair":"phone","Tutors":"tuition teacher","Caterers":"catering food","Home Chefs":"tiffin cook","Food Brands":"food brand chocolate premix spices","Chefs":"chef cook cooking classes","Bakers":"cake bakery","Auto and Taxi":"cab","Tailors":"stitching darzi","Beauty Products":"skincare cosmetics soap makeup products organic","Beauticians":"parlour salon makeup","Barbers":"hair salon","Mehendi Artists":"henna mehndi","Photographers":"photo","Grocers":"grocery kirana","Gas":"cylinder","Accountants":"ca accounts","Tax Consultants":"gst itr","Lawyers":"advocate","Property Brokers":"real estate flat rent","Home Cleaning":"cleaner sofa tank","Domestic Help":"maid babysitter nanny caretaker","Web Developers":"website designer","IT Support":"computer network"};
 const pkWords=t=>t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -462,20 +464,25 @@ const off=()=>{d.remove();setTimeout(()=>window.pkOpen=false);removeEventListene
 const pop=e=>{e.stopImmediatePropagation();off()},close=()=>history.back(),key=e=>{if(e.key==="Escape"){e.stopImmediatePropagation();close()}};
 window.pkOpen=true;history.pushState({pk:1},"");addEventListener("popstate",pop,true);addEventListener("keydown",key,true);
 q.oninput=draw;q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();q.blur()}};
-d.onclick=e=>{const b=e.target.closest(".pki");if(b){field.value=b.dataset.v;close()}else if(e.target===d||e.target.closest(".pkx"))close()};
+d.onclick=e=>{const b=e.target.closest(".pki");if(b){field.value=b.dataset.v;field.dispatchEvent(new Event("input",{bubbles:true}));close()}else if(e.target===d||e.target.closest(".pkx"))close()};
 draw();if(matchMedia("(pointer:fine)").matches)q.focus()}
 const shrink=file=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.82).split(",")[1])};i.onerror=no;i.src=URL.createObjectURL(file)});
 async function sendJoin(e){e.preventDefault();const F=e.target,v=n=>(F.elements[n]?.value||"").trim(),say=m=>$("jm").textContent=m,btn=F.querySelector("button");
-if(v("phone").replace(/\D/g,"").length<10)return say("Please enter a 10-digit phone number."); if(!v("category"))return say("Please choose your profession.");
 const areas=[...F.querySelectorAll("[name=areas]:checked")].map(x=>x.value==="Other"?v("other"):x.value).filter(Boolean);
-if(!v("category"))return say("Please add your profession.");
-if(!areas.length)return say("Please tick at least one area.");
+F.querySelectorAll(".er").forEach(x=>x.remove());F.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));say("");
+let first=null;const bad=(el,m)=>{const box=el.closest("fieldset")||el.closest("label")||el,n=document.createElement("em");n.className="er";n.setAttribute("role","alert");n.textContent=m;box.after(n);el.setAttribute("aria-invalid","true");first=first||el};
+const E=F.elements;
+if(!v("name"))bad(E.name,"Please enter your name or business name.");
+if(v("phone").replace(/\D/g,"").length<10)bad(E.phone,"Please enter a 10-digit phone number.");
+if(!v("category"))bad(E.category,"Please choose your profession.");
+if(!areas.length){const o=E.other;if(!o.hidden){bad(o,"Please type your area.")}else bad(F.querySelector("[name=areas]"),"Please tick at least one area.")}
+if(first){first.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});if(first!==E.category)first.focus({preventScroll:true});return}
 const d={name:v("name"),phone:v("phone"),category:v("category"),area:areas.join(", "),about:v("about"),website:v("website"),company:v("company")};
 if(!ENDPOINT){window.open(link("I want to be listed on CityPros.\n"+Object.entries(d).filter(([k,x])=>x&&k!=="company").map(([k,x])=>k+": "+x).join("\n")),"_blank");return say("WhatsApp will open. Press send there to finish.")}
-btn.disabled=true;say("Sending…");
+btn.disabled=true;btn.classList.add("busy");say("Sending…");
 try{const file=F.elements.photo?.files[0];if(file)d.photo=await shrink(file);
 const r=await (await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})).json();if(!r.ok)throw Error();showPlans(F,d)}
-catch(x){say("Could not send. Please try again.")}btn.disabled=false}
+catch(x){say("Could not send. Please try again.")}btn.disabled=false;btn.classList.remove("busy")}
 function showPlans(F,d){const n=esc(d.name),work=esc([d.category,d.area].filter(Boolean).join(" · ")||"Your work · Kolkata"),ini=esc(d.name.trim().charAt(0).toUpperCase()),face=d.photo?`<img src="data:image/jpeg;base64,${d.photo}" alt="">`:ini,
 want="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I'm "+d.name+". I just sent my details to CityPros and I'm interested in the Featured listing ("+(OFFER?"₹49 year-end offer":"₹99 a year")+"). My number: "+d.phone+". The page link I would like: "),
 box=document.createElement("div");box.className="cmp";
@@ -513,13 +520,21 @@ const body=k==="about"?`<p><b>Need a tailor, tutor or electrician? You ask aroun
 <p>CityPros began as an idea from my father, <b>Faiz Anwar</b>, and we shaped it together. It is created by <b>Madeeha Anwar</b> in Kolkata.</p>
 <p><small>A listing isn't a recommendation, so please check someone's work before you hire.</small></p>${join}`:FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")+wa;
 const t=k==="about"?"About CityPros":"Questions and answers";showPage(t,"",`<div class="info">${body}</div>`,"joinbox","← Back");document.title=(k==="about"?"About us":"FAQ")+" | CityPros"}
-addEventListener("click",e=>{const a=e.target.closest("[data-pg]");if(!a)return;e.preventDefault();go(a.dataset.pg);showInfo(a.dataset.pg)});
-addEventListener("click",e=>{const a=e.target.closest("[data-join]");if(!a)return;e.preventDefault();go("join");showJoin()});
+addEventListener("click",e=>{const a=e.target.closest("[data-pg]");if(!a)return;e.preventDefault();nav(false,()=>{go(a.dataset.pg);depth++;showInfo(a.dataset.pg)})});
+addEventListener("click",e=>{const a=e.target.closest("[data-join]");if(!a)return;e.preventDefault();nav(false,()=>{go("join");depth++;showJoin()})});
 
 function hideProf(){document.title=HOME_T;prof="";$("page").hidden=true;document.body.style.overflow=""}
 const url=s=>(WEB?"/":"#")+s,home=()=>WEB?"/":location.pathname;
 const go=s=>history.pushState({d:(history.state?.d||0)+1},"",url(s));
-function openProf(c){go("browse/"+sl(c));showProf(c)}
+/* forward slides in from the right, Back goes the other way */
+let depth=history.state?.d||0;
+function nav(back,fn){const h=document.documentElement;if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches)return fn();
+h.dataset.nav=back?"back":"fwd";const t=document.startViewTransition(()=>{fn()});t.finished.finally(()=>delete h.dataset.nav)}
+function openProf(c){nav(false,()=>{go("browse/"+sl(c));depth++;showProf(c)})}
+function odo(el,n){if(el.dataset.n==n)return;el.dataset.n=n;if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=n;return}
+const d=String(n).split("");el.innerHTML=`<span class="sr">${n}</span><span class="odo" aria-hidden="true">${d.map(()=>`<i><u>${[0,1,2,3,4,5,6,7,8,9,0,1,2,3,4,5,6,7,8,9].map(x=>`<s>${x}</s>`).join("")}</u></i>`).join("")}</span>`;
+const go_=()=>el.querySelectorAll("u").forEach((u,i)=>{u.style.transitionDelay=i*120+"ms";u.style.transform=`translateY(-${10+ +d[i]}em)`});
+new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();setTimeout(go_,250)}}).observe(el)}
 function route(){const cur=decodeURIComponent(WEB?location.pathname.slice(1):location.hash.slice(1));
 if(cur==="join")return showJoin();
 if(cur==="about"||cur==="faq")return showInfo(cur);
@@ -534,11 +549,11 @@ const s=(p.services||"").toLowerCase();return{...p,category:G[g][1].split("|").f
 function open_(p){const site=site_(p.website);
 $("body").innerHTML=`${pic(p)}<h2 id="dn" class="on">${esc(p.name)}</h2><div class="meta">${esc([one(p.category),p.area].filter(Boolean).join(" · "))}</div><p>${esc(p.services)}</p><p class="meta" style="margin-top:14px">Phone: ${esc(p.phone)}<br>Website: ${site?`<a href="${esc(site)}" target="_blank" rel="noopener"><u>Visit website</u></a>`:"Not added yet"}</p><div class="row"><a class="btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,""))}">Call</a><a class="btn" target="_blank" rel="noopener" href="${link("Hi, I found "+p.name+" on CityPros")}">WhatsApp</a><button class="btn" style="background:#efe8fa;color:#2A1744" onclick="dlg.close()">Close</button></div>`;
 $("dlg").showModal()}
-function pickCard(c){if(c.dataset.prof)return openProf(c.dataset.prof);const p=pros[c.dataset.i];if(!p)return;go(encodeURIComponent(slug(p)));showBiz(p)}
+function pickCard(c){if(c.dataset.prof)return openProf(c.dataset.prof);const p=pros[c.dataset.i];if(!p)return;nav(false,()=>{go(encodeURIComponent(slug(p)));depth++;showBiz(p)})}
 addEventListener("click",e=>{const c=e.target.closest(".card");if(c&&!e.target.closest("a"))pickCard(c)});
 addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))pickCard(e.target)});
-$("back").onclick=()=>{if(history.state?.d)history.back();else{history.replaceState(null,"",home());hideProf()}};
-addEventListener("popstate",()=>{if(!window.pkOpen)route()});
+$("back").onclick=()=>{if(history.state?.d)history.back();else{nav(true,()=>{history.replaceState(null,"",home());hideProf()})}};
+addEventListener("popstate",e=>{if(window.pkOpen)return;const d=history.state?.d||0,back=d<depth;depth=d;if(!e.isTrusted||e.hasUAVisualTransition)return route();nav(back,route)});
 $("pills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;group=group===b.dataset.g?"":b.dataset.g;cat="";$("cat").value="";$("q").value="";filters();draw()};
 $("cat").onchange=()=>{const c=$("cat").value;cat="";$("cat").value="";sync();if(c)openProf(c)};
 $("q").oninput=()=>{if($("q").value&&group){group="";filters()}draw()};
@@ -562,7 +577,7 @@ const res=await fetch(script?SHEET:`https://docs.google.com/spreadsheets/d/${id}
 let list;if(script)list=await res.json();else{const [head,...rows]=csv(await res.text()),h=head.map(x=>x.trim().toLowerCase());
 if(!h.includes("name")||!h.includes("category")||h.includes("consent"))throw Error("This is not the public sheet");
 list=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
-loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);pros.forEach(p=>p.tags=tagsOf(p));links(pros);if(pros.length){const c=document.getElementById("cnt");c.querySelector("b").textContent=pros.length;c.hidden=false}
+loading=false;pros=list.map(pick).filter(p=>p.name).map(canon);pros.forEach(p=>p.tags=tagsOf(p));links(pros);if(pros.length){const c=document.getElementById("cnt");c.hidden=false;odo(c.querySelector("b"),pros.length)}
 start()}
 catch(e){console.warn("Sheet not loaded, showing samples:",e.message)}}
 /* dropdowns in the page's own style */
@@ -1018,4 +1033,34 @@ const f=()=>document.documentElement.style.setProperty("--ckh",b.hidden?"0px":b.
 new MutationObserver(f).observe(b,{attributes:true});addEventListener("resize",f);f()})()</script>
 <style>/* no-photo emoji stays inside the circle */
 .fp header .pic.face{width:104px;height:104px;margin:0;flex:none;border-radius:50%;border:3px solid #f7c11e}.fp header .pic.face.emo{font-size:52px}</style>
+<style>
+/* page transitions */
+#nv{view-transition-name:nv}
+html[data-nav]::view-transition-old(root),html[data-nav]::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.3,.7,.3,1);animation-fill-mode:both;mix-blend-mode:normal}
+html[data-nav=fwd]::view-transition-old(root){animation-name:vt-under}html[data-nav=fwd]::view-transition-new(root){animation-name:vt-in}
+html[data-nav=back]::view-transition-old(root){animation-name:vt-out;z-index:2}html[data-nav=back]::view-transition-new(root){animation-name:vt-back}
+@keyframes vt-in{from{transform:translateX(100%)}}@keyframes vt-under{to{transform:translateX(-30%);filter:brightness(.7)}}
+@keyframes vt-out{to{transform:translateX(100%)}}@keyframes vt-back{from{transform:translateX(-30%);filter:brightness(.7)}}
+#pk{animation:pkfade .25s both}.pkbox{animation:pkup .35s cubic-bezier(.3,.7,.3,1) both}@keyframes pkfade{from{background:rgba(20,10,42,0)}}@keyframes pkup{from{transform:translateY(100%)}}
+/* rolling count */
+.odo{display:inline-flex;font-variant-numeric:tabular-nums;vertical-align:bottom;line-height:1;height:1em;overflow:hidden}.odo i{font-style:normal;display:block;height:1em}.odo u{display:block;text-decoration:none;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.odo s{display:block;height:1em;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* form errors */
+.join .er{display:block;margin:-8px 0 0;font:400 14px/1.5 'Plus Jakarta Sans',sans-serif;color:#b3261e;text-align:left}
+.join [aria-invalid=true]:not([type=checkbox]){border-color:#b3261e!important;box-shadow:0 0 0 3px #b3261e26!important}
+/* buttons */
+a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 24px;box-sizing:border-box}a.btn[hidden],button.btn[hidden]{display:none}
+.join button.btn{min-height:48px}
+.row a,.row button{min-height:44px;box-sizing:border-box}
+.btn:active,.row a:active,.row button:active,.pill:active,.chip:active{scale:.96!important}
+.btn:focus-visible,.row a:focus-visible,.row button:focus-visible{outline:3px solid #f4c22b;outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:not-allowed;scale:1!important}
+.btn.busy{opacity:.85;cursor:progress}.btn.busy::after{content:"";width:16px;height:16px;margin-left:10px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:busy .7s linear infinite}@keyframes busy{to{rotate:360deg}}
+/* tidier text on profile and info pages */
+#page.profile .box h3{font-size:20px;line-height:1.2;font-weight:700}
+#page.profile .box p,#page.profile .box li{font-size:16px;line-height:1.5;text-align:left}
+#page.profile .phero p{font-size:16px;line-height:1.5}#page.profile .phero .where,#page.profile .srow small{font-size:14px}
+.info{line-height:1.5}
+@media(prefers-reduced-motion:reduce){#pk,.pkbox,.btn.busy::after{animation:none}}
+</style>
 </body></html>

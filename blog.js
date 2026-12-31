@@ -29,3 +29,6 @@ if(!found.length){el.closest("section").hidden=true;return}
 el.innerHTML=found.slice(0,14).map(p=>{let d=p.phone.replace(/\D/g,"");if(d.length===10)d="91"+d;
 const src=/^https:\/\//i.test(p.photo)?p.photo:p.photo?"/photos/"+encodeURIComponent(p.photo):"";
 return `<div class="pc"><div class="av${/#logo$/.test(src)?" lg":""}"${src?` style="background-image:url(&quot;${esc(encodeURI(decodeURI(src)))}&quot;)"`:""}>${src?"":esc(p.name[0].toUpperCase())}</div><strong><a href="/${p.link}">${esc(p.name)}</a></strong><small>${esc(one(p.category))} · ${esc(p.area.split(",")[0]||"Kolkata")}</small>${d?`<div class="row"><a href="tel:+${d}">Call</a><a class="wa" href="https://wa.me/${d}">WhatsApp</a></div>`:""}</div>`}).join("");slide(el)})}).catch(()=>cars.forEach(el=>el.closest("section").hidden=true));
+
+/* Back returns to where you came from, when that was on CityPros */
+document.querySelector("a.back")?.addEventListener("click",e=>{if(document.referrer.startsWith(location.origin+"/")&&history.length>1){e.preventDefault();history.back()}});
